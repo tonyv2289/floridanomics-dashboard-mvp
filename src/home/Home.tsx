@@ -119,7 +119,7 @@ const DESTINATIONS: Array<{ title: string; line: string; query: string }> = [
   { title: "Competition", line: "Florida against ten competitor states and all fifty, year by year.", query: "?view=dashboard&tab=competition&competitionView=states" },
   { title: "Trade", line: "Exports, ports, and the gateways to Latin America.", query: "?view=dashboard&tab=trade" },
   { title: "Talent & wages", line: "Degrees, demand, and pay by field.", query: "?view=dashboard&tab=talent" },
-  { title: "Policy", line: "Six 2026 bills and what happened to each.", query: "?view=dashboard&tab=policy" },
+  { title: "Policy", line: "Amendment 3, SB 484, and six 2026 bills.", query: "?view=dashboard&tab=policy" },
   { title: "Sources", line: "Every figure's source, date, and method.", query: "?view=dashboard&tab=evidence" },
 ];
 

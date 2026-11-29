@@ -93,7 +93,7 @@ export function TradeTab({ dataset }: { dataset: DashboardDataset }) {
           <article className="v3-stat-card">
             <span>Sales generated</span>
             <strong>{formatUsdMillions(dataset.trade.selectFlorida.salesGeneratedUsdMillions)}+</strong>
-<p>Sales the program reported for the period shown.</p>
+<p>Export sales reported by participating firms for the period shown, tracked separately from statutory EDR return-on-investment scoring.</p>
           </article>
           {dataset.trade.selectFlorida.showResults.map((show) => (
             <article key={show.id} className="v3-stat-card">

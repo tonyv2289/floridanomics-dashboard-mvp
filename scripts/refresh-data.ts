@@ -39,7 +39,7 @@ import type {
   TimePoint,
 } from "../src/types/dashboard";
 
-type PreservedSections = Pick<DashboardDataset, "scorecard2030" | "competition" | "distinctives" | "trade">;
+type PreservedSections = Pick<DashboardDataset, "scorecard2030" | "competition" | "distinctives" | "trade" | "structuralReality">;
 
 const CURRENT_YEAR = new Date().getUTCFullYear();
 const START_YEAR = String(CURRENT_YEAR - 9);
@@ -240,7 +240,7 @@ function buildTrustLayer({
       },
     ],
     correctionPolicy: {
-      reviewedAt: "2026-11-22",
+      reviewedAt: "2026-11-24",
       contact: "info@floridanomics.com",
       commitment:
         "When we find a material error, we correct it promptly, check the claim against its source again, and keep a dated note of the correction.",
@@ -276,6 +276,7 @@ function getPreservedSections(existing: DashboardDataset | null): PreservedSecti
     competition: existing.competition,
     distinctives: existing.distinctives,
     trade: existing.trade,
+    structuralReality: existing.structuralReality,
   };
 }
 
@@ -580,9 +581,9 @@ const FLORIDA_BRAIN_NOTES: DashboardDataset["brainNotes"] = [
     id: "ai-capex-gap",
     kicker: "Florida Brain note",
     status: "Research brief",
-    title: "Florida's position in AI infrastructure investment",
+    title: "Florida's position in technology infrastructure investment",
     summary:
-      "What it takes to measure Florida's data-center investment, what those projects need from the grid, and what they return to a region. State job figures alone cannot show an investment gap.",
+      "October 2026 labor data, August 2026 EIA industrial power rates, Florida permitting status across major compute proposals, SB 484 PSC enforcement, and Amendment 3 local budget tradeoffs.",
     ctaLabel: "Open the brief",
     href: "briefs/ai-capex-gap/",
     sources: [
@@ -2024,6 +2025,7 @@ async function main() {
     trade: preservedSections.trade,
     leading,
     benchmarks,
+    structuralReality: preservedSections.structuralReality,
   };
 
   reconcileObservations(dataset, existingDataset);

@@ -64,7 +64,7 @@ export function PolicyMemo() {
     <Frame label="Policy watch">
       <div className="v3-panel-head">
         <div>
-          <h2>{live ? "Selected 2026 legislative outcomes." : "Florida legislative updates."}</h2>
+          <h2>{live ? "Selected 2026 legislation and ballot outcomes." : "Florida legislative updates."}</h2>
           <p>
             {live
               ? (payload.coverageNote ?? "Tracked bills relevant to economic development, technology, and workforce.")
@@ -89,7 +89,7 @@ export function PolicyMemo() {
               <span className="v3-policy-number">{item.number}</span>
               <span className="v3-policy-title">{item.title}</span>
               <span className="v3-policy-status">
-                {item.status} · {item.lastActionDate}
+                {item.status} · {formatDateLabel(item.lastActionDate)}
                 <small>{item.lastAction}</small>
               </span>
             </a>

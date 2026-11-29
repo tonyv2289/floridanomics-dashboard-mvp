@@ -1,11 +1,11 @@
 [
   {
     "label": "BLS State Employment and Unemployment, October 2026",
-    "url": "https://www.bls.gov/news.release/laus.nr0.htm"
+    "url": "https://www.bls.gov/news.release/archives/laus_11202026.htm"
   },
   {
-    "label": "EIA Electric Power Monthly, August 2026",
-    "url": "https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_a"
+    "label": "EIA Electricity Data, August 2026",
+    "url": "https://www.eia.gov/electricity/data.php"
   },
   {
     "label": "CBRE Dallas-Fort Worth Data Center Market, H1 2026",
@@ -16,8 +16,8 @@
     "url": "https://www.flsenate.gov/Session/Bill/2026/484"
   },
   {
-    "label": "Florida Scorecard, checked September 10, 2026",
-    "url": "https://thefloridascorecard.org/pillar&c=0&pillar=2"
+    "label": "Florida Senate HJR 1-F (Amendment 3)",
+    "url": "https://www.flsenate.gov/Session/Bill/2026F/1"
   },
   {
     "label": "Floridanomics current data and source notes",

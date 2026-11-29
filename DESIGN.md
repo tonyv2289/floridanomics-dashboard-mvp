@@ -10,7 +10,7 @@
 ## Product Context
 
 - **What this is:** Florida Brain — a multi-surface content/data brand covering Florida innovation, capital, NatSec, trade, and policy. Surfaces: the Floridanomics dashboard (live web), Florida Brain video (long + short form), executive briefings, speaker decks, social
-- **Who it's for:** Florida CEOs, policymakers, investors, family offices, international FDI prospects, eMerge Americas sponsors and partners
+- **Who it's for:** Florida CEOs, policymakers, investors, family offices, international FDI prospects, and institutional partners
 - **Space/industry:** Regional economic media + executive data tooling + B2B content
 - **Project type:** Multi-surface system — web dashboard (React/TS/Vite) + episodic video (Gemini Omni era) + executive briefings (PDF/HTML) + social shorts
 

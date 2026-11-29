@@ -13,6 +13,7 @@ import { EvidenceGrid, HowToRead } from "./primitives";
 import { WhatChanged } from "./WhatChanged";
 import { LeadingSignals } from "./LeadingSignals";
 import { ExecutiveRead } from "./ExecutiveRead";
+import { StructuralRealityPanel } from "./StructuralRealityPanel";
 import type { DashboardDataset } from "../types/dashboard";
 
 function useCountUp(target: number, durationMs = 900): number {
@@ -221,6 +222,7 @@ export function BriefTab({ dataset }: { dataset: DashboardDataset }) {
       <ReadHero dataset={dataset} />
       <OperatingRead dataset={dataset} />
       <ExecutiveRead />
+      {dataset.structuralReality ? <StructuralRealityPanel section={dataset.structuralReality} /> : null}
       {dataset.leading ? (
         <LeadingSignals
           signals={dataset.leading.signals}

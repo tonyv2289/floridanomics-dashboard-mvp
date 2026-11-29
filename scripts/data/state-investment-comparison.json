@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "generatedOn": "2026-09-27",
   "evidenceCutoff": "2026-09-25",
-  "headline": "Florida wins many projects but lands far less factory, lab, and megaproject capital per resident.",
-  "summary": "Against 10 competing states, Florida wins many corporate facility projects, and its manufacturing base is growing. Per resident, it lands far less factory, lab, and megaproject capital. The gap is in large projects, and this page measures it.",
+  "headline": "Florida wins high project volume across services and mid-sized manufacturing, yet captures far less $1B+ industrial capital per resident.",
+  "summary": "Against 10 competing states, Florida posts strong corporate facility counts, leads the nation in new business applications, and tied Texas at +2.8% real GDP growth in 2025. Per resident, it lands far less $1B+ factory, lab, and energy capital, driven primarily by peninsular power and water limits, thin pre-cleared inland site inventory, and Florida's 5.5% corporate income tax.",
   "peerStates": [
     "Texas",
     "Georgia",
@@ -534,7 +534,7 @@
       {
         "id": "florida-pipeline",
         "label": "Largest Florida data-center proposals",
-        "value": "Stalled",
+        "value": "None permitted",
         "read": "The $13.5 billion Sentinel Grove proposal in St. Lucie County was pulled in February 2026 and is back in county review. The $2.84 billion Fort Meade proposal (end user undisclosed) is contested and not permitted. Palm Beach County denied Project Tango in July 2026.",
         "sourceIds": [
           "si_polk_fort_meade",
@@ -4695,8 +4695,8 @@
     "caveat": "Figures are as each state published them in year-end or fiscal-year reports and releases. States count different things (every announced project, the projects their agency assisted, or one incentive program), use different fiscal years, and publish different measures, so the figures are not comparable across states and carry no ranks or medians. Fiscal years are labeled by the year they end. n/a means the state published no total for that year on that basis; where a state publishes only a list of projects, the total is left blank rather than computed here."
   },
   "finalists": {
-    "headline": "Florida is rarely in the final round for billion-dollar projects.",
-    "read": "Florida was not a finalist for any $1B+ project whose competing sites are on the public record. Texas incentive filings name rival sites for 20 of 27 billion-dollar projects: Louisiana appears in 8, New Mexico in 5, and Florida in 1, only on Saronic's 12-state first-round list. Apart from that first-round exit, Florida's 13 documented contest losses since 2020 are mid-sized, including Boom Supersonic (Jacksonville), Pratt & Whitney (Palm Beach County), Jabil and Citi's technology hub to North Carolina, and a Miami-Dade steel-mill site that was one of three finalists (Texas won).",
+    "headline": "State site readiness and corporate tax parity keep Florida off most billion-dollar shortlists.",
+    "read": "Across public state incentive filings, Florida was not a finalist for any $1B+ project with disclosed competing sites. Texas filings name rival locations for 20 of 27 billion-dollar projects, with Louisiana appearing in 8, New Mexico in 5, and Florida in 1 on an early 12-state list. Beyond that early exit, public records document 13 mid-sized multistate project competitions since 2020 that closed in competing states such as North Carolina and Texas. Those outcomes reflect state-level structural constraints rather than local recruitment effort: limited pre-cleared inland industrial pads, peninsular power and groundwater ceilings, and Florida's 5.5% corporate income tax against Texas (0% CIT) and North Carolina (phasing toward 0%).",
     "caveat": "North Carolina and Texas publish the other sites applicants considered, so losses to those two states show up more often. Most states publish none, and some Texas applicants keep their alternatives confidential.",
     "sourceIds": [
       "si_nc_jdig_2025",
