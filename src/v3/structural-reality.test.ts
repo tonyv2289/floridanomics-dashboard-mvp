@@ -29,6 +29,8 @@ describe("structural reality module", () => {
     for (const metric of section!.metrics) {
       expect(metric.source.url.startsWith("https://")).toBe(true);
     }
+    expect(section!.metrics.find((m) => m.id === "bea-rpp-2024")?.value).toBe("103.4");
+    expect(section!.peerTable.rows.find((r) => r.state === "Florida")?.rpp2024).toBe("103.4 (Miami 114.2)");
   });
 
   it("frames finalists around structural state constraints rather than calling out local EDO defeats", () => {
