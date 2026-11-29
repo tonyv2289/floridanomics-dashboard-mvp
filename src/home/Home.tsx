@@ -117,6 +117,7 @@ function Bars({ bars }: { bars: Array<{ label: string; value: string; share: num
 const DESTINATIONS: Array<{ title: string; line: string; query: string }> = [
   { title: "Briefing", line: "What changed this month, and why it matters.", query: "?view=briefing" },
   { title: "Competition", line: "Florida against ten competitor states and all fifty, year by year.", query: "?view=dashboard&tab=competition&competitionView=states" },
+  { title: "CapEx readiness", line: "Sites, power, taxes, and $1B+ project benchmarks against five competitor states.", query: "?view=dashboard&tab=capex" },
   { title: "Trade", line: "Exports, ports, and the gateways to Latin America.", query: "?view=dashboard&tab=trade" },
   { title: "Talent & wages", line: "Degrees, demand, and pay by field.", query: "?view=dashboard&tab=talent" },
   { title: "Policy", line: "Amendment 3, SB 484, and six 2026 bills.", query: "?view=dashboard&tab=policy" },
@@ -207,6 +208,7 @@ export default function Home() {
               </div>
               <div className="home-actions">
                 <a className="home-cta" href={to("?view=dashboard&tab=brief")}>Open the dashboard</a>
+                <a className="home-secondary" href={to("?view=dashboard&tab=capex")}>CapEx readiness</a>
                 <a className="home-secondary" href={to("?view=briefing")}>Read the briefing</a>
               </div>
               <p className="home-source">
@@ -416,9 +418,14 @@ export default function Home() {
                 </li>
               ))}
             </ol>
-            <a className="home-more" href={to("?view=dashboard&tab=competition&competitionView=states")}>
-              Open the full state comparison <i aria-hidden="true">{"→"}</i>
-            </a>
+            <div className="home-ledger-links">
+              <a className="home-more" href={to("?view=dashboard&tab=competition&competitionView=states")}>
+                Open the full state comparison <i aria-hidden="true">{"→"}</i>
+              </a>
+              <a className="home-more" href={to("?view=dashboard&tab=capex")}>
+                Open CapEx readiness <i aria-hidden="true">{"→"}</i>
+              </a>
+            </div>
           </div>
         </section>
       ) : null}
