@@ -4552,3 +4552,133 @@ button.v3-table-row {
   font-weight: 700;
   text-decoration: none;
 }
+
+.v3-structural-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.v3-structural-card {
+  display: grid;
+  gap: 6px;
+  align-content: start;
+  padding: 14px 16px;
+  border: 1px solid var(--v3-line);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.v3-structural-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.v3-structural-card-head span {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--v3-muted);
+}
+
+.v3-structural-card-head small {
+  font-size: 0.74rem;
+  color: var(--v3-muted);
+}
+
+.v3-structural-card strong {
+  font-family: var(--v3-display);
+  font-size: 1.55rem;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.v3-structural-card p {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.45;
+  color: var(--v3-ink-soft, #cbd5e1);
+}
+
+.v3-structural-card a {
+  margin-top: 2px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--v3-teal);
+  text-decoration: none;
+}
+
+.v3-structural-card a:hover {
+  text-decoration: underline;
+}
+
+.v3-structural-table-wrap {
+  display: grid;
+  gap: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--v3-line);
+}
+
+.v3-structural-table-head h3 {
+  margin: 0 0 3px;
+  font-size: 0.96rem;
+  color: var(--v3-ink);
+}
+
+.v3-structural-table-head p {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--v3-muted);
+}
+
+.v3-table-scroll {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.v3-structural-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.v3-structural-table th,
+.v3-structural-table td {
+  padding: 9px 10px;
+  text-align: left;
+  border-bottom: 1px solid var(--v3-line);
+  white-space: nowrap;
+}
+
+.v3-structural-table thead th {
+  font-size: 0.73rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--v3-muted);
+}
+
+.v3-structural-table tbody tr.is-florida {
+  background: rgba(232, 93, 47, 0.1);
+}
+
+.v3-structural-table tbody tr.is-florida th,
+.v3-structural-table tbody tr.is-florida td {
+  font-weight: 700;
+  color: var(--v3-ink);
+}
+
+@media (max-width: 960px) {
+  .v3-structural-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .v3-structural-grid {
+    grid-template-columns: 1fr;
+  }
+}

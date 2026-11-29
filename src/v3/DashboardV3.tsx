@@ -232,7 +232,7 @@ function DashboardV3() {
             <span>Data updated</span>
             <strong>{formatDateLabel(data.generatedAt)}</strong>
             <small>Latest official labor period: {data.asOfLaborMarket} | Population vintage: {data.asOfPopulation}</small>
-            <a className="v3-briefing-link" href={import.meta.env.BASE_URL}>
+            <a className="v3-briefing-link" href="?view=briefing">
               Open the briefing
             </a>
             <a className="v3-briefing-link" href="?view=atlas">Explore Florida atlas</a>

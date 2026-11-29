@@ -1,59 +1,58 @@
-# Florida's Position in AI Infrastructure Investment
+# Florida's Position in Technology Infrastructure Investment
 
-Updated November 22, 2026. Observation periods vary by source.
+Updated November 24, 2026. Observation periods vary by source.
 
-Florida's regional industries could use more computing. As of September 25, 2026, Florida had no hyperscale data-center campus operating, under construction, or announced. Comparing Florida with similar states takes comparable figures on project capacity, infrastructure costs, construction, and operations, and labor numbers alone can't do it.
+Florida's aerospace, defense, health care, finance, and international trade corridors generate growing demand for large-scale computing. Evaluating where Florida stands against peer states requires separating headline labor indicators from verified project capacity, grid tariffs, water constraints, and local permitting outcomes. As of November 2026, none of Florida's largest proposed data-center campuses has secured final local permitting.
 
 ## Florida unemployment: 4.3%
 
-October 2026, seasonally adjusted. [BLS State Employment and Unemployment, October 2026](https://www.bls.gov/news.release/laus.nr0.htm).
+October 2026, seasonally adjusted, down from 4.8% in May 2026. [BLS State Employment and Unemployment, October 2026 (released November 20, 2026)](https://www.bls.gov/news.release/archives/laus_11202026.htm).
 
 ## Florida monthly payroll change: +8,000
 
-October 2026 change from revised September employment, across all nonfarm industries and subject to revision. [BLS State Employment and Unemployment, October 2026](https://www.bls.gov/news.release/laus.nr0.htm).
+October 2026 change to 10,043,200 nonfarm jobs from a revised September baseline of 10,035,200 (+100,200 from October 2025, which fell 42,600). Earlier preliminary July 2026 gains (+4,500) were revised to a loss of 3,000. [BLS State Employment and Unemployment, October 2026](https://www.bls.gov/news.release/archives/laus_11202026.htm).
 
 ## Texas unemployment: 4.4%
 
-October 2026, seasonally adjusted. Florida's rate was 4.3%. Many things move unemployment, so the gap can't be tied to AI investment. [BLS State Employment and Unemployment, October 2026](https://www.bls.gov/news.release/laus.nr0.htm).
+October 2026, seasonally adjusted, compared with 4.3% in Florida. Broad labor-market rates reflect entire state economies rather than data-center construction alone. [BLS State Employment and Unemployment, October 2026](https://www.bls.gov/news.release/archives/laus_11202026.htm).
 
 ## Florida industrial electricity: 8.93¢ / kWh
 
-August 2026 preliminary state average. A given project's tariff, load profile, and infrastructure charges may differ. [EIA Electric Power Monthly, August 2026](https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_a).
+August 2026 state average industrial retail rate, compared with 7.21¢ in Texas, 8.23¢ in North Carolina, and 6.92¢ in Tennessee. Individual large-load tariffs, substation upgrades, and capacity charges vary by utility. [EIA Electricity Data, August 2026](https://www.eia.gov/electricity/data.php).
 
-## Dallas capacity under construction: 765+ MW
+## Dallas-Fort Worth capacity under construction: 765+ MW
 
-CBRE's H1 2026 Dallas-Fort Worth review reports more than 765 MW under construction, with 95% preleased. Planned development is a separate measure. [CBRE Dallas-Fort Worth Data Center Market, H1 2026](https://www.cbre.com/insights/books/north-america-data-center-trends-h1-2026/dallas-ft-worth-data-center-market).
+CBRE's H1 2026 North America Data Center Trends report records more than 765 MW under construction in Dallas-Fort Worth, with 95% preleased. Active construction is distinct from early land announcements. [CBRE Dallas-Fort Worth Data Center Market, H1 2026](https://www.cbre.com/insights/books/north-america-data-center-trends-h1-2026/dallas-ft-worth-data-center-market).
 
-## Net income migration: $2.36M / hr
+## Largest Florida proposals: None permitted
 
-The Scorecard's current IRS-based hourly equivalent. It tracks household income moving into Florida, which is separate from capital committed to data centers. [Florida Scorecard, checked September 10, 2026](https://thefloridascorecard.org/pillar&c=0&pillar=2).
+The $13.5 billion Sentinel Grove proposal in St. Lucie County was pulled in February 2026 and returned to county review. The $2.84 billion Fort Meade proposal in Polk County remains contested and unpermitted, and Palm Beach County denied Project Tango in July 2026. [Floridanomics State Comparison](https://www.floridanomics.com/?view=dashboard&tab=competition&competitionView=states).
 
-## Data-center legislation: Chapter 2026-65
+## Policy baseline: SB 484 and Amendment 3
 
-CS/CS/SB 484 was approved in May 2026. Its principal effective date is July 1, 2026, with exceptions in the law. [Florida Senate CS/CS/SB 484, Chapter 2026-65](https://www.flsenate.gov/Session/Bill/2026/484).
+Chapter 2026-65 (SB 484) took effect July 1, 2026, and the Florida Public Service Commission voted 5-0 in November 2026 to enforce full cost-of-service protection for investor-owned utility loads of 50 MW or more, leaving municipal utilities and co-ops outside statutory scope. On November 3, 2026, roughly 62% of voters approved Amendment 3 (HJR 1-F), expanding non-school homestead exemptions to $150,000 in 2027 and $250,000 in 2028 while lowering the non-homestead assessment cap to 5%. [Florida Senate CS/CS/SB 484](https://www.flsenate.gov/Session/Bill/2026/484) and [Florida Senate HJR 1-F](https://www.flsenate.gov/Session/Bill/2026F/1).
 
-## What infrastructure investment can add to a region.
+## Economic significance
 
-Building a data center can bring construction, engineering, utility, and operations work. How much, and for how long, depends on the project's design, its spending, how much it buys locally, and its staffing. An announcement is a plan; the region gains when construction finishes and the site operates.
+Large compute and industrial infrastructure campuses generate multi-year construction payrolls, electrical engineering demand, and long-term non-homestead real and tangible personal property tax value. Permanent onsite headcount is modest relative to capital deployed, and rapid server depreciation requires steady refresh investment to hold personal-property rolls over time. Announced capital commitments are not the same as permitted construction or lasting regional output.
 
-Florida's aerospace, health care, finance, and international business may need specialized computing. Whether a project makes commercial sense, and what the community gets from it, has to be worked out one project at a time.
+## Comparability
 
-## Compare the same measures across markets.
+Operating capacity, capacity under construction, announced megawatts, disclosed capital spending, and preleased absorption each measure a different stage of delivery. Credible state comparisons require consistent project definitions, transparent check dates, and separation between early land assemblies and active builds.
 
-Operating capacity, capacity under construction, planned megawatts, capital spending, and net absorption each measure something different. Ranking states on investment takes the same geography and the same definitions for every state.
+## Policy analysis
 
-Florida's project list is still incomplete, so it can't prove a shortfall or explain unemployment.
+Following Amendment 3, Florida counties face tighter non-school general-fund budgets at the same time local residents demand protection from rate shifts and groundwater drawdown. Rigorous project evaluation requires full cost-causation tariffs across investor-owned, municipal, and cooperative utilities, upfront water-management clearance, transparent local consent, and realistic net fiscal math that accounts for tangible personal property depreciation and local service costs.
 
-## Identify costs, risks, and public benefits.
+## Next research priorities
 
-A project review should cover how the project gets its power, grid capacity, water use, local approvals, and who pays for the infrastructure. The new law and the utility regulators' decisions set the specific requirements.
+Tracking Florida's position accurately requires maintaining a verified facility ledger distinguishing announced, permitted, under-construction, and operating capacity alongside grid tariff differentials, water-supply limits, and county-level realized tax collections.
 
-Floridanomics recommends judging each proposal by commitments and costs that can be measured. The public benefit should be shown with evidence on jobs, wages, infrastructure, and economic activity in the region.
+## Sources
 
-## Build a comparable list of projects.
-
-The next step is a list of named facilities that separates those announced, permitted, under construction, and operating. It should include megawatts, disclosed capital, expected and actual jobs, utility arrangements, and water needs.
-
-Occupational wages and supplier activity can then measure the economic effect. Until that list exists, Florida's position on AI infrastructure can't be measured against other states.
-
-This is economic analysis and a research agenda, separate from an impact study or legal advice. [Current data and source notes](https://www.floridanomics.com/?view=dashboard&tab=evidence).
+- [BLS State Employment and Unemployment, October 2026](https://www.bls.gov/news.release/archives/laus_11202026.htm)
+- [EIA Electricity Data, August 2026](https://www.eia.gov/electricity/data.php)
+- [CBRE Dallas-Fort Worth Data Center Market, H1 2026](https://www.cbre.com/insights/books/north-america-data-center-trends-h1-2026/dallas-ft-worth-data-center-market)
+- [Florida Senate CS/CS/SB 484, Chapter 2026-65](https://www.flsenate.gov/Session/Bill/2026/484)
+- [Florida Senate HJR 1-F (Amendment 3)](https://www.flsenate.gov/Session/Bill/2026F/1)
+- [Floridanomics current data and source notes](https://www.floridanomics.com/?view=dashboard&tab=evidence)

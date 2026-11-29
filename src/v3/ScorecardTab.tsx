@@ -1,6 +1,7 @@
 import type { CoreMetricId } from "../lib/dashboard";
 import { IndustryTable, InsightBlock, MetricTable, MetroTable } from "./primitives";
 import { ChartPanel } from "./ChartPanel";
+import { StructuralRealityPanel } from "./StructuralRealityPanel";
 import { FloridaMsaMap } from "../components/FloridaMsaMap";
 import type { FloridaRegion } from "../hooks/usePreferences";
 import type { DashboardDataset } from "../types/dashboard";
@@ -29,6 +30,7 @@ export function ScorecardTab({
       />
       <MetricTable dataset={dataset} selectedMetricId={selectedMetricId} onSelect={onSelectMetric} />
       <InsightBlock section={dataset.scorecard2030} />
+      {dataset.structuralReality ? <StructuralRealityPanel section={dataset.structuralReality} /> : null}
       <InsightBlock section={dataset.distinctives.snowbirdIndex} />
       <FloridaMsaMap
         metros={dataset.metros}

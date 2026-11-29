@@ -13,7 +13,7 @@ const moffitt = { label: "Moffitt · Speros now open", url: "https://www.moffitt
 const fiu = { label: "FIU · Campus construction update", url: "https://news.fiu.edu/2026/fiu-in-the-future-new-buildings-under-construction-to-support-growth-and-innovation", asOf: "2026-03-31" };
 const mayo = { label: "Mayo Clinic · Jacksonville campus buildings", url: "https://www.mayoclinic.org/patient-visitor-guide/florida/campus-buildings-maps", asOf: "2026-09-11" };
 const danfoss = { label: "Danfoss · Tallahassee factory opening", url: "https://www.danfoss.com/en-us/about-danfoss/news/cf/danfoss-turbocor-holds-grand-opening-ceremony-for-new-turbocor-facility-in-tallahassee/", asOf: "2024-05-30" };
-const uf = { label: "UF · 2025–2026 AI year in review", url: "https://ai.ufl.edu/news-archive/news/review-2026/", asOf: "2026-09-11" };
+const uf = { label: "UF · Artificial Intelligence Academic Initiative (AI2)", url: "https://ai.ufl.edu/", asOf: "2026-11-24" };
 const ihmc = { label: "IHMC · Innovation in Action", url: "https://www.ihmc.us/innovation-in-action/", asOf: "2026-09-11" };
 const fgcu = { label: "FGCU · Regional partnerships annual report", url: "https://www.fgcu.edu/about/officeofthepresident/annual-report/elevate-partnerships-for-regional-impact", asOf: "2026-09-11" };
 
@@ -76,7 +76,7 @@ export const REGIONAL_PROFILES: RegionalProfile[] = [
     research: [{ name: "UF HiPerGator", detail: "UF's 2025-2026 review reports completion of the fourth-generation supercomputer installation in September 2025, providing shared computing capacity for research and teaching.", source: uf }],
     projects: [
       { name: "HiPerGator fourth-generation installation", status: "Opened", milestone: "Installation completed September 2025", detail: "UF reports that students, faculty, and staff are using the upgraded system. It gives researchers computing power. It is not commercial data-center capacity.", source: uf },
-      { name: "Danfoss Turbocor factory expansion", status: "Opened", milestone: "May 29, 2024", detail: "The company's $62 million expansion opened in May 2024. Its effect on sales, output, and jobs will show in later data.", source: danfoss },
+      { name: "Danfoss Turbocor factory expansion", status: "Opened", milestone: "May 29, 2024", detail: "The company's $62 million expansion opened in May 2024, doubling local manufacturing capacity as realized output and hiring ramp over multiple years.", source: danfoss },
     ],
   },
   {

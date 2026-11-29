@@ -1465,6 +1465,20 @@ async function main() {
   ensure(data.trade.narrative.watchOuts.length > 0, "trade narrative missing watchOuts", errors);
   ensure(data.trade.narrative.whyItMatters.length > 0, "trade narrative missing whyItMatters", errors);
 
+  if (data.structuralReality) {
+    ensure(isNonEmptyString(data.structuralReality.headline), "structuralReality missing headline", errors);
+    ensure(data.structuralReality.metrics.length >= 4, "structuralReality needs at least 4 metrics", errors);
+    data.structuralReality.metrics.forEach((metric, index) => {
+      ensure(isNonEmptyString(metric.label), `structuralReality metric ${index + 1} missing label`, errors);
+      ensure(isNonEmptyString(metric.value), `structuralReality metric ${index + 1} missing value`, errors);
+      ensure(isPublicSourceUrl(metric.source.url), `structuralReality metric ${index + 1} invalid source URL`, errors);
+    });
+    ensure(data.structuralReality.peerTable.rows.length >= 5, "structuralReality peerTable needs at least 5 states", errors);
+    data.structuralReality.sources.forEach((source, index) => {
+      ensure(isPublicSourceUrl(source.url), `structuralReality source ${index + 1} invalid URL`, errors);
+    });
+  }
+
   if (errors.length > 0) {
     for (const error of errors) {
       console.error(`- ${error}`);

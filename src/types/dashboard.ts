@@ -861,6 +861,41 @@ export type TradeSection = {
   };
 };
 
+export type StructuralRealityMetric = {
+  id: string;
+  label: string;
+  value: string;
+  period: string;
+  context: string;
+  tone: "good" | "warn" | "neutral";
+  source: InsightSource;
+};
+
+export type StructuralPeerRow = {
+  state: string;
+  isFlorida?: boolean;
+  pcpi2024: string;
+  realGdp2025: string;
+  domesticMigration2025: string;
+  rpp2024: string;
+  taxProfile: string;
+};
+
+export type StructuralRealitySection = {
+  eyebrow: string;
+  headline: string;
+  summary: string;
+  reviewedAt: string;
+  metrics: StructuralRealityMetric[];
+  peerTable: {
+    caption: string;
+    note: string;
+    rows: StructuralPeerRow[];
+  };
+  interpretation: string[];
+  sources: InsightSource[];
+};
+
 export type DashboardDataset = {
   generatedAt: string;
   asOfLaborMarket: string;
@@ -914,4 +949,5 @@ export type DashboardDataset = {
   trade: TradeSection;
   leading?: LeadingSection;
   benchmarks?: BenchmarksSection;
+  structuralReality?: StructuralRealitySection;
 };
