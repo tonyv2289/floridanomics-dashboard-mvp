@@ -4682,3 +4682,985 @@ button.v3-table-row {
     grid-template-columns: 1fr;
   }
 }
+
+
+/* CapEx and Megasite Readiness Tab (Option A: measured public indicators) */
+.v3-capex-root {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.v3-capex-num {
+  font-variant-numeric: tabular-nums;
+}
+
+.v3-capex-bold {
+  font-weight: 700;
+}
+
+.v3-capex-sun {
+  color: var(--v3-sun);
+}
+
+.v3-capex-teal {
+  color: var(--v3-teal);
+}
+
+.v3-capex-muted {
+  color: var(--v3-muted);
+}
+
+.v3-capex-masthead {
+  padding: 10px 14px;
+  background: rgba(10, 16, 36, 0.72);
+  border: 1px solid var(--v3-line);
+  border-radius: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: var(--v3-muted);
+}
+
+.v3-capex-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.v3-capex-meta strong {
+  color: var(--v3-text);
+  font-weight: 700;
+}
+
+.v3-capex-dot {
+  color: rgba(148, 163, 184, 0.45);
+}
+
+.v3-capex-disclosure {
+  color: #cbd5e1;
+  font-size: 12px;
+  background: rgba(86, 194, 255, 0.08);
+  border: 1px solid rgba(86, 194, 255, 0.24);
+  padding: 3px 9px;
+  border-radius: 5px;
+}
+
+.v3-capex-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.48fr) minmax(300px, 0.92fr);
+  gap: 22px;
+  align-items: stretch;
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--v3-line);
+}
+
+.v3-capex-eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--v3-sun);
+  margin: 0 0 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.v3-capex-sep {
+  color: var(--v3-muted);
+}
+
+.v3-capex-h1 {
+  font-family: "Sora", sans-serif;
+  font-weight: 800;
+  font-size: clamp(1.75rem, 3vw, 2.15rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin: 0 0 14px;
+  color: var(--v3-text);
+}
+
+.v3-capex-lead {
+  font-size: 15px;
+  color: #cbd5e1;
+  max-width: 630px;
+  margin: 0 0 18px;
+  line-height: 1.55;
+}
+
+.v3-capex-leads {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.v3-capex-lead-card {
+  display: block;
+  text-decoration: none;
+  background: var(--v3-panel);
+  border: 1px solid var(--v3-line);
+  border-radius: 9px;
+  padding: 11px 13px;
+  transition: border-color 0.15s ease;
+}
+
+.v3-capex-lead-card:hover {
+  border-color: rgba(86, 194, 255, 0.45);
+}
+
+.v3-capex-lead-kicker {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--v3-good);
+  margin-bottom: 2px;
+}
+
+.v3-capex-lead-card strong {
+  display: block;
+  font-family: "Sora", sans-serif;
+  font-weight: 800;
+  font-size: 15.5px;
+  color: var(--v3-text);
+  line-height: 1.2;
+}
+
+.v3-capex-lead-detail {
+  display: block;
+  font-size: 11.5px;
+  color: var(--v3-muted);
+  margin-top: 3px;
+  line-height: 1.35;
+}
+
+.v3-capex-outcome {
+  background: var(--v3-panel);
+  border: 1px solid var(--v3-line);
+  border-radius: 12px;
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.v3-capex-badge {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--v3-sun);
+  background: rgba(255, 143, 63, 0.1);
+  border: 1px solid rgba(255, 143, 63, 0.35);
+  padding: 4px 9px;
+  border-radius: 5px;
+}
+
+.v3-capex-outcome-main {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.v3-capex-big {
+  font-family: "Sora", sans-serif;
+  font-weight: 800;
+  font-size: 40px;
+  line-height: 1;
+  color: var(--v3-sun);
+}
+
+.v3-capex-rank {
+  font-family: "Sora", sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--v3-text);
+  background: var(--v3-panel-2);
+  border: 1px solid var(--v3-line);
+  padding: 5px 10px;
+  border-radius: 6px;
+}
+
+.v3-capex-outcome-desc {
+  font-size: 13px;
+  color: #cbd5e1;
+  line-height: 1.45;
+  margin: 8px 0 0;
+}
+
+.v3-capex-outcome-desc a {
+  color: var(--v3-teal);
+}
+
+.v3-capex-outcome-caveat {
+  font-size: 11.5px;
+  color: var(--v3-muted);
+  line-height: 1.4;
+  margin: 6px 0 0;
+}
+
+.v3-capex-contrast {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px solid var(--v3-line);
+}
+
+.v3-capex-mini {
+  background: var(--v3-panel-2);
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+
+.v3-capex-mini span {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--v3-muted);
+}
+
+.v3-capex-mini strong {
+  display: block;
+  font-family: "Sora", sans-serif;
+  font-weight: 800;
+  font-size: 16px;
+  margin-top: 2px;
+}
+
+.v3-capex-mini small {
+  display: block;
+  font-size: 11px;
+  color: var(--v3-muted);
+  margin-top: 2px;
+}
+
+.v3-capex-how {
+  background: var(--v3-panel);
+  border: 1px solid var(--v3-line);
+  border-radius: 10px;
+  padding: 14px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.v3-capex-how p {
+  font-size: 13px;
+  color: #cbd5e1;
+  max-width: 780px;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.v3-capex-how strong {
+  color: var(--v3-text);
+}
+
+.v3-capex-tags {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.v3-capex-rtag {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 4px 9px;
+  border-radius: 5px;
+}
+
+.v3-capex-rtag.is-official {
+  background: rgba(86, 194, 255, 0.12);
+  color: var(--v3-teal);
+  border: 1px solid rgba(86, 194, 255, 0.3);
+}
+
+.v3-capex-rtag.is-pending {
+  background: rgba(255, 143, 63, 0.12);
+  color: var(--v3-sun);
+  border: 1px solid rgba(255, 143, 63, 0.3);
+}
+
+.v3-capex-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1.36fr) minmax(320px, 0.94fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.v3-capex-panel {
+  background: var(--v3-panel);
+  border: 1px solid var(--v3-line);
+  border-radius: 12px;
+  padding: 20px 22px;
+}
+
+.v3-capex-right-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.v3-capex-panel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding-bottom: 13px;
+  margin-bottom: 15px;
+  border-bottom: 1px solid var(--v3-line);
+}
+
+.v3-capex-panel-head h3 {
+  font-family: "Sora", sans-serif;
+  font-weight: 700;
+  font-size: 18px;
+  margin: 0;
+  color: var(--v3-text);
+}
+
+.v3-capex-panel-head small {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--v3-muted);
+}
+
+.v3-capex-pillars {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.v3-capex-pillar {
+  background: var(--v3-panel-2);
+  border: 1px solid var(--v3-line);
+  border-radius: 10px;
+  overflow: hidden;
+  transition: border-color 0.15s ease;
+}
+
+.v3-capex-pillar.is-open {
+  border-color: rgba(255, 143, 63, 0.55);
+}
+
+.v3-capex-pillar-trigger {
+  width: 100%;
+  background: transparent;
+  border: none;
+  color: inherit;
+  padding: 14px 16px;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-family: inherit;
+}
+
+.v3-capex-pillar-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.v3-capex-pillar-title-group {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.v3-capex-pillar-num {
+  font-family: "Sora", sans-serif;
+  font-weight: 800;
+  font-size: 13px;
+  color: var(--v3-sun);
+}
+
+.v3-capex-pillar-name {
+  font-family: "Sora", sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--v3-text);
+}
+
+.v3-capex-pillar-role {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--v3-muted);
+  background: rgba(2, 6, 13, 0.6);
+  padding: 3px 7px;
+  border-radius: 4px;
+}
+
+.v3-capex-pillar-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  white-space: nowrap;
+}
+
+.v3-capex-weight {
+  font-family: "Sora", sans-serif;
+  font-weight: 700;
+  font-size: 12px;
+  color: var(--v3-teal);
+  background: rgba(86, 194, 255, 0.1);
+  border: 1px solid rgba(86, 194, 255, 0.28);
+  padding: 3px 8px;
+  border-radius: 5px;
+}
+
+.v3-capex-chev {
+  color: var(--v3-muted);
+  font-size: 13px;
+  transition: transform 0.15s ease, color 0.15s ease;
+}
+
+.v3-capex-pillar.is-open .v3-capex-chev {
+  transform: rotate(180deg);
+  color: var(--v3-sun);
+}
+
+.v3-capex-pillar-headline {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 12.5px;
+  color: #cbd5e1;
+}
+
+.v3-capex-pillar-active {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--v3-good);
+  background: rgba(62, 232, 176, 0.1);
+  border: 1px solid rgba(62, 232, 176, 0.3);
+  padding: 2px 7px;
+  border-radius: 4px;
+}
+
+.v3-capex-pillar-body {
+  padding: 0 16px 15px;
+  border-top: 1px solid var(--v3-line);
+  background: rgba(2, 6, 13, 0.38);
+}
+
+.v3-capex-pillar-summary {
+  font-size: 13px;
+  color: #cbd5e1;
+  margin: 12px 0;
+  line-height: 1.5;
+}
+
+.v3-capex-subs {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.v3-capex-sub {
+  display: grid;
+  grid-template-columns: 82px minmax(0, 1fr);
+  gap: 10px;
+  align-items: start;
+  padding: 9px 11px;
+  border-radius: 7px;
+  background: var(--v3-panel);
+  border: 1px solid rgba(148, 163, 184, 0.12);
+}
+
+.v3-capex-chip {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  text-align: center;
+  padding: 3px 5px;
+  border-radius: 4px;
+}
+
+.v3-capex-chip.is-red {
+  background: rgba(255, 112, 168, 0.14);
+  color: var(--v3-warn);
+  border: 1px solid rgba(255, 112, 168, 0.35);
+}
+
+.v3-capex-chip.is-amber {
+  background: rgba(255, 143, 63, 0.14);
+  color: var(--v3-sun);
+  border: 1px solid rgba(255, 143, 63, 0.35);
+}
+
+.v3-capex-chip.is-green {
+  background: rgba(62, 232, 176, 0.14);
+  color: var(--v3-good);
+  border: 1px solid rgba(62, 232, 176, 0.35);
+}
+
+.v3-capex-chip.is-info {
+  background: rgba(86, 194, 255, 0.14);
+  color: var(--v3-teal);
+  border: 1px solid rgba(86, 194, 255, 0.35);
+}
+
+.v3-capex-sub-text strong {
+  display: block;
+  font-size: 13px;
+  color: var(--v3-text);
+}
+
+.v3-capex-sub-text span {
+  display: block;
+  font-size: 12px;
+  color: var(--v3-muted);
+  margin-top: 3px;
+  line-height: 1.45;
+}
+
+.v3-capex-sim-actions {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 13px;
+  flex-wrap: wrap;
+}
+
+.v3-capex-preset {
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 7px 11px;
+  border-radius: 6px;
+  cursor: pointer;
+  background: rgba(255, 143, 63, 0.12);
+  color: var(--v3-sun);
+  border: 1px solid rgba(255, 143, 63, 0.45);
+  transition: background-color 0.15s ease;
+}
+
+.v3-capex-preset:hover {
+  background: rgba(255, 143, 63, 0.22);
+}
+
+.v3-capex-reset {
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 7px 11px;
+  border-radius: 6px;
+  cursor: pointer;
+  background: transparent;
+  color: var(--v3-muted);
+  border: 1px solid var(--v3-line);
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.v3-capex-reset:hover {
+  color: var(--v3-text);
+  border-color: rgba(148, 163, 184, 0.4);
+}
+
+.v3-capex-levers {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.v3-capex-lever {
+  width: 100%;
+  text-align: left;
+  font-family: inherit;
+  color: inherit;
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 11px 13px;
+  border-radius: 9px;
+  cursor: pointer;
+  background: var(--v3-panel-2);
+  border: 1px solid var(--v3-line);
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.v3-capex-lever:hover {
+  border-color: rgba(148, 163, 184, 0.42);
+}
+
+.v3-capex-lever.is-active {
+  border-color: var(--v3-good);
+  background: rgba(62, 232, 176, 0.06);
+}
+
+.v3-capex-check {
+  width: 19px;
+  height: 19px;
+  border-radius: 5px;
+  flex-shrink: 0;
+  margin-top: 2px;
+  border: 1.5px solid var(--v3-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 800;
+  color: #02060d;
+}
+
+.v3-capex-lever.is-active .v3-capex-check {
+  background: var(--v3-good);
+  border-color: var(--v3-good);
+}
+
+.v3-capex-lever-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.v3-capex-lever-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.v3-capex-lever-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--v3-text);
+}
+
+.v3-capex-lever-ind {
+  font-family: "Sora", sans-serif;
+  font-weight: 700;
+  font-size: 11px;
+  color: var(--v3-teal);
+  background: rgba(86, 194, 255, 0.1);
+  padding: 2px 6px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+.v3-capex-lever-meta {
+  display: block;
+  font-size: 12px;
+  color: var(--v3-muted);
+  margin-top: 3px;
+  line-height: 1.4;
+}
+
+.v3-capex-lever-time {
+  display: block;
+  font-size: 11px;
+  color: #cbd5e1;
+  margin-top: 4px;
+  font-weight: 600;
+}
+
+.v3-capex-readout {
+  margin-top: 13px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: rgba(2, 6, 13, 0.72);
+  border: 1px solid var(--v3-line);
+  font-size: 12.5px;
+  color: #cbd5e1;
+  line-height: 1.45;
+}
+
+.v3-capex-readout strong {
+  color: var(--v3-sun);
+}
+
+.v3-capex-choices {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.v3-capex-choice {
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--v3-panel-2);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+}
+
+.v3-capex-choice strong {
+  display: block;
+  font-size: 12.5px;
+  color: var(--v3-text);
+}
+
+.v3-capex-choice span {
+  display: block;
+  font-size: 12px;
+  color: var(--v3-muted);
+  margin-top: 2px;
+  line-height: 1.4;
+}
+
+.v3-capex-peer-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.v3-capex-peer-table th {
+  text-align: left;
+  padding: 9px 8px;
+  border-bottom: 1px solid var(--v3-line);
+  white-space: nowrap;
+}
+
+.v3-capex-sort {
+  background: transparent;
+  border: none;
+  color: var(--v3-muted);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 0;
+  transition: color 0.15s ease;
+}
+
+.v3-capex-sort:hover {
+  color: var(--v3-text);
+}
+
+.v3-capex-sort.is-active {
+  color: var(--v3-sun);
+}
+
+.v3-capex-peer-table td {
+  padding: 11px 8px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+  white-space: nowrap;
+}
+
+.v3-capex-peer-table tr.is-fl {
+  background: rgba(255, 143, 63, 0.08);
+}
+
+.v3-capex-peer-table tr.is-fl td:first-child {
+  color: var(--v3-sun);
+  font-weight: 800;
+}
+
+.v3-capex-pill {
+  display: inline-block;
+  font-family: "Sora", sans-serif;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 4px;
+  font-size: 12px;
+}
+
+.v3-capex-pill.is-good {
+  background: rgba(62, 232, 176, 0.14);
+  color: var(--v3-good);
+}
+
+.v3-capex-pill.is-mid {
+  background: rgba(86, 194, 255, 0.14);
+  color: var(--v3-teal);
+}
+
+.v3-capex-pill.is-warn {
+  background: rgba(255, 143, 63, 0.16);
+  color: var(--v3-sun);
+}
+
+.v3-capex-pill.is-bad {
+  background: rgba(255, 112, 168, 0.14);
+  color: var(--v3-warn);
+}
+
+.v3-capex-sector {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--v3-line);
+}
+
+.v3-capex-sector-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.v3-capex-sector-head h4 {
+  font-family: "Sora", sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  margin: 0;
+  color: var(--v3-text);
+}
+
+.v3-capex-sector-head small {
+  font-size: 12px;
+  color: var(--v3-muted);
+}
+
+.v3-capex-sector-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.v3-capex-sector-table th,
+.v3-capex-sector-table td {
+  padding: 8px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.v3-capex-sector-table th:first-child,
+.v3-capex-sector-table td:first-child {
+  text-align: left;
+  white-space: normal;
+}
+
+.v3-capex-sector-table th {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--v3-muted);
+}
+
+.v3-capex-sector-table tr.is-highlight {
+  background: rgba(86, 194, 255, 0.07);
+  font-weight: 700;
+}
+
+.v3-capex-sector-table .is-fl-col {
+  color: var(--v3-sun);
+  font-weight: 800;
+}
+
+.v3-capex-sector-note {
+  font-size: 12px;
+  color: #cbd5e1;
+  margin: 10px 0 0;
+  line-height: 1.45;
+}
+
+.v3-capex-footnote {
+  font-size: 11.5px;
+  color: var(--v3-muted);
+  margin: 8px 0 0;
+  line-height: 1.45;
+}
+
+.v3-capex-doctrine {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.v3-capex-doc-tile {
+  background: var(--v3-panel);
+  border: 1px solid var(--v3-line);
+  border-radius: 10px;
+  padding: 14px 15px;
+}
+
+.v3-capex-doc-tile.is-accent {
+  border-color: rgba(255, 143, 63, 0.45);
+  background: var(--v3-panel-2);
+}
+
+.v3-capex-doc-tile span {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--v3-sun);
+}
+
+.v3-capex-doc-tile strong {
+  display: block;
+  font-family: "Sora", sans-serif;
+  font-size: 15px;
+  margin-top: 4px;
+  color: var(--v3-text);
+}
+
+.v3-capex-doc-tile p {
+  font-size: 12px;
+  color: var(--v3-muted);
+  margin: 4px 0 0;
+  line-height: 1.42;
+}
+
+.v3-capex-sources {
+  padding-top: 14px;
+  border-top: 1px solid var(--v3-line);
+  font-size: 12px;
+  color: var(--v3-muted);
+  line-height: 1.55;
+}
+
+.v3-capex-sources strong {
+  color: var(--v3-text);
+}
+
+.v3-capex-sources a {
+  color: var(--v3-teal);
+}
+
+@media (max-width: 960px) {
+  .v3-capex-hero,
+  .v3-capex-workspace {
+    grid-template-columns: 1fr;
+  }
+  .v3-capex-leads {
+    grid-template-columns: 1fr;
+  }
+  .v3-capex-doctrine {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .v3-capex-doctrine {
+    grid-template-columns: 1fr;
+  }
+}
