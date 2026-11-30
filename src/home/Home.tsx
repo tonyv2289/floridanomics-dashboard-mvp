@@ -485,6 +485,7 @@ export default function Home() {
               <a href={to("?view=dashboard&tab=evidence")}>Sources, dates, and methods</a>.
             </p>
             <nav className="home-foot-links" aria-label="Site information">
+              <a href="https://floridanomics.substack.com/" target="_blank" rel="noreferrer">Briefings</a>
               <a href={to("about/")}>About</a>
               <a href={to("privacy/")}>Privacy</a>
               <a href={to("terms/")}>Terms</a>
