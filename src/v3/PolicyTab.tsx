@@ -1,4 +1,5 @@
 import type { DashboardDataset } from "../types/dashboard";
+import { EdrRevenueModel } from "./EdrRevenueModel";
 import { PolicyMemo } from "./PolicyMemo";
 import { Frame, TerminalSourceList } from "./primitives";
 
@@ -13,12 +14,12 @@ export function PolicyTab({ dataset }: { dataset: DashboardDataset }) {
         </div>
         <dl>
           <div>
-            <dt>Active memos</dt>
-            <dd>{dataset.terminal.policyMemos.length}</dd>
+            <dt>EDR fiscal series</dt>
+            <dd>26 fiscal years</dd>
           </div>
           <div>
-            <dt>Tracked awards</dt>
-            <dd>{dataset.terminal.governmentGrantsLedger.awards.length}</dd>
+            <dt>Active memos</dt>
+            <dd>{dataset.terminal.policyMemos.length}</dd>
           </div>
           <div>
             <dt>Policy standard</dt>
@@ -26,6 +27,8 @@ export function PolicyTab({ dataset }: { dataset: DashboardDataset }) {
           </div>
         </dl>
       </header>
+
+      <EdrRevenueModel />
 
       <PolicyMemo />
 
