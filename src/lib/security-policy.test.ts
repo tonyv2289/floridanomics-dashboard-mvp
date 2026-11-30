@@ -24,6 +24,28 @@ describe("release security safeguards", () => {
     expect(policy.match(/script-src ([^;]+)/)?.[1].trim()).toBe("'self' https://plausible.io");
     expect(policy.match(/connect-src ([^;]+)/)?.[1].trim()).toBe("'self' https://plausible.io");
   });
+  it("keeps strict Plausible-only CSP and analytics tag on every static public HTML page", () => {
+    const staticPages = [
+      "public/about/index.html",
+      "public/briefs/ai-capex-gap/index.html",
+      "public/privacy/index.html",
+      "public/terms/index.html",
+      "public/404.html",
+    ];
+    for (const page of staticPages) {
+      const html = read(page);
+      const policy = html.match(/http-equiv="Content-Security-Policy" content="([^"]+)"/)?.[1] ?? "";
+      expect(policy.match(/script-src ([^;]+)/)?.[1].trim()).toBe("'self' https://plausible.io");
+      expect(policy.match(/connect-src ([^;]+)/)?.[1].trim()).toBe("'self' https://plausible.io");
+      expect(policy).toContain("script-src-attr 'none'");
+      expect(policy).toContain("object-src 'none'");
+      expect(policy).toContain("base-uri 'none'");
+      expect(policy).toContain("form-action 'none'");
+      expect(html).toContain('<meta name="referrer" content="no-referrer"');
+      expect(html).toContain('data-domain="floridanomics.com"');
+      expect(html).toContain('src="https://plausible.io/js/script.outbound-links.js"');
+    }
+  });
   it("keeps committed environment files credential-free", () => {
     const assignments = (text: string) => text.split("\n").filter((line) => /^\w+=/.test(line));
     expect(assignments(read(".env.production"))).toEqual(["VITE_PUBLIC_URL=https://www.floridanomics.com/"]);

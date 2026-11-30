@@ -3,10 +3,12 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'self'; form-action 'none'" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://plausible.io; script-src-attr 'none'; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'; connect-src 'self' https://plausible.io; object-src 'none'; frame-src 'none'; upgrade-insecure-requests" />
+    <meta name="referrer" content="no-referrer" />
     <meta name="robots" content="noindex" />
     <title>Page not found | Floridanomics</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script defer data-domain="floridanomics.com" src="https://plausible.io/js/script.outbound-links.js"></script>
     <style>
       :root { color-scheme: dark; }
       body {
