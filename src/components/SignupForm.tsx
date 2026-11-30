@@ -26,7 +26,7 @@ export function SignupForm({ source = "dashboard", variant = "dashboard" }: Sign
       <div className="signup-copy">
         <p className="signup-kicker">Floridanomics Briefing</p>
         <h2>Get the briefing by email.</h2>
-        <p>Sent after major Florida data releases, with extra briefs when the news calls for one.</p>
+        <p>Sent after major Florida data releases, with extra briefs when the news calls for one. <a href="https://floridanomics.substack.com/" target="_blank" rel="noreferrer">Read past briefings on Substack</a>.</p>
       </div>
       <div className="signup-fields">
         <div className="signup-row">

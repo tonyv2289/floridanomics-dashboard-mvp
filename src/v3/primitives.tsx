@@ -281,6 +281,7 @@ export function SourceFooter({ dataset, compact = false }: { dataset: DashboardD
     <div className="v3-source-policies">
       <a href={`${import.meta.env.BASE_URL}?tab=evidence#methodology`}>Methodology</a>
       <a href={`${import.meta.env.BASE_URL}?tab=evidence#corrections`}>Corrections policy</a>
+      <a href="https://floridanomics.substack.com/" target="_blank" rel="noreferrer">Briefings</a>
       <a href={`${import.meta.env.BASE_URL}about/`}>About</a>
       <a href={`${import.meta.env.BASE_URL}privacy/`}>Privacy</a>
       <a href={`${import.meta.env.BASE_URL}terms/`}>Terms</a>

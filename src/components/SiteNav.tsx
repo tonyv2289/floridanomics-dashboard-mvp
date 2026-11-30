@@ -15,6 +15,6 @@ export function SiteNav({ active, base = import.meta.env.BASE_URL }: { active: S
     <a className="site-wordmark" href={base} aria-label="Floridanomics home">FLORIDA<span>NOMICS</span></a>
     <nav aria-label="Main navigation">{SITE_SECTIONS.map((section) =>
       <a key={section.id} href={`${base}${section.query}`} aria-current={active === section.id ? "page" : undefined}>{section.label}</a>,
-    )}</nav>
+    )}<a href="https://floridanomics.substack.com/" target="_blank" rel="noreferrer">Newsletter</a></nav>
   </header>;
 }
