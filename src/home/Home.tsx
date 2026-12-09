@@ -210,6 +210,8 @@ export default function Home() {
               <div className="home-actions">
                 <a className="home-cta" href={to("?view=dashboard&tab=brief")}>Open the dashboard</a>
                 <a className="home-secondary" href={to("?view=dashboard&tab=capex")}>CapEx readiness</a>
+                <a className="home-secondary" href={to("?view=dashboard&tab=ecosystem")}>Ecosystem &amp; assets</a>
+                <a className="home-secondary" href={to("?view=dashboard&tab=policy#edr-revenues")}>26-year EDR model</a>
                 <a className="home-secondary" href={to("?view=briefing")}>Read the briefing</a>
               </div>
               <p className="home-source">
@@ -430,6 +432,44 @@ export default function Home() {
           </div>
         </section>
       ) : null}
+
+      <section className="home-decisions" aria-labelledby="home-decisions-title">
+        <div className="home-wrap">
+          <div className="home-section-head">
+            <p className="home-kicker">Start by decision</p>
+            <h2 id="home-decisions-title">Three tools built for action.</h2>
+          </div>
+          <div className="home-decision-grid">
+            <article className="home-decision-card">
+              <span className="home-decision-role">Site Selector &amp; CEO</span>
+              <h3>Where can a $1B+ project get power, land, and permits fast?</h3>
+              <p>Benchmark Florida against five competitor states on megasites, electric load, tax load, and shovel-ready industrial parks.</p>
+              <div className="home-decision-links">
+                <a href={to("?view=dashboard&tab=capex")}>CapEx readiness &rarr;</a>
+                <a href={to("?view=dashboard&tab=ecosystem")}>38 critical assets map &rarr;</a>
+              </div>
+            </article>
+            <article className="home-decision-card">
+              <span className="home-decision-role">Policymaker &amp; Fiscal Lead</span>
+              <h3>How does Florida&apos;s $52.3B revenue base hold up through FY 31-32?</h3>
+              <p>Stress-test 26 years of Florida EDR tax actuals and consensus forecasts under baseline, CapEx boom, and recession scenarios.</p>
+              <div className="home-decision-links">
+                <a href={to("?view=dashboard&tab=policy#edr-revenues")}>26-year EDR model &rarr;</a>
+                <a href={to("?view=dashboard&tab=policy")}>Policy watch &rarr;</a>
+              </div>
+            </article>
+            <article className="home-decision-card">
+              <span className="home-decision-role">Investor &amp; Regional Builder</span>
+              <h3>What defense, chip, space, and port assets sit across eight regions?</h3>
+              <p>Explore 66 verified institutions, 38 physical assets, and 13 cross-regional corridors connecting Florida&apos;s innovation hubs.</p>
+              <div className="home-decision-links">
+                <a href={to("?view=dashboard&tab=ecosystem")}>Ecosystem &amp; assets &rarr;</a>
+                <a href={to("?view=dashboard&tab=ecosystem&ecoView=corridors")}>13 alignment corridors &rarr;</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
 
       <section className="home-enter" aria-labelledby="home-enter-title">
         <div className="home-wrap">

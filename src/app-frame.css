@@ -10,8 +10,8 @@
 .site-header nav a { color:#a6b5c8; text-decoration:none; font-size:.875rem; padding:.65rem 0; border-bottom:2px solid transparent; }
 .site-header nav a[aria-current], .site-header nav a:hover { color:#e8eef9; border-color:#ff8f3f; }
 .site-header a:focus-visible { outline:2px solid #479cff; outline-offset:5px; }
-.section-tabs { display:flex; flex-wrap:wrap; gap:.5rem; padding:1rem 0; margin:0 0 1rem; border-bottom:1px solid #23303f; }
-.section-tabs button { cursor:pointer; background:transparent; font:inherit; font-size:.875rem; color:#a6b5c8; border:1px solid transparent; border-radius:4px; padding:.65rem .85rem; }
+.section-tabs { display:flex; flex-wrap:wrap; gap:.3rem; padding:.85rem 0; margin:0 0 1rem; border-bottom:1px solid #23303f; }
+.section-tabs button { cursor:pointer; background:transparent; font:inherit; font-size:.81rem; color:#a6b5c8; border:1px solid transparent; border-radius:4px; padding:.5rem .68rem; white-space:nowrap; }
 .section-tabs button[aria-current], .section-tabs button:hover { color:#e8eef9; background:#111e30; border-color:#425369; }
 .section-tabs button:focus-visible { outline:2px solid #ff8f3f; outline-offset:3px; }
 .freshness-notice { margin:1rem 0; padding:.9rem 1.1rem; border-left:2px solid #ff8f3f; background:#101a29; color:#bccadd; font-size:.875rem; line-height:1.65; }

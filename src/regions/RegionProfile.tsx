@@ -21,8 +21,8 @@ export function RegionProfile({ profile, economy, base = "/" }: { profile: Regio
   };
   return <main className="region-page" id="region-main">
     <div className="region-breadcrumb"><a href={`${base}?view=atlas`}>← All regions</a><span>Regional profile · Reviewed {profile.reviewedAt}</span></div>
-    <header className="region-heading"><p className="region-kicker">Florida Brain / Regional Economy</p><h1>{profile.title}</h1><p>{profile.description}</p>
-      <div className="region-actions"><a href={`${base}?view=atlas&region=${profile.id}`}>See this region on the map ↗</a><button type="button" onClick={copyLink}>Copy profile link</button><span role="status">{shareStatus}</span></div>
+    <header className="region-heading"><p className="region-kicker">Floridanomics / Regional Economy</p><h1>{profile.title}</h1><p>{profile.description}</p>
+      <div className="region-actions"><a href={`${base}?view=atlas&region=${profile.id}`}>See this region on the map ↗</a><a href={`${base}?view=dashboard&tab=ecosystem&ecoRegion=${profile.id}`}>Critical assets &amp; institutions →</a><button type="button" onClick={copyLink}>Copy profile link</button><span role="status">{shareStatus}</span></div>
     </header>
     <div className="region-layout"><div>
       <section className="region-section"><h2>The Economic Read</h2><p>{profile.read}</p><p className="region-small">Floridanomics analysis, based on the institutions and sources below. Not an official forecast or a measured impact estimate.</p></section>

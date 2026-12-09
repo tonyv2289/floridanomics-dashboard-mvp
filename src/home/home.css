@@ -268,3 +268,14 @@ a.home-dest-row:hover .home-dest-go { transform: translateX(4px); }
   .home-ticks i, .home-stops li::before, .home-card > * { transition: none; }
 }
 @keyframes home-fade { from { opacity: 0.35; } to { opacity: 1; } }
+
+.home-decisions { padding: 64px 0 24px; border-top: 1px solid var(--home-line); }
+.home-decision-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 24px; }
+.home-decision-card { display: flex; flex-direction: column; gap: 10px; padding: 22px; border: 1px solid var(--home-line); border-radius: 12px; background: rgba(10, 16, 36, 0.72); }
+.home-decision-role { font: 700 11px/1 var(--home-body); text-transform: uppercase; letter-spacing: 0.08em; color: var(--home-sun); }
+.home-decision-card h3 { margin: 0; font: 700 18px/1.28 var(--home-display); color: var(--home-text); }
+.home-decision-card p { margin: 0; font: 400 14px/1.55 var(--home-body); color: #c6d1df; flex: 1; }
+.home-decision-links { display: flex; flex-wrap: wrap; gap: 12px 16px; padding-top: 8px; border-top: 1px solid rgba(148, 163, 184, 0.14); }
+.home-decision-links a { font: 700 13px/1 var(--home-body); color: #56c2ff; text-decoration: none; }
+.home-decision-links a:hover { color: var(--home-sun); text-decoration: underline; }
+@media (max-width: 900px) { .home-decision-grid { grid-template-columns: 1fr; } }

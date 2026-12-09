@@ -1,16 +1,21 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { FloridaAssetsMap } from "./FloridaAssetsMap";
 import {
+  ECOSYSTEM_ASSET_CATEGORIES,
   ECOSYSTEM_ASSETS,
   ECOSYSTEM_CORRIDORS,
   ECOSYSTEM_DOMAIN_LABELS,
   ECOSYSTEM_ENTITIES,
   ECOSYSTEM_META,
   ECOSYSTEM_REGIONS,
+  type EcosystemAssetCategory,
   type EcosystemAssetStatus,
   type EcosystemRegionId,
 } from "./florida-ecosystem";
+import { readSearchParam } from "./url";
 
 type EcosystemSubView = "assets" | "institutions" | "corridors";
+type SiteSpecFilter = "all" | "megasite" | "highPower" | "rail" | "portAccess" | "fastPermit";
 
 const STATUS_LABELS: Record<EcosystemAssetStatus, string> = {
   operating: "Operating",
@@ -18,14 +23,49 @@ const STATUS_LABELS: Record<EcosystemAssetStatus, string> = {
   planned: "Planned",
 };
 
+const SPEC_FILTERS: Array<{ id: SiteSpecFilter; label: string }> = [
+  { id: "all", label: "All assets" },
+  { id: "megasite", label: "Shovel-ready megasites" },
+  { id: "highPower", label: "High-voltage / 100+ MW" },
+  { id: "rail", label: "Class I rail" },
+  { id: "portAccess", label: "Deepwater port" },
+  { id: "fastPermit", label: "Fast permitting" },
+];
+
+const VALID_REGIONS = new Set<string>(ECOSYSTEM_REGIONS.map((r) => r.id));
+
+function readInitialRegion(): EcosystemRegionId | "all" {
+  const param = readSearchParam("ecoRegion");
+  if (param && VALID_REGIONS.has(param)) return param as EcosystemRegionId;
+  return "all";
+}
+
+function readInitialView(): EcosystemSubView {
+  const param = readSearchParam("ecoView");
+  if (param === "assets" || param === "institutions" || param === "corridors") return param;
+  return "assets";
+}
+
 export function EcosystemTab() {
-  const [selectedRegion, setSelectedRegion] = useState<EcosystemRegionId | "all">("all");
-  const [subView, setSubView] = useState<EcosystemSubView>("assets");
+  const [selectedRegion, setSelectedRegion] = useState<EcosystemRegionId | "all">(readInitialRegion);
+  const [subView, setSubView] = useState<EcosystemSubView>(readInitialView);
   const [statusFilter, setStatusFilter] = useState<EcosystemAssetStatus | "all">("all");
-  const [assetCategoryFilter, setAssetCategoryFilter] = useState<string>("all");
+  const [assetCategoryFilter, setAssetCategoryFilter] = useState<EcosystemAssetCategory | "all">("all");
+  const [specFilter, setSpecFilter] = useState<SiteSpecFilter>("all");
+  const [selectedAssetId, setSelectedAssetId] = useState<string | null>(null);
   const [domainFilter, setDomainFilter] = useState<string>("all");
   const [entityCategoryFilter, setEntityCategoryFilter] = useState<string>("all");
   const [query, setQuery] = useState<string>("");
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const url = new URL(window.location.href);
+    if (selectedRegion === "all") url.searchParams.delete("ecoRegion");
+    else url.searchParams.set("ecoRegion", selectedRegion);
+    if (subView === "assets") url.searchParams.delete("ecoView");
+    else url.searchParams.set("ecoView", subView);
+    window.history.replaceState({}, "", url);
+  }, [selectedRegion, subView]);
 
   const regionById = useMemo(
     () => new Map(ECOSYSTEM_REGIONS.map((r) => [r.id, r])),
@@ -38,11 +78,6 @@ export function EcosystemTab() {
   );
 
   const activeRegion = selectedRegion === "all" ? null : regionById.get(selectedRegion) ?? null;
-
-  const assetCategories = useMemo(
-    () => Array.from(new Set(ECOSYSTEM_ASSETS.map((a) => a.categoryLabel))).sort(),
-    [],
-  );
 
   const entityCategories = useMemo(
     () => Array.from(new Set(ECOSYSTEM_ENTITIES.map((e) => e.categoryLabel))).sort(),
@@ -60,15 +95,19 @@ export function EcosystemTab() {
     return ECOSYSTEM_ASSETS.filter((asset) => {
       if (selectedRegion !== "all" && asset.regionId !== selectedRegion) return false;
       if (statusFilter !== "all" && asset.status !== statusFilter) return false;
-      if (assetCategoryFilter !== "all" && asset.categoryLabel !== assetCategoryFilter) return false;
+      if (assetCategoryFilter !== "all" && asset.category !== assetCategoryFilter) return false;
+      if (specFilter !== "all" && !asset.siteSpecs?.[specFilter]) return false;
       if (q) {
         const reg = regionById.get(asset.regionId);
-        const hay = `${asset.name} ${asset.categoryLabel} ${asset.whyCritical} ${reg?.name ?? ""}`.toLowerCase();
+        const specText = asset.siteSpecs
+          ? `${asset.siteSpecs.acres ?? ""} ${asset.siteSpecs.powerLabel ?? ""} ${asset.siteSpecs.permitDays ?? ""}`
+          : "";
+        const hay = `${asset.name} ${asset.category} ${asset.whyCritical} ${specText} ${reg?.name ?? ""}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
     });
-  }, [selectedRegion, statusFilter, assetCategoryFilter, q, regionById]);
+  }, [selectedRegion, statusFilter, assetCategoryFilter, specFilter, q, regionById]);
 
   const filteredEntities = useMemo(() => {
     return ECOSYSTEM_ENTITIES.filter((entity) => {
@@ -110,6 +149,14 @@ export function EcosystemTab() {
   const base = import.meta.env.BASE_URL || "/";
   const toBase = (rel: string) => `${base}${rel.replace(/^\//, "")}`;
 
+  const jumpToEntity = (entityName: string) => {
+    setSelectedRegion("all");
+    setDomainFilter("all");
+    setEntityCategoryFilter("all");
+    setQuery(entityName);
+    setSubView("institutions");
+  };
+
   return (
     <div className="v3-eco-root">
       <div className="v3-eco-masthead">
@@ -125,12 +172,20 @@ export function EcosystemTab() {
 
       <section className="v3-eco-hero" aria-label="Florida Ecosystem and Critical Infrastructure overview">
         <div className="v3-eco-hero-copy">
-          <p className="v3-eco-eyebrow">EIGHT REGIONS &middot; ONE OPERATING SYSTEM</p>
+          <p className="v3-eco-eyebrow">EIGHT CANONICAL REGIONS &middot; ONE OPERATING SYSTEM</p>
           <h2 className="v3-eco-h1">
             Florida has the physical assets.{" "}
             <span className="v3-eco-sun">Statewide alignment is the multiplier.</span>
           </h2>
           <p className="v3-eco-lead">{ECOSYSTEM_META.thesis}</p>
+          <div className="v3-eco-hero-links">
+            <a className="v3-eco-region-link" href={toBase("?view=dashboard&tab=capex")}>
+              Compare CapEx readiness vs. 5 peer states &rarr;
+            </a>
+            <a className="v3-eco-secondary-link" href={toBase("?view=dashboard&tab=policy#edr-revenues")}>
+              Open 26-year EDR revenue model &rarr;
+            </a>
+          </div>
         </div>
 
         <div className="v3-eco-kpis" aria-label="Statewide inventory totals">
@@ -147,9 +202,9 @@ export function EcosystemTab() {
             <p>Universities, ports, utilities, labs, capital, and EDOs</p>
           </article>
           <article className="v3-eco-kpi">
-            <span>Regions Mapped</span>
+            <span>Canonical Regions</span>
             <strong className="v3-eco-good">{ECOSYSTEM_REGIONS.length}</strong>
-            <p>Panhandle and Jacksonville through South Florida</p>
+            <p>Aligned 1-to-1 with regional labor profiles</p>
           </article>
           <article className="v3-eco-kpi">
             <span>Alignment Corridors</span>
@@ -160,6 +215,9 @@ export function EcosystemTab() {
       </section>
 
       <section className="v3-eco-regions" aria-label="Filter by Florida region">
+        <p className="v3-eco-pill-legend">
+          Filter by region <span>(counts show critical assets / anchor institutions)</span>
+        </p>
         <div className="v3-eco-region-pills" role="tablist" aria-label="Florida regions">
           <button
             type="button"
@@ -168,7 +226,7 @@ export function EcosystemTab() {
             className={selectedRegion === "all" ? "v3-eco-pill is-active" : "v3-eco-pill"}
             onClick={() => setSelectedRegion("all")}
           >
-            All Florida <em>{ECOSYSTEM_ASSETS.length} assets</em>
+            All Florida <em>{ECOSYSTEM_ASSETS.length} / {ECOSYSTEM_ENTITIES.length}</em>
           </button>
           {ECOSYSTEM_REGIONS.map((region) => (
             <button
@@ -192,7 +250,7 @@ export function EcosystemTab() {
                 <h3>{activeRegion.name}</h3>
               </div>
               <a className="v3-eco-region-link" href={toBase(activeRegion.regionHref)}>
-                Open regional labor &amp; economic profile &rarr;
+                Open {activeRegion.shortName} labor &amp; economic profile &rarr;
               </a>
             </div>
             <div className="v3-eco-region-cols">
@@ -219,7 +277,7 @@ export function EcosystemTab() {
               className={subView === "assets" ? "v3-eco-subtab is-active" : "v3-eco-subtab"}
               onClick={() => setSubView("assets")}
             >
-              Critical Infrastructure ({filteredAssets.length})
+              Critical Infrastructure Map &amp; List ({filteredAssets.length})
             </button>
             <button
               type="button"
@@ -248,7 +306,7 @@ export function EcosystemTab() {
                 type="search"
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
-                placeholder="Search megasites, MW, ports, labs, cities..."
+                placeholder="Search assets, cities, MW..."
               />
             </label>
 
@@ -267,10 +325,10 @@ export function EcosystemTab() {
                 <select
                   aria-label="Filter by asset category"
                   value={assetCategoryFilter}
-                  onChange={(event) => setAssetCategoryFilter(event.target.value)}
+                  onChange={(event) => setAssetCategoryFilter(event.target.value as EcosystemAssetCategory | "all")}
                 >
-                  <option value="all">All asset types</option>
-                  {assetCategories.map((cat) => (
+                  <option value="all">All 7 categories</option>
+                  {ECOSYSTEM_ASSET_CATEGORIES.map((cat) => (
                     <option key={cat} value={cat}>{cat}</option>
                   ))}
                 </select>
@@ -318,35 +376,87 @@ export function EcosystemTab() {
         </div>
 
         {subView === "assets" ? (
-          <div className="v3-eco-grid">
-            {filteredAssets.length === 0 ? (
-              <p className="v3-eco-empty">No critical assets match the current filter. Clear search or choose All Florida.</p>
-            ) : (
-              filteredAssets.map((asset) => {
-                const reg = regionById.get(asset.regionId);
-                return (
-                  <article key={asset.id} className="v3-eco-card">
-                    <div className="v3-eco-card-top">
-                      <span className={`v3-eco-status is-${asset.status}`}>
-                        {STATUS_LABELS[asset.status]}
-                      </span>
-                      <span className="v3-eco-cat">{asset.categoryLabel}</span>
-                    </div>
-                    <h3>{asset.name}</h3>
-                    <p className="v3-eco-body">{asset.whyCritical}</p>
-                    <div className="v3-eco-card-foot">
-                      <span className="v3-eco-region-tag">{reg?.shortName ?? asset.regionId}</span>
-                      {reg ? (
-                        <a href={toBase(reg.regionHref)} className="v3-eco-inline-link">
-                          Region data &rarr;
-                        </a>
+          <>
+            <div className="v3-eco-spec-bar" aria-label="Site-selector infrastructure filters">
+              <span>Site-selector filters:</span>
+              {SPEC_FILTERS.map((item) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  className={specFilter === item.id ? "v3-eco-spec-btn is-active" : "v3-eco-spec-btn"}
+                  onClick={() => setSpecFilter(item.id)}
+                >
+                  {item.label}
+                </button>
+              ))}
+            </div>
+
+            <FloridaAssetsMap
+              assets={filteredAssets}
+              selectedAssetId={selectedAssetId}
+              onSelectAsset={setSelectedAssetId}
+              regionById={regionById}
+              toBase={toBase}
+            />
+
+            <div className="v3-eco-grid">
+              {filteredAssets.length === 0 ? (
+                <p className="v3-eco-empty">No critical assets match the current filter. Clear search or choose All assets.</p>
+              ) : (
+                filteredAssets.map((asset) => {
+                  const reg = regionById.get(asset.regionId);
+                  const isSelected = selectedAssetId === asset.id;
+                  return (
+                    <article
+                      key={asset.id}
+                      className={isSelected ? "v3-eco-card is-highlighted" : "v3-eco-card"}
+                    >
+                      <div className="v3-eco-card-top">
+                        <span className={`v3-eco-status is-${asset.status}`}>
+                          {STATUS_LABELS[asset.status]}
+                        </span>
+                        <span className="v3-eco-cat">{asset.category}</span>
+                      </div>
+                      <h3>
+                        <button
+                          type="button"
+                          className="v3-eco-card-title-btn"
+                          onClick={() => setSelectedAssetId(asset.id)}
+                        >
+                          {asset.name}
+                        </button>
+                      </h3>
+                      <p className="v3-eco-body">{asset.whyCritical}</p>
+                      {asset.siteSpecs ? (
+                        <div className="v3-eco-spec-chips">
+                          {asset.siteSpecs.acres ? <span>{asset.siteSpecs.acres}</span> : null}
+                          {asset.siteSpecs.powerLabel ? <span>{asset.siteSpecs.powerLabel}</span> : null}
+                          {asset.siteSpecs.permitDays ? <span>{asset.siteSpecs.permitDays}</span> : null}
+                          {asset.siteSpecs.rail ? <span>Class I Rail</span> : null}
+                          {asset.siteSpecs.portAccess ? <span>Port Access</span> : null}
+                        </div>
                       ) : null}
-                    </div>
-                  </article>
-                );
-              })
-            )}
-          </div>
+                      <div className="v3-eco-card-foot">
+                        <a
+                          href={asset.sourceUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="v3-eco-inline-link"
+                        >
+                          {asset.sourceLabel} &#8599;
+                        </a>
+                        {reg ? (
+                          <a href={toBase(reg.regionHref)} className="v3-eco-muted-link">
+                            {reg.shortName} &rarr;
+                          </a>
+                        ) : null}
+                      </div>
+                    </article>
+                  );
+                })
+              )}
+            </div>
+          </>
         ) : null}
 
         {subView === "institutions" ? (
@@ -383,7 +493,7 @@ export function EcosystemTab() {
                       </a>
                       {reg ? (
                         <a href={toBase(reg.regionHref)} className="v3-eco-muted-link">
-                          {reg.shortName} profile
+                          {reg.shortName} profile &rarr;
                         </a>
                       ) : null}
                     </div>
@@ -424,6 +534,25 @@ export function EcosystemTab() {
                     <div>
                       <span>CapEx &amp; Federal Opportunity</span>
                       <p>{corridor.economicPrize}</p>
+                    </div>
+                  </div>
+                  <div className="v3-eco-anchor-links" aria-label="Connected institutions">
+                    <span>Explore connected anchors:</span>
+                    <div>
+                      {corridor.nodeIds.map((nid) => {
+                        const ent = entityById.get(nid);
+                        if (!ent) return null;
+                        return (
+                          <button
+                            key={nid}
+                            type="button"
+                            className="v3-eco-anchor-chip"
+                            onClick={() => jumpToEntity(ent.name)}
+                          >
+                            {ent.name.split(" (")[0]}
+                          </button>
+                        );
+                      })}
                     </div>
                   </div>
                 </article>

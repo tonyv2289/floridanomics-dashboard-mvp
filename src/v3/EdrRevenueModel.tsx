@@ -176,6 +176,13 @@ export function EdrRevenueModel() {
           </label>
         </div>
 
+        <div className="v3-edr-takeaway" role="note">
+          <strong>Bottom line before the sliders:</strong> Florida&apos;s $52.34B General Revenue base draws 72.5% from
+          sales tax and 11.2% from corporate income tax. Under Fall 2026 EDR baseline growth (~2.1%/yr), projected
+          commitments open a ~$1.0B shortfall by FY 29-30; faster corporate and industrial CapEx growth closes it, while
+          a 2008-style downturn widens it sharply.
+        </div>
+
         <div className="v3-edr-kpis">
           {tab === "gr" ? (
             <>
@@ -334,7 +341,7 @@ export function EdrRevenueModel() {
 
             {/* X-axis fiscal year labels */}
             {EDR_REVENUE_ROWS.map((row, i) =>
-              i % 3 === 0 || i === n - 1 ? (
+              (i % 3 === 0 && i < n - 2) || i === n - 1 ? (
                 <text
                   key={row.fy}
                   x={xOf(i)}
