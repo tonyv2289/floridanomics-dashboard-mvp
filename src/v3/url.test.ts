@@ -11,6 +11,7 @@ describe("v3 URL guards", () => {
 
   it("preserves specialist views and rejects unknown tabs", () => {
     expect(isV3TabId("capex")).toBe(true);
+    expect(isV3TabId("ecosystem")).toBe(true);
     expect(isV3TabId("talent")).toBe(true);
     expect(isV3TabId("strategy")).toBe(true);
     expect(isV3TabId("news")).toBe(false);

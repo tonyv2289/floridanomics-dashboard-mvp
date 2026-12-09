@@ -31,6 +31,7 @@ import {
 // Secondary views are lazy-loaded so they stay off the default Brief landing.
 const CompetitionTab = lazy(() => import("./CompetitionTab").then((m) => ({ default: m.CompetitionTab })));
 const CapExReadinessTab = lazy(() => import("./CapExReadinessTab").then((m) => ({ default: m.CapExReadinessTab })));
+const EcosystemTab = lazy(() => import("./EcosystemTab").then((m) => ({ default: m.EcosystemTab })));
 const EvidenceTab = lazy(() => import("./EvidenceTab").then((m) => ({ default: m.EvidenceTab })));
 const PolicyTab = lazy(() => import("./PolicyTab").then((m) => ({ default: m.PolicyTab })));
 const StrategyTab = lazy(() => import("./StrategyTab").then((m) => ({ default: m.StrategyTab })));
@@ -275,6 +276,7 @@ function DashboardV3() {
             />
           ) : null}
           {activeTab === "capex" ? <CapExReadinessTab /> : null}
+          {activeTab === "ecosystem" ? <EcosystemTab /> : null}
           {activeTab === "strategy" ? <StrategyTab dataset={data} /> : null}
           {activeTab === "talent" ? (
             <TalentTab
