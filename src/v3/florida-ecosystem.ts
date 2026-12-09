@@ -1,17 +1,37 @@
-// Auto-generated public-safe Florida Ecosystem & Critical Infrastructure dataset (v2.1).
-// Strictly filtered to official public institutional descriptions, verified HTTPS URLs, and independent Floridanomics analysis.
+// Auto-generated public-safe Florida Ecosystem & Critical Infrastructure dataset (v2.2).
+// Canonical 8-region taxonomy matching src/regions/profiles.ts, verified HTTPS sources, coordinates, and site-readiness specs.
 
 export type EcosystemRegionId =
-  | "panhandle-nwfl"
-  | "northeast-jax"
+  | "panhandle"
   | "north-central"
-  | "central-space-coast"
+  | "northeast"
+  | "orlando-osceola"
+  | "space-coast"
   | "tampa-bay"
-  | "southwest-heartland"
-  | "palm-beach-treasure"
+  | "southwest"
   | "south-florida";
 
 export type EcosystemAssetStatus = "operating" | "under_construction" | "planned";
+
+export type EcosystemAssetCategory =
+  | "Industrial Megasites"
+  | "Energy & Grid"
+  | "Maritime & Ports"
+  | "Defense & Aerospace"
+  | "Space & Launch"
+  | "Semiconductors & Compute"
+  | "Biomedical & Ocean Tech";
+
+export interface EcosystemSiteSpecs {
+  acres?: string;
+  powerLabel?: string;
+  permitDays?: string;
+  megasite: boolean;
+  highPower: boolean;
+  rail: boolean;
+  fastPermit: boolean;
+  portAccess: boolean;
+}
 
 export interface EcosystemRegion {
   id: EcosystemRegionId;
@@ -29,10 +49,15 @@ export interface EcosystemAsset {
   id: string;
   name: string;
   regionId: EcosystemRegionId;
-  category: string;
-  categoryLabel: string;
+  category: EcosystemAssetCategory;
   status: EcosystemAssetStatus;
   whyCritical: string;
+  lat: number;
+  lon: number;
+  sourceLabel: string;
+  sourceUrl: string;
+  asOf: string;
+  siteSpecs?: EcosystemSiteSpecs;
 }
 
 export interface EcosystemEntity {
@@ -58,13 +83,23 @@ export interface EcosystemCorridor {
 }
 
 export const ECOSYSTEM_META = {
-  version: "2.1",
+  version: "2.2",
   updatedOn: "2026-12-09",
   disclosure:
-    "Public institutional directory compiled from official agency, university, utility, seaport, and economic development records. Published independently by Floridanomics, LLC.",
+    "Public institutional and infrastructure directory compiled from official agency, university, utility, seaport, and economic development records. Published independently by Floridanomics, LLC.",
   thesis:
-    "Florida already holds world-class defense ranges, seaports, research universities, biomedical campuses, utilities, and certified industrial megasites. The gap is statewide alignment across eight disparate regions.",
+    "Florida already holds world-class defense ranges, deepwater seaports, research universities, biomedical campuses, utilities, and certified industrial megasites. The multiplier is statewide alignment across eight regions.",
 } as const;
+
+export const ECOSYSTEM_ASSET_CATEGORIES: EcosystemAssetCategory[] = [
+  "Industrial Megasites",
+  "Energy & Grid",
+  "Maritime & Ports",
+  "Defense & Aerospace",
+  "Space & Launch",
+  "Semiconductors & Compute",
+  "Biomedical & Ocean Tech",
+];
 
 export const ECOSYSTEM_DOMAIN_LABELS: Record<string, string> = {
   "defense_natsec": "Defense & NatSec",
@@ -82,92 +117,92 @@ export const ECOSYSTEM_DOMAIN_LABELS: Record<string, string> = {
 
 export const ECOSYSTEM_REGIONS: EcosystemRegion[] = [
   {
-    "id": "panhandle-nwfl",
-    "name": "Panhandle / Northwest Florida",
+    "id": "panhandle",
+    "name": "Panhandle",
     "shortName": "Panhandle",
-    "countiesOrMetros": "Panama City (Bay), Pensacola (Escambia), Okaloosa/Walton (Eglin/Hurlburt), Santa Rosa (Milton), 8-county Triumph Gulf Coast footprint",
-    "regionalStrength": "Dense military aviation, flight-test ranges (Tyndall, Eglin, Hurlburt, NAS Pensacola), Triumph Gulf Coast capital, metal additive/hypersonic/icing defense test buildout (FSU InSPIRE), maritime/port DIB OZ stack, and Leonardo Helicopters Milton support hub.",
-    "alignmentGap": "Physically isolated from South Florida capital and international delegations; regional builders must navigate fragmented state agencies (SelectFlorida, FloridaMakes, Space Florida, and local EDOs) without a single statewide front door.",
+    "countiesOrMetros": "Escambia, Santa Rosa, Okaloosa, Bay, and Leon (Pensacola to Panama City)",
+    "regionalStrength": "Dense military aviation and flight-test ranges (Eglin, Tyndall, Hurlburt, NAS Pensacola), Triumph Gulf Coast capital, FSU InSPIRE metal additive and hypersonic test buildout, Williams International $1B turbine campus, and Pensacola maritime/DIB opportunity zones.",
+    "alignmentGap": "Physically separated from South Florida capital and international delegations; regional builders navigate fragmented state agencies without a single statewide industrial front door.",
+    "regionHref": "/regions/panhandle/",
     "entityCount": 7,
-    "assetCount": 5,
-    "regionHref": "/regions/panhandle/"
-  },
-  {
-    "id": "northeast-jax",
-    "name": "Northeast Florida / Jacksonville",
-    "shortName": "Northeast / Jax",
-    "countiesOrMetros": "Duval (Jacksonville), St. Johns (Ponte Vedra), Baker, Clay, Flagler, Nassau, Putnam (JAXUSA 7-county region)",
-    "regionalStrength": "Seven-county multimodal, defense MRO, and megasite powerhouse: JAXUSA (137K+ jobs, $13.6B CapEx), FRCSE at NAS Jacksonville (~5,000 personnel, $1B+/yr Navy aviation MRO), UF Jacksonville / ARNS classified lab, JAXPORT, Cecil Spaceport, JEA 500 kV Georgia interconnect, and Crawford Diamond 100 MW / 30-day-permit megasite.",
-    "alignmentGap": "UF ARNS needs concrete small/midsize defense company space/compute requirements before finalizing its 16K sq ft unprogrammed floor; Jacksonville innovation nodes do not yet plug smoothly into Tampa/Miami defense and VC capital.",
-    "entityCount": 7,
-    "assetCount": 7,
-    "regionHref": "/regions/northeast/"
+    "assetCount": 5
   },
   {
     "id": "north-central",
-    "name": "North Central Florida (Gainesville, Tallahassee & Rural Interior)",
+    "name": "North Central Florida",
     "shortName": "North Central",
-    "countiesOrMetros": "Alachua (Gainesville), Leon (Tallahassee), plus 14 rural counties of NFEDP (Columbia, Suwannee, Baker, Bradford, Gilchrist, Hamilton, Jefferson, Lafayette, Levy, Madison, Putnam, Taylor, Union, Dixie)",
-    "regionalStrength": "Flagship R1 research and AI compute (UF, HiPerGator, UF Innovate, UF/IFAS), FSU naval power systems (CAPS, $88M Navy award), state policy hub in Tallahassee, and vast rail/interstate/power-ready inland industrial sites across 14 rural NFEDP counties.",
-    "alignmentGap": "Rural inland counties face acute post-Amendment 3 general-fund pressure and desperately need tax-base-growing CapEx (manufacturing, data/energy infrastructure), yet lack B2B visibility, state ombudsman support, and direct bridges to South Florida/global capital.",
+    "countiesOrMetros": "Alachua, Leon, Columbia, Marion, and 14-County NFEDP Rural Corridor",
+    "regionalStrength": "Flagship R1 research and power anchors (UF HiPerGator, FSU CAPS and MagLab, UF/IFAS) paired with Florida's largest single-owner certified megasite: the 2,622-acre North Florida Mega Industrial Park in Lake City at the I-75/I-10 crossroads.",
+    "alignmentGap": "Deep academic R&D and shovel-ready inland megasites sit apart from coastal venture pools and national site-selector awareness.",
+    "regionHref": "/regions/north-central/",
     "entityCount": 7,
-    "assetCount": 4,
-    "regionHref": "/regions/north-central/"
+    "assetCount": 4
   },
   {
-    "id": "central-space-coast",
-    "name": "Central Florida / I-4 Corridor & Space Coast",
-    "shortName": "Central & Space Coast",
-    "countiesOrMetros": "Orange/Osceola/Seminole (Orlando, Kissimmee/NeoCity, Lake Nona), Brevard (Cape Canaveral/Space Coast), Volusia (Daytona Beach/Embry-Riddle), Polk (Florida Poly), 23-county Florida High Tech Corridor",
-    "regionalStrength": "America's premier commercial spaceport and aerospace finance authority (Space Florida), 500-acre NeoCity semiconductor campus (Center for NeoVation/SkyWater-IonQ, BRIDG, Florida Semiconductor Engine), UCF + SpaceWERX East Coast Gateway, Team Orlando modeling/sim, Embry-Riddle aviation/space, and Lake Nona health cluster.",
-    "alignmentGap": "Post-Amendment 3 county budget freezes (e.g., Osceola County holding discretionary contracts and pausing data-center moves pending state direction) threaten momentum right as hyperscale and semiconductor supply-chain CapEx decides where to land.",
-    "entityCount": 9,
-    "assetCount": 6,
-    "regionHref": "/regions/space-coast/"
+    "id": "northeast",
+    "name": "Northeast Florida",
+    "shortName": "Northeast / Jax",
+    "countiesOrMetros": "Duval, St. Johns, Nassau, Clay, Baker, Flagler, and Putnam (JAXUSA 7-County Market)",
+    "regionalStrength": "Multimodal rail, port, defense MRO, and megasite powerhouse: JAXUSA ($13.6B CapEx attracted), FRCSE at NAS Jacksonville (~5,000 personnel, $1B+/yr Navy aviation MRO), UF Jacksonville and ARNS classified lab, JAXPORT, Cecil Spaceport, JEA 500 kV interconnect, and Crawford Diamond 100 MW / 30-day-permit megasite.",
+    "alignmentGap": "Separate port, spaceport, municipal utility, and university governance benefits from a single statewide industrial-speed storefront.",
+    "regionHref": "/regions/northeast/",
+    "entityCount": 7,
+    "assetCount": 7
+  },
+  {
+    "id": "orlando-osceola",
+    "name": "Orlando & Osceola",
+    "shortName": "Orlando & Osceola",
+    "countiesOrMetros": "Orange, Osceola, Seminole, and Lake (I-4 Tech, Chips & Medical Corridor)",
+    "regionalStrength": "500-acre NeoCity semiconductor district and Center for NeoVation fab (SkyWater, BRIDG), UCF and Florida High Tech Corridor, Lake Nona 650-acre Medical City, Lockheed Martin Missiles & Fire Control HQ, DeepWork Capital / Florida Opportunity Fund, and FloridaMakes statewide manufacturing network.",
+    "alignmentGap": "Tourism-heavy external brand masks deep semiconductor packaging, modeling and simulation, and precision defense manufacturing capacity along I-4.",
+    "regionHref": "/regions/orlando-osceola/",
+    "entityCount": 5,
+    "assetCount": 3
+  },
+  {
+    "id": "space-coast",
+    "name": "Space Coast",
+    "shortName": "Space Coast",
+    "countiesOrMetros": "Brevard and Volusia (Cape Canaveral, Melbourne, Palm Bay, Titusville, Daytona Beach)",
+    "regionalStrength": "America's highest-cadence orbital launch range (Cape Canaveral Spaceport, SpaceX, Blue Origin, Relativity Space Project Forge), Space Florida financing authority, Embry-Riddle Aeronautical University, and Tier-1 defense aerospace anchors (L3Harris HQ, Northrop Grumman Bldg 250, Lockheed Titusville).",
+    "alignmentGap": "Rapid launch and aerospace prime expansion requires tighter supply-chain linkage to inland Florida metal/chip fabrication and regional workforce pipelines.",
+    "regionHref": "/regions/space-coast/",
+    "entityCount": 4,
+    "assetCount": 3
   },
   {
     "id": "tampa-bay",
     "name": "Tampa Bay",
     "shortName": "Tampa Bay",
-    "countiesOrMetros": "Hillsborough (Tampa), Pinellas (St. Pete), Pasco (SPEROS FL)",
-    "regionalStrength": "Dual Combatant Commands (SOCOM & CENTCOM at MacDill) + SOFWERX, USF (DEVCOM ARL Project SCALPEL teaming agreement), massive oncology/life-sciences infrastructure (Moffitt SPEROS FL $600M buildout + radiopharma; Tampa General / TMRD), Embarc Collective, Tampa Bay Wave (5 EDA grants), and Florida Funders.",
-    "alignmentGap": "Multiple world-class healthcare and defense hubs (SPEROS, TMRD, USF, Embarc, Wave, SOCOM) run parallel initiatives and separate international/festival tracks without one unified statewide platform linking Tampa Bay science to Miami global capital and Panhandle/Jax defense testing.",
+    "countiesOrMetros": "Hillsborough, Pinellas, Pasco, and Polk (Tampa, St. Petersburg, Clearwater, Lakeland)",
+    "regionalStrength": "Three unified U.S. combatant command nodes (SOCOM, CENTCOM at MacDill) and SOFWERX, Moffitt 775-acre SPEROS FL oncology and radiopharma campus, Tampa Medical & Research District, USF, Port Tampa Bay (#1 tonnage), Duke Energy Florida (12,500 MW / 66 Site Readiness tracts), TECO / Gulfstream gas backbone, and active seed capital (Florida Funders, Embarc, Tampa Bay Wave).",
+    "alignmentGap": "Defense commands, major clinical campuses, and utility industrial sites operate across county lines without one integrated Gulf Coast capital and manufacturing narrative.",
+    "regionHref": "/regions/tampa-bay/",
     "entityCount": 13,
-    "assetCount": 5,
-    "regionHref": "/regions/tampa-bay/"
+    "assetCount": 5
   },
   {
-    "id": "southwest-heartland",
-    "name": "Southwest Florida & Heartland",
-    "shortName": "Southwest & Heartland",
-    "countiesOrMetros": "Charlotte/Lee/Collier (Babcock Ranch, Fort Myers, Naples), DeSoto/Hardee/Highlands/Hendry inland counties",
-    "regionalStrength": "High-growth Gulf Coast and inland Heartland corridor combining SeaPort Manatee ($7.3B economic impact, closest U.S. deepwater port to the Panama Canal), Arthrex orthopedic medtech manufacturing in Naples/Ave Maria, FGCU (16,000 students), Babcock Ranch solar microgrid, and shovel-ready I-75/inland industrial land.",
-    "alignmentGap": "Needs stronger institutional research anchors and commercial/industrial tax base beyond residential growth and tourism.",
+    "id": "southwest",
+    "name": "Southwest Florida",
+    "shortName": "Southwest",
+    "countiesOrMetros": "Manatee, Sarasota, Charlotte, Lee, Collier, and Inland Heartland Counties",
+    "regionalStrength": "High-growth Gulf Coast and Heartland corridor combining SeaPort Manatee ($7.3B economic impact, closest U.S. deepwater port to the Panama Canal), Arthrex orthopedic medtech manufacturing in Naples and Ave Maria, FGCU (16,000 students), Babcock Ranch solar microgrid, EDC of Sarasota County, and the 723-acre I-75/rail Florida Gulf Coast Technology Park.",
+    "alignmentGap": "County-by-county economic marketing between coastal Sarasota/Lee/Collier and inland Heartland tracts under-communicates Southwest Florida's non-seasonal manufacturing and port scale.",
+    "regionHref": "/regions/southwest/",
     "entityCount": 5,
-    "assetCount": 4,
-    "regionHref": "/regions/southwest/"
-  },
-  {
-    "id": "palm-beach-treasure",
-    "name": "Palm Beach & Treasure Coast",
-    "shortName": "Palm Beach & Treasure",
-    "countiesOrMetros": "Palm Beach County (West Palm Beach, Jupiter, Boca Raton), Martin/St. Lucie (FPL nuclear/energy corridor)",
-    "regionalStrength": "Concentrated wealth, biomedical discovery, propulsion, and power headquarters: FPL/NextEra Energy, BDB of Palm Beach County (250+ Wall Street South firms, 15-city expedited permitting), UF Scripps and Max Planck in Jupiter, Pratt & Whitney / Sikorsky propulsion campus, Port of Palm Beach, and FAU Harbor Branch Oceanographic on the Treasure Coast.",
-    "alignmentGap": "Jupiter research institutes face lab-to-clinic 'valleys of death' and small-nonprofit visibility limits right next door to one of the deepest private wealth and family-office pools in the country (Palm Beach Island / WPB) that rarely invests locally into Florida deep tech.",
-    "entityCount": 8,
-    "assetCount": 5,
-    "regionHref": "/regions/south-florida/"
+    "assetCount": 4
   },
   {
     "id": "south-florida",
-    "name": "South Florida (Miami-Dade & Broward)",
+    "name": "South Florida",
     "shortName": "South Florida",
-    "countiesOrMetros": "Miami-Dade (Miami, Miami Beach, Coral Gables, Doral), Broward (Fort Lauderdale, Hollywood)",
-    "regionalStrength": "Global capital, G20/international delegations, NAP of the Americas critical subsea cable gateway, SOUTHCOM HQ (Doral), PortMiami & MIA logistics gateway, FIU (R1 + IonQ quantum + SCSP/AI), UM / Sylvester / Rosenstiel, Carnegie Mellon Wynwood, Memorial/Broward Health systems.",
-    "alignmentGap": "Severe housing/land/cost constraints push manufacturing and scale-ups out of Miami-Dade; South Florida's unmatched global eyeballs, sovereign delegations, and private capital are under-connected to Florida's physical testbeds, labs, and inland industrial land north of Broward.",
-    "entityCount": 10,
-    "assetCount": 2,
-    "regionHref": "/regions/south-florida/"
+    "countiesOrMetros": "Miami-Dade, Broward, Palm Beach, and Treasure Coast (Miami to Fort Pierce)",
+    "regionalStrength": "Global capital and wealth concentration (Wall Street South 250+ firms, BDB Palm Beach 15-city expedited permitting), FPL/NextEra Energy statewide grid HQ, NAP of the Americas Tier-4 subsea gateway, PortMiami, MIA, Port of Palm Beach, SOUTHCOM HQ, Pratt & Whitney / Sikorsky propulsion campus, UF Scripps and Max Planck Jupiter bioscience hub, FAU Harbor Branch Oceanographic, and FIU/UM research.",
+    "alignmentGap": "High coastal land and housing costs push physical factories north; South Florida's sovereign delegations, private wealth, and global gateways are under-connected to Florida's inland megasites and northern defense testbeds.",
+    "regionHref": "/regions/south-florida/",
+    "entityCount": 18,
+    "assetCount": 7
   }
 ];
 
@@ -176,343 +211,713 @@ export const ECOSYSTEM_ASSETS: EcosystemAsset[] = [
     "id": "infra-nap-americas",
     "name": "NAP of the Americas (Equinix MI1)",
     "regionId": "south-florida",
-    "category": "digital_subsea",
-    "categoryLabel": "Digital & Subsea",
+    "category": "Semiconductors & Compute",
     "status": "operating",
-    "whyCritical": "Tier-4 subsea cable landing in Downtown Miami routing critical U.S.-to-Latin America and global digital traffic; national-security digital choke point."
+    "whyCritical": "Tier-4 subsea cable landing in Downtown Miami routing critical U.S.-to-Latin America and global digital traffic; national-security digital choke point.",
+    "lat": 25.7826,
+    "lon": -80.193,
+    "sourceLabel": "Equinix MI1 / NAP of the Americas",
+    "sourceUrl": "https://www.equinix.com/data-centers/americas-colocation/united-states-colocation/miami-data-centers/mi1",
+    "asOf": "2026-12",
+    "siteSpecs": {
+      "powerLabel": "Tier-4 Carrier Hotel",
+      "megasite": false,
+      "highPower": true,
+      "rail": false,
+      "fastPermit": false,
+      "portAccess": true
+    }
   },
   {
     "id": "infra-portmiami",
     "name": "PortMiami & MIA Freight Gateway",
     "regionId": "south-florida",
-    "category": "maritime_air",
-    "categoryLabel": "Maritime Air",
+    "category": "Maritime & Ports",
     "status": "operating",
-    "whyCritical": "Deepwater seaport (also hosting closed-channel live NatSec autonomous/drone demos) paired with #1 U.S. international freight airport."
+    "whyCritical": "Deepwater container gateway (217 container acres, $630.8M FY 25-26 CIP) paired with Miami International Airport (#1 U.S. international freight airport) linking Florida to Latin America and Europe.",
+    "lat": 25.7743,
+    "lon": -80.1709,
+    "sourceLabel": "FDOT / FSTED 2026-2030 Seaport Mission Plan",
+    "sourceUrl": "https://ftp.fdot.gov/public/file/3fghmruwseotqikzygf-ta/2026_2030_5-Year_Florida_Seaport_Mission_Plan.pdf",
+    "asOf": "2026-12",
+    "siteSpecs": {
+      "acres": "217 container acres",
+      "megasite": false,
+      "highPower": false,
+      "rail": true,
+      "fastPermit": false,
+      "portAccess": true
+    }
   },
   {
     "id": "infra-cape-canaveral",
     "name": "Cape Canaveral Spaceport / Exploration Park",
-    "regionId": "central-space-coast",
-    "category": "spaceport",
-    "categoryLabel": "Space & Aerospace",
+    "regionId": "space-coast",
+    "category": "Space & Launch",
     "status": "operating",
-    "whyCritical": "World's busiest commercial orbital launch complex backed by Space Florida conduit financing."
+    "whyCritical": "World's busiest commercial orbital launch complex backed by Space Florida conduit financing.",
+    "lat": 28.4889,
+    "lon": -80.5778,
+    "sourceLabel": "Space Florida / Cape Canaveral Spaceport",
+    "sourceUrl": "https://www.spaceflorida.gov/",
+    "asOf": "2026-12",
+    "siteSpecs": {
+      "megasite": false,
+      "highPower": true,
+      "rail": false,
+      "fastPermit": false,
+      "portAccess": true
+    }
   },
   {
     "id": "infra-3-cocom",
     "name": "Three Unified U.S. Combatant Commands (SOUTHCOM, SOCOM, CENTCOM) & 20+ Bases",
     "regionId": "tampa-bay",
-    "category": "defense_command",
-    "categoryLabel": "Defense & Aerospace",
+    "category": "Defense & Aerospace",
     "status": "operating",
-    "whyCritical": "Unmatched military command and Gulf/Atlantic test-range density across Miami, Tampa, Jacksonville, Space Coast, and Panhandle."
+    "whyCritical": "Unmatched military command and Gulf/Atlantic test-range density across Miami, Tampa, Jacksonville, Space Coast, and Panhandle.",
+    "lat": 27.8493,
+    "lon": -82.5212,
+    "sourceLabel": "FloridaCommerce Office of Military & Defense",
+    "sourceUrl": "https://www.floridacommerce.org/",
+    "asOf": "2026-12"
   },
   {
     "id": "infra-fpl-nuclear-grid",
     "name": "FPL / NextEra Statewide Grid & Nuclear Fleet (Turkey Point, St. Lucie)",
-    "regionId": "palm-beach-treasure",
-    "category": "energy_power",
-    "categoryLabel": "Energy Power",
+    "regionId": "south-florida",
+    "category": "Energy & Grid",
     "status": "operating",
-    "whyCritical": "Scalable electric generation and nuclear operating pedigree required to land AI/data-center and industrial CapEx with SMR expansion potential."
+    "whyCritical": "Scalable electric generation and nuclear operating pedigree required to land AI/data-center and industrial CapEx with SMR expansion potential.",
+    "lat": 26.8798,
+    "lon": -80.0534,
+    "sourceLabel": "Florida Power & Light / PoweringFlorida",
+    "sourceUrl": "https://www.poweringflorida.com/why-florida/industrial-sites.html",
+    "asOf": "2026-12",
+    "siteSpecs": {
+      "acres": "25,000+ Florida First acres",
+      "powerLabel": "Nuclear + Utility Grid",
+      "megasite": true,
+      "highPower": true,
+      "rail": true,
+      "fastPermit": false,
+      "portAccess": true
+    }
   },
   {
     "id": "infra-neocity-fab",
     "name": "NeoCity 500-Acre Semiconductor District & Center for NeoVation Fab (SkyWater/IonQ + BRIDG)",
-    "regionId": "central-space-coast",
-    "category": "semiconductor_mfg",
-    "categoryLabel": "Semiconductor Mfg",
+    "regionId": "orlando-osceola",
+    "category": "Semiconductors & Compute",
     "status": "operating",
-    "whyCritical": "Florida's premier county-built 200mm semiconductor/advanced-packaging campus with $500M+ Korean FDI and AFRL/IBAS defense contracts."
+    "whyCritical": "Florida's premier county-built 200mm semiconductor/advanced-packaging campus with $500M+ Korean FDI and AFRL/IBAS defense contracts.",
+    "lat": 28.2995,
+    "lon": -81.3665,
+    "sourceLabel": "NeoCity Florida",
+    "sourceUrl": "https://neocityfl.com/",
+    "asOf": "2026-12",
+    "siteSpecs": {
+      "acres": "500-acre district",
+      "powerLabel": "Semiconductor Fab Utility",
+      "megasite": true,
+      "highPower": true,
+      "rail": false,
+      "fastPermit": true,
+      "portAccess": false
+    }
   },
   {
     "id": "infra-fsu-inspire-p1",
     "name": "FSU InSPIRE Phase 1 Metal Additive & DoD Qualification Facility ($25M equipment)",
-    "regionId": "panhandle-nwfl",
-    "category": "defense_test_mfg",
-    "categoryLabel": "Defense Test Mfg",
+    "regionId": "panhandle",
+    "category": "Defense & Aerospace",
     "status": "under_construction",
-    "whyCritical": "Solves DoD metal-additive supplier qualification and airworthiness/seaworthiness certification off-base in Panama City (opens Jan 2028)."
+    "whyCritical": "Solves DoD metal-additive supplier qualification and airworthiness/seaworthiness certification off-base in Panama City (opens Jan 2028).",
+    "lat": 30.3582,
+    "lon": -85.7956,
+    "sourceLabel": "FSU InSPIRE (Northwest Florida)",
+    "sourceUrl": "https://inspire.fsu.edu/",
+    "asOf": "2026-12"
   },
   {
     "id": "infra-fsu-inspire-p2",
     "name": "FSU InSPIRE Phase 2 Hypersonic Wind Tunnel (Mach 6-10 + Arc Jet) & FAA Icing Tunnel",
-    "regionId": "panhandle-nwfl",
-    "category": "defense_test_mfg",
-    "categoryLabel": "Defense Test Mfg",
+    "regionId": "panhandle",
+    "category": "Defense & Aerospace",
     "status": "planned",
-    "whyCritical": "One-of-a-kind long-duration hypersonic/aerothermal complex plus only U.S. FAA icing certification tunnel outside Canada."
+    "whyCritical": "One-of-a-kind long-duration hypersonic/aerothermal complex plus only U.S. FAA icing certification tunnel outside Canada.",
+    "lat": 30.22,
+    "lon": -85.68,
+    "sourceLabel": "FSU InSPIRE (Northwest Florida)",
+    "sourceUrl": "https://inspire.fsu.edu/",
+    "asOf": "2026-12"
   },
   {
     "id": "infra-uf-arns",
     "name": "UF ARNS Lab Jacksonville (~75K sq ft ICD-705 Classified Space, High Bay & Secure HPC)",
-    "regionId": "northeast-jax",
-    "category": "defense_test_mfg",
-    "categoryLabel": "Defense Test Mfg",
+    "regionId": "northeast",
+    "category": "Defense & Aerospace",
     "status": "planned",
-    "whyCritical": "Planned classified research, prototyping, and secure compute anchor for small/midsize defense firms in Northeast Florida (target Spring 2029)."
+    "whyCritical": "Planned classified research, prototyping, and secure compute anchor for small/midsize defense firms in Northeast Florida (target Spring 2029).",
+    "lat": 30.3292,
+    "lon": -81.6682,
+    "sourceLabel": "University of Florida Jacksonville",
+    "sourceUrl": "https://jax.ufl.edu/",
+    "asOf": "2026-12"
   },
   {
     "id": "infra-hipergator",
     "name": "UF HiPerGator AI Supercomputer",
     "regionId": "north-central",
-    "category": "ai_compute",
-    "categoryLabel": "Ai Compute",
+    "category": "Semiconductors & Compute",
     "status": "operating",
-    "whyCritical": "Flagship higher-ed AI supercomputing infrastructure powering statewide research and defense/bio/ag AI."
+    "whyCritical": "Flagship higher-ed AI supercomputing infrastructure powering statewide research and defense/bio/ag AI.",
+    "lat": 29.6436,
+    "lon": -82.3549,
+    "sourceLabel": "UF Research Computing (HiPerGator)",
+    "sourceUrl": "https://www.rc.ufl.edu/about/hipergator/",
+    "asOf": "2026-12",
+    "siteSpecs": {
+      "powerLabel": "Academic Supercomputer",
+      "megasite": false,
+      "highPower": true,
+      "rail": false,
+      "fastPermit": false,
+      "portAccess": false
+    }
   },
   {
     "id": "infra-speros-fl",
     "name": "Moffitt SPEROS FL 775-Acre Oncology, Proton & Radiopharma Campus (~$600M deployed)",
     "regionId": "tampa-bay",
-    "category": "lifesciences_mfg",
-    "categoryLabel": "Lifesciences Mfg",
+    "category": "Biomedical & Ocean Tech",
     "status": "operating",
-    "whyCritical": "Major clinical research, $70M IBA proton therapy, radiopharmaceuticals, and upcoming $17M Embarc biotech incubator in Pasco County."
+    "whyCritical": "Major clinical research, $70M IBA proton therapy, radiopharmaceuticals, and upcoming $17M Embarc biotech incubator in Pasco County.",
+    "lat": 28.2489,
+    "lon": -82.5236,
+    "sourceLabel": "Moffitt Cancer Center / SPEROS FL",
+    "sourceUrl": "https://sperosfl.org/",
+    "asOf": "2026-12",
+    "siteSpecs": {
+      "acres": "775-acre campus",
+      "megasite": true,
+      "highPower": false,
+      "rail": false,
+      "fastPermit": false,
+      "portAccess": false
+    }
   },
   {
     "id": "infra-tmrd",
     "name": "Tampa Medical & Research District & Collaborative Works",
     "regionId": "tampa-bay",
-    "category": "lifesciences_mfg",
-    "categoryLabel": "Lifesciences Mfg",
+    "category": "Biomedical & Ocean Tech",
     "status": "operating",
-    "whyCritical": "Academic clinical deployment district integrated with SOCOM dual-use health soft-landing space."
+    "whyCritical": "Academic clinical deployment district integrated with SOCOM dual-use health soft-landing space.",
+    "lat": 27.9378,
+    "lon": -82.4596,
+    "sourceLabel": "Tampa Medical & Research District",
+    "sourceUrl": "https://www.tampamedicalresearchdistrict.com/",
+    "asOf": "2026-12"
   },
   {
     "id": "infra-max-planck-jupiter",
     "name": "Jupiter Neuroscience & Biotech Campus (Max Planck FL + UF Scripps + FAU)",
-    "regionId": "palm-beach-treasure",
-    "category": "lifesciences_mfg",
-    "categoryLabel": "Lifesciences Mfg",
+    "regionId": "south-florida",
+    "category": "Biomedical & Ocean Tech",
     "status": "operating",
-    "whyCritical": "Perpetual German-funded microscopy/imaging and biomedical research cluster right beside Palm Beach private capital."
+    "whyCritical": "Perpetual German-funded microscopy/imaging and biomedical research cluster right beside Palm Beach private capital.",
+    "lat": 26.8891,
+    "lon": -80.1149,
+    "sourceLabel": "Wertheim UF Scripps & Max Planck Florida",
+    "sourceUrl": "https://wertheim.scripps.ufl.edu/about-ufscripps/facts-at-a-glance",
+    "asOf": "2026-12"
   },
   {
     "id": "infra-jaxport-mayport",
     "name": "JAXPORT & Naval Station Mayport / NAS Jacksonville Corridor",
-    "regionId": "northeast-jax",
-    "category": "maritime_air",
-    "categoryLabel": "Maritime Air",
+    "regionId": "northeast",
+    "category": "Maritime & Ports",
     "status": "operating",
-    "whyCritical": "Strategic Atlantic deepwater container/defense port and East Coast naval aviation/surface fleet hub."
+    "whyCritical": "Strategic Atlantic deepwater container/defense port and East Coast naval aviation/surface fleet hub.",
+    "lat": 30.3958,
+    "lon": -81.5312,
+    "sourceLabel": "JAXPORT & FDOT 2026-2030 Seaport Plan",
+    "sourceUrl": "https://www.jaxport.com/",
+    "asOf": "2026-12",
+    "siteSpecs": {
+      "acres": "391 container acres",
+      "megasite": false,
+      "highPower": false,
+      "rail": true,
+      "fastPermit": false,
+      "portAccess": true
+    }
   },
   {
     "id": "infra-pensacola-dib-oz",
     "name": "Florida's 80+ Validated Maritime/DIB Opportunity Zones & Pensacola $275M Port Stack",
-    "regionId": "panhandle-nwfl",
-    "category": "maritime_air",
-    "categoryLabel": "Maritime Air",
+    "regionId": "panhandle",
+    "category": "Maritime & Ports",
     "status": "operating",
-    "whyCritical": "Census-tract validated tax-advantaged industrial/maritime surge zones mapped by Northeastern DIBI and FloridaCommerce."
+    "whyCritical": "Census-tract validated tax-advantaged industrial/maritime surge zones mapped by Northeastern DIBI and FloridaCommerce.",
+    "lat": 30.4055,
+    "lon": -87.2116,
+    "sourceLabel": "Port of Pensacola & FDOT Seaport Plan",
+    "sourceUrl": "https://www.portofpensacola.com/",
+    "asOf": "2026-12",
+    "siteSpecs": {
+      "megasite": false,
+      "highPower": false,
+      "rail": true,
+      "fastPermit": false,
+      "portAccess": true
+    }
   },
   {
     "id": "infra-babcock-microgrid",
     "name": "Babcock Ranch Solar-Backed Hurricane-Resilient Microgrid Town",
-    "regionId": "southwest-heartland",
-    "category": "energy_power",
-    "categoryLabel": "Energy Power",
+    "regionId": "southwest",
+    "category": "Energy & Grid",
     "status": "operating",
-    "whyCritical": "Storm-proven physical resiliency living lab tackling Florida's insurance and grid-hardening challenge."
+    "whyCritical": "Storm-proven physical resiliency living lab tackling Florida's insurance and grid-hardening challenge.",
+    "lat": 26.7834,
+    "lon": -81.751,
+    "sourceLabel": "Babcock Ranch",
+    "sourceUrl": "https://babcockranch.com/",
+    "asOf": "2026-12",
+    "siteSpecs": {
+      "powerLabel": "Solar Microgrid",
+      "megasite": false,
+      "highPower": true,
+      "rail": false,
+      "fastPermit": false,
+      "portAccess": false
+    }
   },
   {
     "id": "infra-nfedp-sites",
     "name": "NFEDP 14-County Rural Inland Industrial & Rail/Interstate Mega-Sites",
     "regionId": "north-central",
-    "category": "industrial_land",
-    "categoryLabel": "Industrial Land",
+    "category": "Industrial Megasites",
     "status": "operating",
-    "whyCritical": "Large-acreage inland industrial capacity along I-10/I-75 poised to absorb high-wage CapEx and offset post-Amendment 3 rural tax-base pressure."
+    "whyCritical": "Large-acreage inland industrial capacity along I-10/I-75 poised to absorb high-wage CapEx and offset post-Amendment 3 rural tax-base pressure.",
+    "lat": 30.1588,
+    "lon": -83.1757,
+    "sourceLabel": "North Florida Economic Development Partnership",
+    "sourceUrl": "https://www.nfedp.com/",
+    "asOf": "2026-12",
+    "siteSpecs": {
+      "acres": "14-county rural sites",
+      "megasite": true,
+      "highPower": false,
+      "rail": true,
+      "fastPermit": true,
+      "portAccess": false
+    }
   },
   {
     "id": "infra-fsu-caps",
     "name": "FSU Center for Advanced Power Systems (CAPS) & MagLab",
     "regionId": "north-central",
-    "category": "energy_power",
-    "categoryLabel": "Energy Power",
+    "category": "Energy & Grid",
     "status": "operating",
-    "whyCritical": "$88M U.S. Navy electric-power systems testing and national high-magnetic-field research lab in Tallahassee."
+    "whyCritical": "$88M U.S. Navy electric-power systems testing and national high-magnetic-field research lab in Tallahassee.",
+    "lat": 30.4227,
+    "lon": -84.3168,
+    "sourceLabel": "FSU Center for Advanced Power Systems",
+    "sourceUrl": "https://www.caps.fsu.edu/",
+    "asOf": "2026-12",
+    "siteSpecs": {
+      "powerLabel": "Grid & Naval Power R&D",
+      "megasite": false,
+      "highPower": true,
+      "rail": false,
+      "fastPermit": false,
+      "portAccess": false
+    }
   },
   {
     "id": "infra-williams-okaloosa",
     "name": "Williams International $1B Aviation Turbine Campus (Shoal River Industrial Park, Okaloosa)",
-    "regionId": "panhandle-nwfl",
-    "category": "defense_test_mfg",
-    "categoryLabel": "Defense Test Mfg",
+    "regionId": "panhandle",
+    "category": "Defense & Aerospace",
     "status": "under_construction",
-    "whyCritical": "$1B, 1M sq ft precision aviation gas turbine engine facility (330+ jobs) backed by Triumph Gulf Coast & FL Job Growth Grants."
+    "whyCritical": "$1B, 1M sq ft precision aviation gas turbine engine facility (330+ jobs) backed by Triumph Gulf Coast & FL Job Growth Grants.",
+    "lat": 30.7305,
+    "lon": -86.526,
+    "sourceLabel": "Okaloosa EDC / Shoal River Industrial Park",
+    "sourceUrl": "https://www.florida-edc.org/",
+    "asOf": "2026-12",
+    "siteSpecs": {
+      "megasite": true,
+      "highPower": true,
+      "rail": false,
+      "fastPermit": true,
+      "portAccess": false
+    }
   },
   {
     "id": "infra-relativity-forge",
     "name": "Relativity Space Project Forge & Space Coast Commercial Launch Complex (SpaceX / Blue Origin)",
-    "regionId": "central-space-coast",
-    "category": "spaceport",
-    "categoryLabel": "Space & Aerospace",
+    "regionId": "space-coast",
+    "category": "Space & Launch",
     "status": "under_construction",
-    "whyCritical": "Up to $134M Space Florida/FDOT co-investment for Terran R production alongside SpaceX Starship and Blue Origin New Glenn facilities."
+    "whyCritical": "Up to $134M Space Florida/FDOT co-investment for Terran R production alongside SpaceX Starship and Blue Origin New Glenn facilities.",
+    "lat": 28.5729,
+    "lon": -80.649,
+    "sourceLabel": "Space Florida",
+    "sourceUrl": "https://www.spaceflorida.gov/",
+    "asOf": "2026-12",
+    "siteSpecs": {
+      "megasite": false,
+      "highPower": true,
+      "rail": false,
+      "fastPermit": false,
+      "portAccess": true
+    }
   },
   {
     "id": "infra-northrop-l3harris-melbourne",
     "name": "Space Coast Defense Aerospace Spine (Northrop Grumman Bldg 250 / 17 Secure Labs + L3Harris HQ + Lockheed Titusville Trident)",
-    "regionId": "central-space-coast",
-    "category": "defense_test_mfg",
-    "categoryLabel": "Defense Test Mfg",
+    "regionId": "space-coast",
+    "category": "Defense & Aerospace",
     "status": "operating",
-    "whyCritical": "Multi-million sq ft 6th-gen aircraft, satellite/comms, and Navy Trident II strategic weapons engineering and production."
+    "whyCritical": "Multi-million sq ft 6th-gen aircraft, satellite/comms, and Navy Trident II strategic weapons engineering and production.",
+    "lat": 28.0836,
+    "lon": -80.6081,
+    "sourceLabel": "EDC of Florida's Space Coast",
+    "sourceUrl": "https://www.spacecoastedc.org/",
+    "asOf": "2026-12"
   },
   {
     "id": "infra-lockheed-orlando-ocala",
     "name": "Lockheed Martin Missiles & Fire Control (Orlando HQ & 400K sq ft Ocala Precision Electronics Plant)",
-    "regionId": "central-space-coast",
-    "category": "defense_test_mfg",
-    "categoryLabel": "Defense Test Mfg",
+    "regionId": "orlando-osceola",
+    "category": "Defense & Aerospace",
     "status": "operating",
-    "whyCritical": "Core U.S. tactical missile, F-35 EOTS, Javelin, and PAC-3 precision manufacturing hub bridging Orlando and Marion County."
+    "whyCritical": "Core U.S. tactical missile, F-35 EOTS, Javelin, and PAC-3 precision manufacturing hub bridging Orlando and Marion County.",
+    "lat": 28.4494,
+    "lon": -81.4614,
+    "sourceLabel": "Lockheed Martin Missiles & Fire Control",
+    "sourceUrl": "https://www.lockheedmartin.com/",
+    "asOf": "2026-12"
   },
   {
     "id": "infra-pratt-sikorsky-wpb",
     "name": "Pratt & Whitney Multi-Thousand-Acre Propulsion Test Campus (F135) & Sikorsky (West Palm Beach)",
-    "regionId": "palm-beach-treasure",
-    "category": "defense_test_mfg",
-    "categoryLabel": "Defense Test Mfg",
+    "regionId": "south-florida",
+    "category": "Defense & Aerospace",
     "status": "operating",
-    "whyCritical": "Historic military jet-engine propulsion testing complex supporting the F-35 program right in Palm Beach County."
+    "whyCritical": "Historic military jet-engine propulsion testing complex supporting the F-35 program right in Palm Beach County.",
+    "lat": 26.9001,
+    "lon": -80.321,
+    "sourceLabel": "BDB of Palm Beach County",
+    "sourceUrl": "https://bdb.org/about",
+    "asOf": "2026-12",
+    "siteSpecs": {
+      "acres": "Multi-thousand-acre test campus",
+      "megasite": false,
+      "highPower": true,
+      "rail": false,
+      "fastPermit": true,
+      "portAccess": false
+    }
   },
   {
     "id": "infra-nswc-nawctsd",
     "name": "NSWC Panama City (Littoral/Unmanned Maritime) & NAWCTSD / PEO STRI (Team Orlando)",
-    "regionId": "panhandle-nwfl",
-    "category": "defense_command",
-    "categoryLabel": "Defense & Aerospace",
+    "regionId": "panhandle",
+    "category": "Defense & Aerospace",
     "status": "operating",
-    "whyCritical": "Principal U.S. Navy littoral/mine-countermeasures RDT&E center (adjacent to FSU InSPIRE) and Navy/Army simulation acquisition HQ."
+    "whyCritical": "Principal U.S. Navy littoral/mine-countermeasures RDT&E center (adjacent to FSU InSPIRE) and Navy/Army simulation acquisition HQ.",
+    "lat": 30.1766,
+    "lon": -85.751,
+    "sourceLabel": "NSWC Panama City Division (NAVSEA)",
+    "sourceUrl": "https://www.navsea.navy.mil/Home/Warfare-Centers/NSWC-Panama-City/",
+    "asOf": "2026-12"
   },
   {
     "id": "infra-dcblox-subsea-corridor",
     "name": "Florida Atlantic Subsea Cable Ring (Boca Raton CLSs + Jacksonville + DC BLOX Palm Coast/Flagler Beach CLS)",
-    "regionId": "northeast-jax",
-    "category": "digital_subsea",
-    "categoryLabel": "Digital & Subsea",
+    "regionId": "northeast",
+    "category": "Semiconductors & Compute",
     "status": "under_construction",
-    "whyCritical": "Multi-point subsea fiber redundancy north of Miami; DC BLOX Palm Coast CLS opens early 2027 for hyperscaler/carrier diversity."
+    "whyCritical": "Multi-point subsea fiber redundancy north of Miami; DC BLOX Palm Coast CLS opens early 2027 for hyperscaler/carrier diversity.",
+    "lat": 29.48,
+    "lon": -81.14,
+    "sourceLabel": "DC BLOX Palm Coast Cable Landing Station",
+    "sourceUrl": "https://www.dcblox.com/",
+    "asOf": "2026-12",
+    "siteSpecs": {
+      "powerLabel": "Subsea Cable Landing Ring",
+      "megasite": false,
+      "highPower": true,
+      "rail": false,
+      "fastPermit": false,
+      "portAccess": false
+    }
   },
   {
     "id": "infra-16-seaports",
     "name": "Florida 16-Seaport Coastal Ring (Port Tampa Bay #1 Tonnage, Port Everglades, Port Canaveral, SeaPort Manatee, Palm Beach, Panama City)",
     "regionId": "tampa-bay",
-    "category": "maritime_air",
-    "categoryLabel": "Maritime Air",
+    "category": "Maritime & Ports",
     "status": "operating",
-    "whyCritical": "Nation-leading 16 deepwater public seaports moving fuel, containers, space recovery, and bulk trade; prime target for smart-port AI upgrades."
+    "whyCritical": "Nation-leading 16 deepwater public seaports moving fuel, containers, space recovery, and bulk trade; prime target for smart-port AI upgrades.",
+    "lat": 27.943,
+    "lon": -82.435,
+    "sourceLabel": "FDOT / FSTED 2026-2030 Seaport Mission Plan",
+    "sourceUrl": "https://ftp.fdot.gov/public/file/3fghmruwseotqikzygf-ta/2026_2030_5-Year_Florida_Seaport_Mission_Plan.pdf",
+    "asOf": "2026-12",
+    "siteSpecs": {
+      "acres": "1,085 container / 4,443 breakbulk acres",
+      "megasite": false,
+      "highPower": false,
+      "rail": true,
+      "fastPermit": false,
+      "portAccess": true
+    }
   },
   {
     "id": "infra-lake-nona-medical-city",
     "name": "Lake Nona Medical City (650 Acres: UCF Health/FAA Aerospace Medicine Clinic, Orlando VA, GuideWell, J&J HPI)",
-    "regionId": "central-space-coast",
-    "category": "lifesciences_mfg",
-    "categoryLabel": "Lifesciences Mfg",
+    "regionId": "orlando-osceola",
+    "category": "Biomedical & Ocean Tech",
     "status": "operating",
-    "whyCritical": "Purpose-built Central Florida medical, clinical-trial, VA, and commercial aerospace-medicine cluster next to MCO."
+    "whyCritical": "Purpose-built Central Florida medical, clinical-trial, VA, and commercial aerospace-medicine cluster next to MCO.",
+    "lat": 28.3746,
+    "lon": -81.2797,
+    "sourceLabel": "Lake Nona Medical City",
+    "sourceUrl": "https://www.lakenona.com/",
+    "asOf": "2026-12",
+    "siteSpecs": {
+      "acres": "650-acre health district",
+      "megasite": false,
+      "highPower": false,
+      "rail": false,
+      "fastPermit": false,
+      "portAccess": false
+    }
   },
   {
     "id": "infra-cecil-spaceport-keystone",
     "name": "Cecil Spaceport Rocket-Motor Test Stand (Jax) & Keystone Airpark Rural NatSec/Data-Center Site (KHIDC)",
-    "regionId": "northeast-jax",
-    "category": "spaceport",
-    "categoryLabel": "Space & Aerospace",
+    "regionId": "northeast",
+    "category": "Space & Launch",
     "status": "operating",
-    "whyCritical": "Space Florida-backed inland horizontal/rocket test infrastructure in Northeast Florida adjacent to rural NFEDP land."
+    "whyCritical": "Space Florida-backed inland horizontal/rocket test infrastructure in Northeast Florida adjacent to rural NFEDP land.",
+    "lat": 30.2186,
+    "lon": -81.8767,
+    "sourceLabel": "Cecil Spaceport (JAA)",
+    "sourceUrl": "https://www.cecilspaceport.com/",
+    "asOf": "2026-12",
+    "siteSpecs": {
+      "megasite": true,
+      "highPower": true,
+      "rail": true,
+      "fastPermit": true,
+      "portAccess": true
+    }
   },
   {
     "id": "infra-crawford-diamond-megasite",
     "name": "Crawford Diamond Industrial Park (Nassau County: 400 Industrial Acres, 100 MW, 30-Day Permit)",
-    "regionId": "northeast-jax",
-    "category": "industrial_megasite",
-    "categoryLabel": "Industrial Megasites",
+    "regionId": "northeast",
+    "category": "Industrial Megasites",
     "status": "operating",
-    "whyCritical": "Shovel-ready heavy industrial megasite within an 1,800-acre parcel adjacent to 1,300 acres of FPL solar, backed by 100 MW peak power (230/500 kV lines), 10,000 ft of dual Class I rail (CSX and Norfolk Southern), 30-day local permitting, and sub-1-hour access to three deepwater ports."
+    "whyCritical": "Shovel-ready heavy industrial megasite within an 1,800-acre parcel adjacent to 1,300 acres of FPL solar, backed by 100 MW peak power (230/500 kV lines), 10,000 ft of dual Class I rail (CSX and Norfolk Southern), 30-day local permitting, and sub-1-hour access to three deepwater ports.",
+    "lat": 30.5116,
+    "lon": -81.884,
+    "sourceLabel": "FPL PoweringFlorida & Nassau County EDB",
+    "sourceUrl": "https://www.poweringflorida.com/florida-first-sites/crawford-diamond-industrial-park.html",
+    "asOf": "2026-12",
+    "siteSpecs": {
+      "acres": "400 industrial / 1,800 total acres",
+      "powerLabel": "100 MW (230/500 kV)",
+      "permitDays": "30-day local permit",
+      "megasite": true,
+      "highPower": true,
+      "rail": true,
+      "fastPermit": true,
+      "portAccess": true
+    }
   },
   {
     "id": "infra-frcse-nas-jax",
     "name": "Fleet Readiness Center Southeast (FRCSE) at NAS Jacksonville ($1B+/Yr Navy Aviation MRO)",
-    "regionId": "northeast-jax",
-    "category": "defense_aviation_mro",
-    "categoryLabel": "Defense & Aerospace",
+    "regionId": "northeast",
+    "category": "Defense & Aerospace",
     "status": "operating",
-    "whyCritical": "127-acre, 70-building U.S. Navy combat aircraft and engine depot employing ~5,000 personnel with 42,846 industrial plant assets and >$1B annual revenue, making it the largest industrial employer in Northeast Florida and Southeast Georgia."
+    "whyCritical": "127-acre, 70-building U.S. Navy combat aircraft and engine depot employing ~5,000 personnel with 42,846 industrial plant assets and >$1B annual revenue, making it the largest industrial employer in Northeast Florida and Southeast Georgia.",
+    "lat": 30.2358,
+    "lon": -81.6806,
+    "sourceLabel": "NAVAIR Fleet Readiness Center Southeast",
+    "sourceUrl": "https://www.navair.navy.mil/organization/FRCSE",
+    "asOf": "2026-12"
   },
   {
     "id": "infra-jea-500kv-grid",
     "name": "JEA Generation Fleet (~2,952 MW) & 500 kV Georgia Transmission Interconnect",
-    "regionId": "northeast-jax",
-    "category": "energy_grid",
-    "categoryLabel": "Energy & Grid",
+    "regionId": "northeast",
+    "category": "Energy & Grid",
     "status": "operating",
-    "whyCritical": "Eighth-largest U.S. municipal electric system (510,000+ customers) operating 744 circuit-miles of bulk transmission up to 500 kV, providing one of Florida's primary bulk power links to the Georgia Integrated Transmission System."
+    "whyCritical": "Eighth-largest U.S. municipal electric system (510,000+ customers) operating 744 circuit-miles of bulk transmission up to 500 kV, providing one of Florida's primary bulk power links to the Georgia Integrated Transmission System.",
+    "lat": 30.3322,
+    "lon": -81.6557,
+    "sourceLabel": "JEA 2026 FPSC Ten-Year Site Plan",
+    "sourceUrl": "https://www.floridapsc.com/pscfiles/website-files/PDF/Utilities/Electricgas/TenYearSitePlans/2026/JEA.pdf",
+    "asOf": "2026-12",
+    "siteSpecs": {
+      "powerLabel": "~2,952 MW + 500 kV GA link",
+      "megasite": false,
+      "highPower": true,
+      "rail": false,
+      "fastPermit": false,
+      "portAccess": true
+    }
   },
   {
     "id": "infra-nfmip-supersite",
     "name": "North Florida Mega Industrial Park (2,622-Acre Single-Owner Supersite, Lake City)",
     "regionId": "north-central",
-    "category": "industrial_megasite",
-    "categoryLabel": "Industrial Megasites",
+    "category": "Industrial Megasites",
     "status": "operating",
-    "whyCritical": "McCallum Sweeney and CSX Select certified single-owner supersite entitled for 8M sq ft industrial development inside FTZ #64, with FPL 115/230 kV transmission within 1,000 ft, rail spur, and dual access to I-75 and I-10 within 10 miles."
+    "whyCritical": "McCallum Sweeney and CSX Select certified single-owner supersite entitled for 8M sq ft industrial development inside FTZ #64, with FPL 115/230 kV transmission within 1,000 ft, rail spur, and dual access to I-75 and I-10 within 10 miles.",
+    "lat": 30.2728,
+    "lon": -82.5215,
+    "sourceLabel": "North Florida Mega Industrial Park & FPL",
+    "sourceUrl": "https://nfmip.com/",
+    "asOf": "2026-12",
+    "siteSpecs": {
+      "acres": "2,622 acres (8M sq ft entitled)",
+      "powerLabel": "FPL 115/230 kV (1,000 ft)",
+      "megasite": true,
+      "highPower": true,
+      "rail": true,
+      "fastPermit": true,
+      "portAccess": true
+    }
   },
   {
     "id": "infra-fl-gulf-coast-tech-park",
     "name": "Florida Gulf Coast Technology Park (723 Acres, Fort Myers / I-75 / FPL Substation)",
-    "regionId": "southwest-heartland",
-    "category": "industrial_megasite",
-    "categoryLabel": "Industrial Megasites",
+    "regionId": "southwest",
+    "category": "Industrial Megasites",
     "status": "operating",
-    "whyCritical": "723-acre FPL Florida First Site on I-75 and Seminole Gulf Railway near RSW Airport, bisected by 138 kV and 230 kV FPL transmission lines with dedicated substation and TECO gas proximity."
+    "whyCritical": "723-acre FPL Florida First Site on I-75 and Seminole Gulf Railway near RSW Airport, bisected by 138 kV and 230 kV FPL transmission lines with dedicated substation and TECO gas proximity.",
+    "lat": 26.5003,
+    "lon": -81.774,
+    "sourceLabel": "FPL PoweringFlorida First Sites",
+    "sourceUrl": "https://www.poweringflorida.com/florida-first-sites/florida-gulf-coast.html",
+    "asOf": "2026-12",
+    "siteSpecs": {
+      "acres": "723 acres on I-75",
+      "powerLabel": "FPL 138/230 kV + substation",
+      "megasite": true,
+      "highPower": true,
+      "rail": true,
+      "fastPermit": false,
+      "portAccess": false
+    }
   },
   {
     "id": "infra-seaport-manatee",
     "name": "SeaPort Manatee (Deepwater Panama Canal Gateway, 11M+ Tons/Yr)",
-    "regionId": "southwest-heartland",
-    "category": "maritime_port",
-    "categoryLabel": "Maritime Ports",
+    "regionId": "southwest",
+    "category": "Maritime & Ports",
     "status": "operating",
-    "whyCritical": "Closest U.S. deepwater seaport to the Panama Canal with 126 breakbulk acres and 28 container acres, generating $7.3B in annual regional economic impact and 42,000+ jobs without local property tax support."
+    "whyCritical": "Closest U.S. deepwater seaport to the Panama Canal with 126 breakbulk acres and 28 container acres, generating $7.3B in annual regional economic impact and 42,000+ jobs without local property tax support.",
+    "lat": 27.6331,
+    "lon": -82.5623,
+    "sourceLabel": "SeaPort Manatee & FDOT Seaport Plan",
+    "sourceUrl": "https://www.seaportmanatee.com/about-us/",
+    "asOf": "2026-12",
+    "siteSpecs": {
+      "acres": "126 breakbulk / 28 container acres",
+      "megasite": false,
+      "highPower": false,
+      "rail": true,
+      "fastPermit": false,
+      "portAccess": true
+    }
   },
   {
     "id": "infra-arthrex-naples-avemaria",
     "name": "Arthrex Global Orthopedic HQ (Naples) & Manufacturing East Complex (Ave Maria)",
-    "regionId": "southwest-heartland",
-    "category": "advanced_mfg",
-    "categoryLabel": "Advanced Manufacturing",
+    "regionId": "southwest",
+    "category": "Biomedical & Ocean Tech",
     "status": "operating",
-    "whyCritical": "Flagship precision medical-device headquarters and multi-facility manufacturing hub proving Collier County and Southwest Florida can scale high-wage, non-seasonal global manufacturing."
+    "whyCritical": "Flagship precision medical-device headquarters and multi-facility manufacturing hub proving Collier County and Southwest Florida can scale high-wage, non-seasonal global manufacturing.",
+    "lat": 26.265,
+    "lon": -81.765,
+    "sourceLabel": "Arthrex & FGCU Annual Report",
+    "sourceUrl": "https://www.arthrex.com/",
+    "asOf": "2026-12"
   },
   {
     "id": "infra-harbor-branch-lagoon",
     "name": "FAU Harbor Branch Oceanographic Institute (144-Acre Fort Pierce Campus)",
-    "regionId": "palm-beach-treasure",
-    "category": "marine_ocean_tech",
-    "categoryLabel": "Blue Economy & Ocean Tech",
+    "regionId": "south-florida",
+    "category": "Biomedical & Ocean Tech",
     "status": "operating",
-    "whyCritical": "144-acre Indian River Lagoon campus with 200+ scientists and engineers driving ocean engineering, autonomous marine research, marine biotech, aquaculture, and coastal resilience."
+    "whyCritical": "144-acre Indian River Lagoon campus with 200+ scientists and engineers driving ocean engineering, autonomous marine research, marine biotech, aquaculture, and coastal resilience.",
+    "lat": 27.5339,
+    "lon": -80.3547,
+    "sourceLabel": "FAU Harbor Branch Oceanographic Institute",
+    "sourceUrl": "https://www.fau.edu/research/harbor-branch/",
+    "asOf": "2026-12",
+    "siteSpecs": {
+      "acres": "144-acre lagoon campus",
+      "megasite": false,
+      "highPower": false,
+      "rail": false,
+      "fastPermit": false,
+      "portAccess": true
+    }
   },
   {
     "id": "infra-port-of-palm-beach",
     "name": "Port of Palm Beach (50 Container Acres, 2.99M Tons/Yr Caribbean Gateway)",
-    "regionId": "palm-beach-treasure",
-    "category": "maritime_port",
-    "categoryLabel": "Maritime Ports",
+    "regionId": "south-florida",
+    "category": "Maritime & Ports",
     "status": "operating",
-    "whyCritical": "High-turnaround landlord container and rail port handling 262,244 TEUs and 2.99M cargo tons annually (FY 2024-25), anchoring South Florida's supply chain to the Bahamas and Caribbean."
+    "whyCritical": "High-turnaround landlord container and rail port handling 262,244 TEUs and 2.99M cargo tons annually (FY 2024-25), anchoring South Florida's supply chain to the Bahamas and Caribbean.",
+    "lat": 26.7689,
+    "lon": -80.0531,
+    "sourceLabel": "FDOT / FSTED 2026-2030 Seaport Mission Plan",
+    "sourceUrl": "https://ftp.fdot.gov/public/file/3fghmruwseotqikzygf-ta/2026_2030_5-Year_Florida_Seaport_Mission_Plan.pdf",
+    "asOf": "2026-12",
+    "siteSpecs": {
+      "acres": "50 container acres (2.99M tons/yr)",
+      "megasite": false,
+      "highPower": false,
+      "rail": true,
+      "fastPermit": false,
+      "portAccess": true
+    }
   },
   {
     "id": "infra-duke-teco-power-megasites",
     "name": "Duke Energy Florida Grid (12,500 MW / 66 Site-Readiness Tracts) & TECO / Gulfstream Gas Corridor",
     "regionId": "tampa-bay",
-    "category": "energy_grid",
-    "categoryLabel": "Energy & Grid",
+    "category": "Energy & Grid",
     "status": "operating",
-    "whyCritical": "Combines Duke's 12,500 MW territory and 66 evaluated Florida industrial sites ($773M CapEx landed since 2013) with TECO's 99.98%-reliable Tampa grid and the subsea Gulfstream Natural Gas Pipeline."
+    "whyCritical": "Combines Duke's 12,500 MW territory and 66 evaluated Florida industrial sites ($773M CapEx landed since 2013) with TECO's 99.98%-reliable Tampa grid and the subsea Gulfstream Natural Gas Pipeline.",
+    "lat": 27.7676,
+    "lon": -82.6403,
+    "sourceLabel": "Duke Energy FL Site Readiness & Tampa Electric",
+    "sourceUrl": "https://news.duke-energy.com/releases/duke-energy-site-readiness-program-drives-773-million-in-florida-investment",
+    "asOf": "2026-12",
+    "siteSpecs": {
+      "acres": "66 Duke evaluated sites",
+      "powerLabel": "12,500 MW Duke + TECO 99.98%",
+      "megasite": true,
+      "highPower": true,
+      "rail": true,
+      "fastPermit": false,
+      "portAccess": true
+    }
   }
 ];
 
@@ -522,7 +927,7 @@ export const ECOSYSTEM_ENTITIES: EcosystemEntity[] = [
     "name": "FSU InSPIRE (Institute for Strategic Partnerships, Innovation, Research and Education)",
     "category": "defense_aerospace_natsec",
     "categoryLabel": "Defense & Aerospace",
-    "regionId": "panhandle-nwfl",
+    "regionId": "panhandle",
     "geography": "Panama City, Bay County (8-county Triumph Gulf Coast footprint)",
     "domains": [
       "defense_natsec",
@@ -554,7 +959,7 @@ export const ECOSYSTEM_ENTITIES: EcosystemEntity[] = [
     "name": "University of Florida: ARNS / NatSec Gators & UF Jacksonville",
     "category": "defense_aerospace_natsec",
     "categoryLabel": "Defense & Aerospace",
-    "regionId": "northeast-jax",
+    "regionId": "northeast",
     "geography": "Jacksonville (801 W Bay St / LaVilla) & Gainesville",
     "domains": [
       "defense_natsec",
@@ -586,7 +991,7 @@ export const ECOSYSTEM_ENTITIES: EcosystemEntity[] = [
     "name": "NeoCity / Osceola County & Florida Semiconductor Engine",
     "category": "infrastructure_utility",
     "categoryLabel": "Infrastructure, Ports & Power",
-    "regionId": "central-space-coast",
+    "regionId": "orlando-osceola",
     "geography": "Kissimmee, Osceola County (Central Florida / I-4 Corridor)",
     "domains": [
       "semiconductors_advanced_mfg",
@@ -634,7 +1039,7 @@ export const ECOSYSTEM_ENTITIES: EcosystemEntity[] = [
     "name": "Max Planck Florida Institute for Neuroscience (MPFI)",
     "category": "health_lifesciences",
     "categoryLabel": "Health & Life Sciences",
-    "regionId": "palm-beach-treasure",
+    "regionId": "south-florida",
     "geography": "Jupiter, Palm Beach County (co-located with UF Scripps & FAU)",
     "domains": [
       "health_lifesciences",
@@ -665,7 +1070,7 @@ export const ECOSYSTEM_ENTITIES: EcosystemEntity[] = [
     "name": "Space Florida",
     "category": "state_agency_policy",
     "categoryLabel": "Statewide & Manufacturing Networks",
-    "regionId": "central-space-coast",
+    "regionId": "space-coast",
     "geography": "Exploration Park, Merritt Island / Space Coast (statewide authority)",
     "domains": [
       "space_aerospace",
@@ -681,7 +1086,7 @@ export const ECOSYSTEM_ENTITIES: EcosystemEntity[] = [
     "name": "University of Central Florida (UCF) & Florida High Tech Corridor",
     "category": "university_research",
     "categoryLabel": "Universities & Research",
-    "regionId": "central-space-coast",
+    "regionId": "orlando-osceola",
     "geography": "Orlando / 23-county I-4 Corridor (from Tampa Bay to Space Coast)",
     "domains": [
       "space_aerospace",
@@ -714,7 +1119,7 @@ export const ECOSYSTEM_ENTITIES: EcosystemEntity[] = [
     "name": "Embry-Riddle Aeronautical University (MicaPlex / Research Park)",
     "category": "university_research",
     "categoryLabel": "Universities & Research",
-    "regionId": "central-space-coast",
+    "regionId": "space-coast",
     "geography": "Daytona Beach, Volusia County (adjacent to Space Coast)",
     "domains": [
       "space_aerospace",
@@ -761,7 +1166,7 @@ export const ECOSYSTEM_ENTITIES: EcosystemEntity[] = [
     "name": "DeepWork Capital & Florida Opportunity Fund (FOF)",
     "category": "capital_accelerator",
     "categoryLabel": "Capital & Accelerators",
-    "regionId": "central-space-coast",
+    "regionId": "orlando-osceola",
     "geography": "Orlando / Statewide Florida",
     "domains": [
       "capital_fintech",
@@ -826,7 +1231,7 @@ export const ECOSYSTEM_ENTITIES: EcosystemEntity[] = [
     "name": "Florida Power & Light (FPL) / NextEra Energy & 35 Mules",
     "category": "infrastructure_utility",
     "categoryLabel": "Infrastructure, Ports & Power",
-    "regionId": "palm-beach-treasure",
+    "regionId": "south-florida",
     "geography": "Juno Beach HQ; statewide utility grid across most of Florida",
     "domains": [
       "energy_resiliency",
@@ -874,7 +1279,7 @@ export const ECOSYSTEM_ENTITIES: EcosystemEntity[] = [
     "name": "Babcock Ranch (Kitson & Partners)",
     "category": "infrastructure_utility",
     "categoryLabel": "Infrastructure, Ports & Power",
-    "regionId": "southwest-heartland",
+    "regionId": "southwest",
     "geography": "Charlotte & Lee Counties (Southwest Florida)",
     "domains": [
       "energy_resiliency",
@@ -889,7 +1294,7 @@ export const ECOSYSTEM_ENTITIES: EcosystemEntity[] = [
     "name": "Related Ross / Gold Coast Tech Accelerator (West Palm Beach)",
     "category": "capital_accelerator",
     "categoryLabel": "Capital & Accelerators",
-    "regionId": "palm-beach-treasure",
+    "regionId": "south-florida",
     "geography": "West Palm Beach, Palm Beach County",
     "domains": [
       "capital_fintech",
@@ -904,7 +1309,7 @@ export const ECOSYSTEM_ENTITIES: EcosystemEntity[] = [
     "name": "Florida SBDC Network & Florida APEX Accelerators",
     "category": "state_agency_policy",
     "categoryLabel": "Statewide & Manufacturing Networks",
-    "regionId": "panhandle-nwfl",
+    "regionId": "panhandle",
     "geography": "Hosted at UWF (Pensacola) with 40+ statewide offices across all 67 counties",
     "domains": [
       "workforce_small_biz",
@@ -919,7 +1324,7 @@ export const ECOSYSTEM_ENTITIES: EcosystemEntity[] = [
     "name": "FloridaMakes (Florida MEP)",
     "category": "state_agency_policy",
     "categoryLabel": "Statewide & Manufacturing Networks",
-    "regionId": "central-space-coast",
+    "regionId": "orlando-osceola",
     "geography": "Orlando HQ; statewide manufacturing extension network",
     "domains": [
       "semiconductors_advanced_mfg",
@@ -1028,7 +1433,7 @@ export const ECOSYSTEM_ENTITIES: EcosystemEntity[] = [
     "name": "Jacksonville Cluster Anchors (Crosswater Capital, JAXPORT, Mayo Clinic Jax, Mayport/NAS Jax)",
     "category": "edo_regional",
     "categoryLabel": "Regional EDOs",
-    "regionId": "northeast-jax",
+    "regionId": "northeast",
     "geography": "Duval & St. Johns Counties (Jacksonville / Ponte Vedra)",
     "domains": [
       "defense_natsec",
@@ -1076,7 +1481,7 @@ export const ECOSYSTEM_ENTITIES: EcosystemEntity[] = [
     "name": "University of West Florida (UWF) & Florida Polytechnic University",
     "category": "university_research",
     "categoryLabel": "Universities & Research",
-    "regionId": "panhandle-nwfl",
+    "regionId": "panhandle",
     "geography": "Pensacola (UWF) & Lakeland / I-4 Corridor (Florida Poly)",
     "domains": [
       "defense_natsec",
@@ -1092,7 +1497,7 @@ export const ECOSYSTEM_ENTITIES: EcosystemEntity[] = [
     "name": "Florida Defense & Aerospace Prime Anchors (Leonardo Helicopters Milton, Anduril/Florida Defense Tech Ecosystem)",
     "category": "defense_aerospace_natsec",
     "categoryLabel": "Defense & Aerospace",
-    "regionId": "panhandle-nwfl",
+    "regionId": "panhandle",
     "geography": "Milton (Santa Rosa County, Panhandle) + Space Coast / Orlando / South Florida",
     "domains": [
       "defense_natsec",
@@ -1123,7 +1528,7 @@ export const ECOSYSTEM_ENTITIES: EcosystemEntity[] = [
     "name": "Triumph Gulf Coast",
     "category": "state_agency_policy",
     "categoryLabel": "Statewide & Manufacturing Networks",
-    "regionId": "panhandle-nwfl",
+    "regionId": "panhandle",
     "geography": "8 Panhandle counties (Escambia, Santa Rosa, Okaloosa, Walton, Bay, Gulf, Franklin, Wakulla)",
     "domains": [
       "defense_natsec",
@@ -1139,7 +1544,7 @@ export const ECOSYSTEM_ENTITIES: EcosystemEntity[] = [
     "name": "Williams International (Okaloosa Aerospace Manufacturing Campus)",
     "category": "defense_aerospace_natsec",
     "categoryLabel": "Defense & Aerospace",
-    "regionId": "panhandle-nwfl",
+    "regionId": "panhandle",
     "geography": "Shoal River Industrial Park, Okaloosa County (Panhandle, near Eglin AFB)",
     "domains": [
       "defense_natsec",
@@ -1154,7 +1559,7 @@ export const ECOSYSTEM_ENTITIES: EcosystemEntity[] = [
     "name": "Florida Tier-1 Defense & Aerospace Primes (Lockheed Martin, Northrop Grumman, L3Harris, Pratt & Whitney, Sikorsky)",
     "category": "defense_aerospace_natsec",
     "categoryLabel": "Defense & Aerospace",
-    "regionId": "central-space-coast",
+    "regionId": "space-coast",
     "geography": "Orlando & Ocala (Lockheed), Titusville (Lockheed Trident), Melbourne/Palm Bay & St. Augustine (Northrop & L3Harris), West Palm Beach (Pratt & Whitney & Sikorsky)",
     "domains": [
       "defense_natsec",
@@ -1169,7 +1574,7 @@ export const ECOSYSTEM_ENTITIES: EcosystemEntity[] = [
     "name": "Space Coast Commercial Launch Primes (SpaceX, Blue Origin, Relativity Space Project Forge)",
     "category": "defense_aerospace_natsec",
     "categoryLabel": "Defense & Aerospace",
-    "regionId": "central-space-coast",
+    "regionId": "space-coast",
     "geography": "Cape Canaveral / Kennedy Space Center / Brevard County",
     "domains": [
       "space_aerospace",
@@ -1184,7 +1589,7 @@ export const ECOSYSTEM_ENTITIES: EcosystemEntity[] = [
     "name": "Federal Warfare & Acquisition Labs (NSWC Panama City, NAWCTSD / PEO STRI Orlando, AFRL Eglin, South FL Defense Corridor)",
     "category": "defense_aerospace_natsec",
     "categoryLabel": "Defense & Aerospace",
-    "regionId": "panhandle-nwfl",
+    "regionId": "panhandle",
     "geography": "Panama City (NSWC PCD), Orlando (NAWCTSD / PEO STRI), Eglin AFB (AFRL Munitions), South Florida (SOCSOUTH, JIATF South, Homestead ARB, NAS Key West)",
     "domains": [
       "defense_natsec",
@@ -1200,7 +1605,7 @@ export const ECOSYSTEM_ENTITIES: EcosystemEntity[] = [
     "name": "Lake Nona Medical City (Tavistock, UCF Health/FAA Clinic, GuideWell, Orlando VA)",
     "category": "health_lifesciences",
     "categoryLabel": "Health & Life Sciences",
-    "regionId": "central-space-coast",
+    "regionId": "orlando-osceola",
     "geography": "Southeast Orlando, Orange County (adjacent to Orlando International Airport MCO)",
     "domains": [
       "health_lifesciences",
@@ -1230,7 +1635,7 @@ export const ECOSYSTEM_ENTITIES: EcosystemEntity[] = [
     "name": "Florida Quantum Capital & Research Cluster (Quantum Coast Capital, Palm Beach BDB/PBSC Quantum Grant, UF FSI, DigitalBridge, ARI)",
     "category": "capital_accelerator",
     "categoryLabel": "Capital & Accelerators",
-    "regionId": "palm-beach-treasure",
+    "regionId": "south-florida",
     "geography": "Boca Raton / Palm Beach County, Miami (Medina Ventures), & Gainesville (UF FSI)",
     "domains": [
       "ai_quantum_compute",
@@ -1262,7 +1667,7 @@ export const ECOSYSTEM_ENTITIES: EcosystemEntity[] = [
     "name": "Florida Subsea Cable Landing Corridor (Miami NAP, Boca Raton, Jacksonville & DC BLOX Palm Coast)",
     "category": "infrastructure_utility",
     "categoryLabel": "Infrastructure, Ports & Power",
-    "regionId": "northeast-jax",
+    "regionId": "northeast",
     "geography": "Miami (Equinix MI1), Boca Raton (Telxius/Vodafone), Jacksonville, & Palm Coast / Flagler Beach",
     "domains": [
       "ai_quantum_compute",
@@ -1341,7 +1746,7 @@ export const ECOSYSTEM_ENTITIES: EcosystemEntity[] = [
     "name": "Florida Gulf Coast University (FGCU)",
     "category": "university_research",
     "categoryLabel": "Universities & Research",
-    "regionId": "southwest-heartland",
+    "regionId": "southwest",
     "geography": "Fort Myers / Five-County Southwest Florida",
     "domains": [
       "workforce_small_biz",
@@ -1357,7 +1762,7 @@ export const ECOSYSTEM_ENTITIES: EcosystemEntity[] = [
     "name": "Arthrex & Southwest Florida MedTech Manufacturing Cluster",
     "category": "health_lifesciences",
     "categoryLabel": "Health & Life Sciences",
-    "regionId": "southwest-heartland",
+    "regionId": "southwest",
     "geography": "Naples & Ave Maria (Collier County) / Fort Myers",
     "domains": [
       "health_lifesciences",
@@ -1372,7 +1777,7 @@ export const ECOSYSTEM_ENTITIES: EcosystemEntity[] = [
     "name": "SeaPort Manatee",
     "category": "infrastructure_utility",
     "categoryLabel": "Infrastructure, Ports & Power",
-    "regionId": "southwest-heartland",
+    "regionId": "southwest",
     "geography": "Palmetto / Manatee County (Tampa Bay Entrance / SWFL Gateway)",
     "domains": [
       "maritime_ports_logistics",
@@ -1387,7 +1792,7 @@ export const ECOSYSTEM_ENTITIES: EcosystemEntity[] = [
     "name": "Southwest Florida & Heartland Economic Development Network (EDC Sarasota, Lee County & Inland Megasites)",
     "category": "edo_regional",
     "categoryLabel": "Regional EDOs",
-    "regionId": "southwest-heartland",
+    "regionId": "southwest",
     "geography": "Sarasota, Manatee, Charlotte, Lee, Collier & Inland Heartland Counties",
     "domains": [
       "rural_inland_sites",
@@ -1403,7 +1808,7 @@ export const ECOSYSTEM_ENTITIES: EcosystemEntity[] = [
     "name": "JAXUSA Partnership",
     "category": "edo_regional",
     "categoryLabel": "Regional EDOs",
-    "regionId": "northeast-jax",
+    "regionId": "northeast",
     "geography": "Seven-County Northeast Florida (Baker, Clay, Duval, Flagler, Nassau, Putnam, St. Johns)",
     "domains": [
       "semiconductors_advanced_mfg",
@@ -1420,7 +1825,7 @@ export const ECOSYSTEM_ENTITIES: EcosystemEntity[] = [
     "name": "Fleet Readiness Center Southeast (FRCSE) & NAS Jacksonville / Mayport Corridor",
     "category": "defense_aerospace_natsec",
     "categoryLabel": "Defense & Aerospace",
-    "regionId": "northeast-jax",
+    "regionId": "northeast",
     "geography": "Jacksonville (Duval County)",
     "domains": [
       "defense_natsec",
@@ -1436,7 +1841,7 @@ export const ECOSYSTEM_ENTITIES: EcosystemEntity[] = [
     "name": "JEA (Jacksonville Municipal Electric & Water Utility)",
     "category": "infrastructure_utility",
     "categoryLabel": "Infrastructure, Ports & Power",
-    "regionId": "northeast-jax",
+    "regionId": "northeast",
     "geography": "Duval, Clay & St. Johns Counties (Northeast Florida)",
     "domains": [
       "energy_resiliency",
@@ -1451,7 +1856,7 @@ export const ECOSYSTEM_ENTITIES: EcosystemEntity[] = [
     "name": "JAXPORT & Cecil Spaceport (Northeast Florida Multimodal Gateway)",
     "category": "infrastructure_utility",
     "categoryLabel": "Infrastructure, Ports & Power",
-    "regionId": "northeast-jax",
+    "regionId": "northeast",
     "geography": "Jacksonville (Duval County)",
     "domains": [
       "maritime_ports_logistics",
@@ -1466,7 +1871,7 @@ export const ECOSYSTEM_ENTITIES: EcosystemEntity[] = [
     "name": "Business Development Board of Palm Beach County (BDB)",
     "category": "edo_regional",
     "categoryLabel": "Regional EDOs",
-    "regionId": "palm-beach-treasure",
+    "regionId": "south-florida",
     "geography": "Palm Beach County (Boca Raton to Jupiter and Glades Region)",
     "domains": [
       "capital_fintech",
@@ -1482,7 +1887,7 @@ export const ECOSYSTEM_ENTITIES: EcosystemEntity[] = [
     "name": "The Herbert Wertheim UF Scripps Institute for Biomedical Innovation & Technology",
     "category": "university_research",
     "categoryLabel": "Universities & Research",
-    "regionId": "palm-beach-treasure",
+    "regionId": "south-florida",
     "geography": "Jupiter (Palm Beach County)",
     "domains": [
       "health_lifesciences",
@@ -1497,7 +1902,7 @@ export const ECOSYSTEM_ENTITIES: EcosystemEntity[] = [
     "name": "FAU Harbor Branch Oceanographic Institute",
     "category": "university_research",
     "categoryLabel": "Universities & Research",
-    "regionId": "palm-beach-treasure",
+    "regionId": "south-florida",
     "geography": "Fort Pierce / St. Lucie County (Treasure Coast)",
     "domains": [
       "ag_blue_economy",
@@ -1513,7 +1918,7 @@ export const ECOSYSTEM_ENTITIES: EcosystemEntity[] = [
     "name": "Port of Palm Beach",
     "category": "infrastructure_utility",
     "categoryLabel": "Infrastructure, Ports & Power",
-    "regionId": "palm-beach-treasure",
+    "regionId": "south-florida",
     "geography": "Riviera Beach (Palm Beach County)",
     "domains": [
       "maritime_ports_logistics",
