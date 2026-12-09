@@ -5,6 +5,7 @@ export type V3TabId =
   | "lens"
   | "competition"
   | "capex"
+  | "ecosystem"
   | "strategy"
   | "talent"
   | "terminal"
@@ -22,7 +23,7 @@ export function sectionForTab(tab: V3TabId): "briefing" | "industry" | "policy" 
 
 export const SECTION_TABS: Record<ReturnType<typeof sectionForTab>, Array<{ id: V3TabId; label: string }>> = {
   briefing: [{ id: "brief", label: "Economic detail" }, { id: "scorecard", label: "Labor & population" }],
-  industry: [{ id: "competition", label: "Projects & comparisons" }, { id: "capex", label: "CapEx readiness" }, { id: "lens", label: "Industries" }, { id: "talent", label: "Talent & wages" }, { id: "trade", label: "Trade" }, { id: "innovation", label: "Innovation" }, { id: "strategy", label: "Strategy" }, { id: "terminal", label: "Analysis" }],
+  industry: [{ id: "competition", label: "Projects & comparisons" }, { id: "capex", label: "CapEx readiness" }, { id: "ecosystem", label: "Ecosystem & assets" }, { id: "lens", label: "Industries" }, { id: "talent", label: "Talent & wages" }, { id: "trade", label: "Trade" }, { id: "innovation", label: "Innovation" }, { id: "strategy", label: "Strategy" }, { id: "terminal", label: "Analysis" }],
   policy: [{ id: "policy", label: "Legislation & implications" }],
   sources: [{ id: "evidence", label: "Sources, dates & methods" }],
 };
@@ -36,6 +37,7 @@ export const PRIMARY_TAB_OPTIONS: Array<{ id: V3TabId; label: string; line: stri
 
 export const DEEP_TAB_OPTIONS: Array<{ id: V3TabId; label: string; line: string }> = [
   { id: "capex", label: "CapEx Readiness", line: "sites, power, taxes, peer benchmarks" },
+  { id: "ecosystem", label: "Ecosystem & Assets", line: "38 critical assets and 66 anchors across 8 regions" },
   { id: "lens", label: "Lenses", line: "industry perspectives" },
   { id: "strategy", label: "Strategy", line: "peers, clusters, scenarios" },
   { id: "talent", label: "Talent", line: "degrees, demand, wages" },

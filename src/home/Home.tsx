@@ -118,6 +118,7 @@ const DESTINATIONS: Array<{ title: string; line: string; query: string }> = [
   { title: "Briefing", line: "What changed this month, and why it matters.", query: "?view=briefing" },
   { title: "Competition", line: "Florida against ten competitor states and all fifty, year by year.", query: "?view=dashboard&tab=competition&competitionView=states" },
   { title: "CapEx readiness", line: "Sites, power, taxes, and $1B+ project benchmarks against five competitor states.", query: "?view=dashboard&tab=capex" },
+  { title: "Ecosystem & assets", line: "38 critical infrastructure assets, megasites, utilities, and 66 anchors across eight regions.", query: "?view=dashboard&tab=ecosystem" },
   { title: "Trade", line: "Exports, ports, and the gateways to Latin America.", query: "?view=dashboard&tab=trade" },
   { title: "Talent & wages", line: "Degrees, demand, and pay by field.", query: "?view=dashboard&tab=talent" },
   { title: "Policy", line: "EDR revenue forecast model, Amendment 3, SB 484, and 2026 bills.", query: "?view=dashboard&tab=policy" },

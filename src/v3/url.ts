@@ -16,6 +16,7 @@ export function isV3TabId(value: string | null): value is V3TabId {
     value === "lens" ||
     value === "competition" ||
     value === "capex" ||
+    value === "ecosystem" ||
     value === "strategy" ||
     value === "talent" ||
     value === "terminal" ||
