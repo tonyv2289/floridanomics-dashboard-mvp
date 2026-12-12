@@ -212,7 +212,47 @@
   display: flex;
   flex-wrap: wrap;
   gap: 5px;
-  margin: 0 0 16px;
+  margin: 0 0 5px;
+}
+.cx-layer-pick {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-top: 5px;
+  color: var(--dim);
+  font-size: 0.85rem;
+}
+.cx .cx-layer-pick select {
+  flex: 1;
+  color: var(--text);
+  padding: 7px 10px;
+  font-size: 0.9rem;
+}
+.cx-plot {
+  margin-top: 14px;
+}
+.cx-layer-detail {
+  border-top: 1px solid var(--rule);
+  padding-top: 12px;
+  color: var(--dim);
+  font-size: 0.82rem;
+}
+.cx-layer-detail dl {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: 0 0 9px;
+}
+.cx-layer-detail dd {
+  margin: 0;
+  color: var(--text);
+  font:
+    600 1.1rem/1.5 Sora,
+    sans-serif;
+}
+.cx-layer-detail a {
+  color: var(--text);
+  white-space: nowrap;
 }
 .cx-layers button {
   flex: 1 0 auto;
@@ -560,7 +600,20 @@
   .cx-controls button {
     font-size: 0.85rem;
   }
+  .cx-layer-detail {
+    font-size: 0.76rem;
+  }
+  .cx-layer-detail dt {
+    font-size: 0.7rem;
+  }
+  .cx-layer-detail dd {
+    font-size: clamp(0.79rem, 3.6vw, 1rem);
+  }
+  .cx .cx-layer-pick select {
+    font-size: 0.8rem;
+  }
   .cx-table {
+    overflow-wrap: anywhere;
     font-size: clamp(0.72rem, 3.32vw, 0.94rem);
     line-height: 1.35;
   }
@@ -592,8 +645,8 @@
     font-size: 1rem;
   }
   .cx-layers button {
-    padding: 10px 4px;
-    font-size: 0.72rem;
+    padding: 10px 2px;
+    font-size: clamp(0.59rem, 2.85vw, 0.79rem);
   }
   .cx-layers {
     gap: 3px;

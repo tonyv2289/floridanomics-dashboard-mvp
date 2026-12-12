@@ -4,13 +4,8 @@ import { counties, countyUrl, format, shortValue, metrics, order, value, type Ke
 
 import { download } from "./download";
 
-const layers = [
-  ["gdp", "GDP"],
-  ["realGrowth", "Real growth"],
-  ["income", "Income"],
-  ["jobs", "Jobs"],
-  ["unemployment", "Unemployment"],
-] as const;
+import { LayerPanel, LayerDetail } from "./LayerPanel";
+import { isOverlay, isSector, isTax, sectors } from "./overlays";
 
 const blues = ["#1e4262", "#25618c", "#3487b9", "#5cb7d8", "#99eceb"];
 const growing = counties.filter((c) => value(c, "realGrowth")! > 0).length;
@@ -30,35 +25,66 @@ export function CountyMap({
   const active = hover ?? selected ?? sorted[0];
   const growth = metric === "realGrowth";
   const output = metric === "gdp";
-  const colors = growth ? ["#d97d94", ...blues.slice(1)] : blues;
   const available = sorted.filter((c) => value(c, metric) != null);
-  const cuts = output
-    ? [1e9, 5e9, 25e9, 1e11]
-    : growth
-      ? [0, 2, 4, 6]
-      : [0.2, 0.4, 0.6, 0.8].map((p) => value(available[Math.floor((available.length - 1) * p)], metric)!);
-  const legend = output
-    ? ["< $1B", "$1–5B", "$5–25B", "$25–100B", "$100B+"]
-    : growth
-      ? ["< 0%", "0–2%", "2–4%", "4–6%", "6%+"]
-      : ["Low", "", "", "", "High"];
+  const ranked = [0.2, 0.4, 0.6, 0.8].map(
+    (p) => value(available[Math.floor((available.length - 1) * p)], metric)!,
+  );
+  const signed = ["#be5879", "#ee9aac", "#246791", "#53b8ce", "#9dece8"];
+  const scale = () => {
+    if (output)
+      return {
+        cuts: [1e9, 5e9, 25e9, 1e11],
+        legend: ["< $1B", "$1–5B", "$5–25B", "$25–100B", "$100B+"],
+        colors: blues,
+      };
+    if (growth)
+      return {
+        cuts: [0, 2, 4, 6],
+        legend: ["< 0%", "0–2%", "2–4%", "4–6%", "6%+"],
+        colors: ["#d97d94", ...blues.slice(1)],
+      };
+    if (isSector(metric))
+      return { cuts: [0.5, 1, 1.5, 2], legend: ["< 0.5×", "0.5–1×", "1–1.5×", "1.5–2×", "2×+"], colors: blues };
+    if (metric === "agi")
+      return {
+        cuts: [-1e8, 0, 1e8, 5e8],
+        legend: ["< −$100M", "−$100M", "$0", "$100M", "$500M+"],
+        colors: signed,
+      };
+    if (metric === "returns")
+      return { cuts: [-1000, 0, 1000, 5000], legend: ["< −1K", "−1K", "0", "1K", "5K+"], colors: signed };
+    if (metric === "appGrowth")
+      return { cuts: [-10, 0, 10, 20], legend: ["< −10%", "−10%", "0%", "10%", "20%+"], colors: signed };
+    if (metric === "burden")
+      return {
+        cuts: [40, 50, 60, 70],
+        legend: ["< 40%", "40–50%", "50–60%", "60–70%", "70%+"],
+        colors: ["#285578", "#4086aa", "#84bbca", "#f1ae79", "#e77963"],
+      };
+    if (metric === "gdpResident")
+      return {
+        cuts: [30000, 50000, 75000, 100000],
+        legend: ["< $30K", "$30–50K", "$50–75K", "$75–100K", "$100K+"],
+        colors: blues,
+      };
+    return { cuts: ranked, legend: ["Low", "", "", "", "High"], colors: blues };
+  };
+  const { colors, cuts, legend } = scale();
   const caption = output
     ? "Current dollars"
     : growth
       ? "Inflation adjusted"
       : metric === "unemployment"
         ? "Unadjusted"
-        : metrics[metric].source;
+        : isSector(metric)
+          ? "vs. U.S. job share"
+          : isTax(metric)
+            ? "In minus out"
+            : metrics[metric].source;
   const link = (c: County) => countyUrl(base, c) + (output ? "" : "?metric=" + metric);
   return (
     <section id="county-map" className="cx-map" aria-label="County map">
-      <div className="cx-layers" role="group" aria-label="Map layers">
-        {layers.map(([key, title]) => (
-          <button type="button" key={key} aria-pressed={metric === key} onClick={() => onChange(key)}>
-            {title}
-          </button>
-        ))}
-      </div>
+      <LayerPanel metric={metric} onChange={onChange} />
       <div className="cx-plot">
         <svg
           viewBox="0 0 500 448"
@@ -75,7 +101,7 @@ export function CountyMap({
           <rect width="500" height="448" fill="url(#county-grid)" />
           {counties.map((c) => {
             const n = value(c, metric);
-            const fill = n === null ? "#6a6a6a" : colors[cuts.filter((cut) => n >= cut).length];
+            const fill = n === null ? "#4a4e56" : colors[cuts.filter((cut) => n >= cut).length];
             return (
               <a
                 href={link(c)}
@@ -84,13 +110,7 @@ export function CountyMap({
                 aria-label={c.name + " County, " + format(metric, n)}
                 onMouseEnter={() => setHover(c)}
               >
-                <path
-                  d={boundaries[c.fips]}
-                  stroke="#030b15"
-                  strokeWidth="1.2"
-                  fill={fill}
-                  fillRule="evenodd"
-                />
+                <path d={boundaries[c.fips]} stroke="#030b15" strokeWidth="1.2" fill={fill} fillRule="evenodd" />
               </a>
             );
           })}
@@ -98,7 +118,7 @@ export function CountyMap({
         </svg>
         <div className="cx-key">
           <span>
-            {metrics[metric].label} · {metrics[metric].period}
+            {isSector(metric) ? sectors[metric] : metrics[metric].label} · {metrics[metric].period}
           </span>
           <a href={link(active)}>{active.name} ↗</a>
           <strong>{shortValue(metric, value(active, metric))}</strong>
@@ -108,7 +128,7 @@ export function CountyMap({
       <div
         className="cx-scale"
         aria-label={
-          growth || output ? "Color ranges start at the labeled thresholds" : "Five groups by county rank"
+          cuts !== ranked ? "Color ranges start at the labeled thresholds" : "Five groups by county rank"
         }
       >
         {legend.map((label, i) => (
@@ -118,21 +138,25 @@ export function CountyMap({
           </span>
         ))}
       </div>
-      <p className="cx-map-note">
-        {output || growth ? (
-          <>
-            <b>
-              {growing} of {counties.length}
-            </b>{" "}
-            counties grew after inflation in {metrics.gdp.period}. <a href={metrics.gdp.url}>BEA ↗</a>
-          </>
-        ) : (
-          <>
-            {metrics[metric].label} · {metrics[metric].period} ·{" "}
-            <a href={metrics[metric].url}>{metrics[metric].source} ↗</a>
-          </>
-        )}
-      </p>
+      {isOverlay(metric) ? (
+        <LayerDetail metric={metric} county={active} />
+      ) : (
+        <p className="cx-map-note">
+          {output || growth ? (
+            <>
+              <b>
+                {growing} of {counties.length}
+              </b>{" "}
+              counties grew after inflation in {metrics.gdp.period}. <a href={metrics.gdp.url}>BEA ↗</a>
+            </>
+          ) : (
+            <>
+              {metrics[metric].label} · {metrics[metric].period} ·{" "}
+              <a href={metrics[metric].url}>{metrics[metric].source} ↗</a>
+            </>
+          )}
+        </p>
+      )}
     </section>
   );
 }
@@ -198,7 +222,13 @@ export function Chart({
       >
         <desc>{metrics[metric].note + " Source · " + metrics[metric].url}</desc>
         <rect width="644" height={h} rx="6" fill="#091523" />
-        <text x="20" y="31" fontSize="18" fill="#f0f5ff" fontWeight="bold">
+        <text
+          x="20"
+          y="31"
+          fontSize={Math.min(18, Math.floor(1060 / title.length))}
+          fill="#f0f5ff"
+          fontWeight="bold"
+        >
           {title}
         </text>
         <path d={`M${x(0)} 47V${h - 50}`} stroke="#6a859d" />

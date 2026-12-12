@@ -190,7 +190,7 @@ describe("Ask Floridanomics", () => {
     for (const q of [
       "How many people moved to Miami-Dade County?",
       "Which county added the most jobs per capita?",
-      "Which county has the most GDP per resident?",
+      "Which county has the most GDP per worker?",
       "Orange County personal income growth",
       "Where did nominal GDP grow fastest?",
       "Broward unemployment change",
