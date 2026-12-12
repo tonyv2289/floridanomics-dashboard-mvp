@@ -30,9 +30,10 @@ for(const county of [undefined,...counties]) {
   assert(html.includes('rel="canonical" href="'+url+'"') && sitemap.includes("<loc>"+url+"</loc>"), url);
   assert(html.includes('id="county-main"') && html.includes(county?county.name+" County":"Ask Floridanomics"), url);
   assert(html.includes('id="county-map"') && html.includes(metrics.gdp.url), url);
+  assert(!html.includes("data-msg=") && html.includes("Income flows") && html.includes("GDP/person"), url);
   if(county) {
     assert(html.includes(current.period) && html.includes(current.sourceUrl), url);
-    for(const k of ["gdp", "realGrowth", "income", "unemployment"] as const) {
+    for(const k of ["gdp", "realGrowth", "income", "unemployment", "agi", "burden", "startups", "applications"] as const) {
       assert(html.includes(shortValue(k,value(county,k))) && html.includes(metrics[k].period) && html.includes(metrics[k].url), url+" "+k);
     }
   }

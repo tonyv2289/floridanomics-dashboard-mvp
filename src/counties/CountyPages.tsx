@@ -21,6 +21,8 @@ import {
   type County,
   type Key,
 } from "./facts";
+import { isSector, isSurvey, isOverlay, sourcePair, marginText, isTax } from "./overlays";
+
 import { download } from "./download";
 import { Chart, CountyMap } from "./Graphics";
 import { projects } from "./projects";
@@ -28,6 +30,7 @@ import annual from "../../public/data/county-annual.json";
 
 function Sources({ metric }: { metric: Key }) {
   const spec = metrics[metric];
+  const urls = isOverlay(metric) ? sourcePair(metric, 0) : null;
   return (
     <div className="cx-source">
       <a href={spec.url}>{spec.source} ↗</a> · {spec.period}
@@ -35,6 +38,20 @@ function Sources({ metric }: { metric: Key }) {
         <>
           {" "}
           · <a href={annual.sources.population}>Census population ↗</a>
+        </>
+      )}
+      {urls && urls[1] && (
+        <>
+          {" "}
+          {urls[0] !== spec.url && (
+            <>
+              · <a href={urls[0]}>{isTax(metric) ? "Inflow CSV" : "County file"} ↗</a>{" "}
+            </>
+          )}
+          ·{" "}
+          <a href={urls[1]}>
+            {isTax(metric) ? "Outflow CSV" : isSector(metric) ? "BLS method" : "BEA population"} ↗
+          </a>
         </>
       )}
       <p>{spec.note}</p>
@@ -52,7 +69,9 @@ function Sources({ metric }: { metric: Key }) {
 }
 function TableValue({ metric, n }: { metric: Key; n: number | null }) {
   return (
-    <td title={metric === "value" || metric === "gdp" ? format(metric, n) : undefined}>{shortValue(metric, n)}</td>
+    <td title={metric === "value" || metric === "gdp" || metric === "agi" ? format(metric, n) : undefined}>
+      {shortValue(metric, n)}
+    </td>
   );
 }
 function MetricSelect({ metric, onChange }: { metric: Key; onChange: (metric: Key) => void }) {
@@ -85,13 +104,16 @@ function Csv({ rows }: { rows: County[] }) {
 }
 
 const examples = [
-  "Where did real GDP grow fastest?",
+  "Which county gained the most net AGI?",
   "Compare Miami-Dade and Broward GDP",
+  "Where did real GDP grow fastest?",
+  "Compare Miami-Dade and Orange rent burden",
+  "Where is aerospace most concentrated?",
   "Who has the fastest job growth?",
   "Who added the most jobs?",
   "Compare Orange and Hillsborough wages",
   "How many jobs did Florida add?",
-  "Where is net migration highest?",
+  "Who leads in new employer firms?",
 ];
 function Ask({ base, onMetric }: { base: string; onMetric: (k: Key, asc: boolean) => void }) {
   const [input, setInput] = React.useState("");
@@ -202,8 +224,8 @@ function Ask({ base, onMetric }: { base: string; onMetric: (k: Key, asc: boolean
               {status === "error"
                 ? "The statewide dataset is unavailable. "
                 : "I can’t verify that from these tables. "}
-              Try county GDP, real growth, income per capita, unemployment, jobs, or weekly wages. For other
-              questions, <a href={base + "?view=dashboard&tab=evidence"}>see the source guide</a>.
+              Try GDP per resident, net income migration, rent burden, manufacturing concentration, or new employer
+              firms. For other questions, <a href={base + "?view=dashboard&tab=evidence"}>see the source guide</a>.
             </p>
           )}
         </div>
@@ -213,8 +235,20 @@ function Ask({ base, onMetric }: { base: string; onMetric: (k: Key, asc: boolean
   );
 }
 
+function useMeasure(initial: Key) {
+  const [metric, set] = React.useState<Key>(initial);
+  function select(k: Key) {
+    set(k);
+    const url = new URL(window.location.href);
+    if (k === "gdp") url.searchParams.delete("metric");
+    else url.searchParams.set("metric", k);
+    window.history.replaceState(null, "", url);
+  }
+  return [metric, select] as const;
+}
+
 export function Directory({ base, initial = "gdp" }: { base: string; initial?: Key }) {
-  const [metric, setMetric] = React.useState<Key>(initial);
+  const [metric, setMetric] = useMeasure(initial);
   const [ascending, setAscending] = React.useState(false);
   const [filter, setFilter] = React.useState("");
   const rows = order(metric, ascending).filter((c) =>
@@ -263,8 +297,7 @@ export function Directory({ base, initial = "gdp" }: { base: string; initial?: K
         </div>
         <Sources metric={metric} />
         <p className="cx-caption">
-          Select a county for its history and a side-by-side comparison. Statewide rank runs from highest to
-          lowest.
+          Select a county for history and comparison. Rankings run from highest to lowest among published values.
         </p>
         <table className="cx-table">
           <thead>
@@ -272,7 +305,9 @@ export function Directory({ base, initial = "gdp" }: { base: string; initial?: K
               <th scope="col">Rank</th>
               <th scope="col">County</th>
               <th scope="col">{metrics[metric].label}</th>
-              <th scope="col">{metric === "unemployment" ? "Prior month" : "Year earlier"}</th>
+              <th scope="col">
+                {isSurvey(metric) ? "90% margin" : metric === "unemployment" ? "Prior month" : "Year earlier"}
+              </th>
             </tr>
           </thead>
           <tbody>
@@ -283,7 +318,11 @@ export function Directory({ base, initial = "gdp" }: { base: string; initial?: K
                   <a href={countyUrl(base, c) + (metric === "gdp" ? "" : "?metric=" + metric)}>{c.name} ↗</a>
                 </th>
                 <TableValue metric={metric} n={value(c, metric)} />
-                <TableValue metric={metric} n={value(c, metric, quarterly(metric) ? 4 : 1)} />
+                {isSurvey(metric) ? (
+                  <td>{marginText(metric, c.fips)}</td>
+                ) : (
+                  <TableValue metric={metric} n={value(c, metric, quarterly(metric) ? 4 : 1)} />
+                )}
               </tr>
             ))}
           </tbody>
@@ -297,7 +336,7 @@ export function Directory({ base, initial = "gdp" }: { base: string; initial?: K
       <footer>
         County boundaries from the U.S. Census Bureau via{" "}
         <a href="https://github.com/topojson/us-atlas">US Atlas</a>. GDP and real growth use fixed thresholds.
-        Other map layers group counties by rank. Orange outlines the selected county.{" "}
+        Other layers show labeled thresholds or five groups by rank. Orange outlines the selected county.{" "}
         <a href={base + "?view=dashboard&tab=evidence"}>Sources and corrections →</a>
       </footer>
     </main>
@@ -337,7 +376,7 @@ export function Profile({
   compare?: County;
   initial?: Key;
 }) {
-  const [metric, setMetric] = React.useState<Key>(initial);
+  const [metric, setMetric] = useMeasure(initial);
   const [peer, setPeer] = React.useState(compare?.fips ?? "");
   const project = projects[c.name];
   const other = counties.find((r) => r.fips === peer);
@@ -401,19 +440,22 @@ export function Profile({
           {other && <Csv rows={[c, other]} />}
         </div>
         <p className="cx-caption">
-          Select a measure for its history and source. Rankings compare the 67 counties.
+          Select a measure for its history and source. Industry rankings include only counties with published
+          values. Survey estimates show 90% margins of error.
         </p>
         <table className="cx-table cx-comparison">
           <thead>
             <tr>
               <th scope="col">Measure</th>
               <th scope="col">{c.name}</th>
-              <th scope="col">{other ? <a href={countyUrl(base, other)}>{other.name} ↗</a> : "Florida"}</th>
+              <th scope="col">
+                {other ? <a href={countyUrl(base, other) + "?metric=" + metric}>{other.name} ↗</a> : "Florida"}
+              </th>
               <th scope="col">Rank</th>
             </tr>
           </thead>
           <tbody>
-            {keys.map((k) => (
+            {[metric, ...keys.filter((k) => k !== metric)].map((k) => (
               <tr key={k} className={metric === k ? "cx-selected" : ""}>
                 <th scope="row">
                   <a href="#history" onClick={() => setMetric(k)}>
@@ -421,9 +463,28 @@ export function Profile({
                   </a>
                   <small>{metrics[k].period}</small>
                 </th>
-                <TableValue metric={k} n={value(c, k)} />
-                <TableValue metric={k} n={value(other ?? null, k)} />
-                <td>{rank(c, k) ?? "N/A"}</td>
+                {isSurvey(k) ? (
+                  <td>
+                    {format(k, value(c, k))}
+                    <small>{marginText(k, c.fips)}</small>
+                  </td>
+                ) : (
+                  <TableValue metric={k} n={value(c, k)} />
+                )}
+                {isSurvey(k) ? (
+                  <td>
+                    {format(k, value(other ?? null, k))}
+                    <small>{marginText(k, other?.fips ?? "12000")}</small>
+                  </td>
+                ) : (
+                  <TableValue metric={k} n={value(other ?? null, k)} />
+                )}
+                <td>
+                  {rank(c, k) ?? "N/A"}
+                  {isSector(k) && rank(c, k) !== null && (
+                    <small>of {counties.filter((x) => value(x, k) != null).length}</small>
+                  )}
+                </td>
               </tr>
             ))}
           </tbody>
@@ -431,7 +492,7 @@ export function Profile({
       </section>
       <section id="history" className="cx-section">
         <div className="cx-line">
-          <h2>What changed?</h2>
+          <h2>{isSurvey(metric) ? "Survey estimate" : "What changed?"}</h2>
           <MetricSelect metric={metric} onChange={setMetric} />
         </div>
         <div className="cx-history">
@@ -444,7 +505,7 @@ export function Profile({
           />
           <div>
             <div className="cx-kpis">
-              {[0, ...(quarterlyData ? [1] : []), prior].map((i) => (
+              {[0, ...(quarterlyData ? [1] : []), ...(dates.length > 1 ? [prior] : [])].map((i) => (
                 <div key={i}>
                   <span>
                     {i === 0
@@ -459,6 +520,7 @@ export function Profile({
                     {shortValue(metric, value(c, metric, i))}
                   </strong>
                   <small>{dates[i]}</small>
+                  {isSurvey(metric) && <small>90% margin {marginText(metric, c.fips)}</small>}
                 </div>
               ))}
             </div>
@@ -508,6 +570,11 @@ export function Profile({
           private residential construction. County totals do not establish investment delivered.
         </p>
         <div className="cx-list">
+          <a href={metrics.agi.url}>IRS migration ↗</a>
+          <a href={metrics.burden.url}>Rent burden ↗</a>
+          <a href={metrics.startups.url}>Employer firms ↗</a>
+          <a href={metrics.applications.url}>Business applications ↗</a>
+          <a href={metrics.manufacturing.url}>BLS manufacturing ↗</a>
           <a href={metrics.gdp.url}>BEA county GDP ↗</a>
           <a href={metrics.income.url}>BEA income ↗</a>
           <a href={metrics.unemployment.url}>FloridaCommerce unemployment ↗</a>

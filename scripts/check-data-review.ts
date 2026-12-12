@@ -13,6 +13,8 @@ const data = await load<DashboardDataset>("public/data/florida-economy.json");
 const regions = await load<RegionalEconomy>("public/data/regional-economy.json");
 const calendar = await load<ReleaseCalendar>("public/data/release-calendar.json");
 const countyFile = "public/data/county-economy.json";
+const overlayFile = "public/data/county-overlays.json";
+const overlays = await load<{ industries: { period: string }[]; annual: { period: string }[]; survey: { period: string }; startups: { period: string }[]; tax: { period: string }[] }>(overlayFile);
 const projectionFile = "public/data/florida-projections.json";
 const county = await load<{ labor: { date: string }[]; annual: { year: string }[] }>(countyFile);
 const projections = await load<{ baseYear: number }>(projectionFile);
@@ -25,8 +27,8 @@ function semantic(value: unknown): string {
 
 const changes: string[] = [];
 const committed = baseline<DashboardDataset>("public/data/florida-economy.json");
-const localChanged = semantic(baseline(countyFile)) !== semantic(county) || semantic(baseline(projectionFile)) !== semantic(projections);
-if (localChanged) changes.push("County output, income, unemployment, or state projections changed. Check the source periods and notes.");
+const localChanged = semantic(baseline(overlayFile)) !== semantic(overlays) || semantic(baseline(countyFile)) !== semantic(county) || semantic(baseline(projectionFile)) !== semantic(projections);
+if (localChanged) changes.push("County layers or state projections changed. Check the source periods and notes.");
 const economicChanged = semantic(committed) !== semantic(data);
 if (economicChanged) changes.push("The economic dataset has new observations, revisions or source changes awaiting review.");
 let committedRegions = regions;
@@ -51,6 +53,16 @@ if (countyMonth < data.metrics.unemploymentRate.latest.date.slice(0, 7) || findi
 const annualReview = now.getUTCMonth() === 11 ? now.getUTCFullYear() : now.getUTCFullYear() - 1;
 if (Number(county.annual[0].year) < annualReview - 1) changes.push("Check BEA for the new county GDP and personal income vintage.");
 if (projections.baseYear < annualReview) changes.push("Check FloridaCommerce for a new statewide occupational projection workbook.");
+const qcewMonth = new Date(regions.employmentMonth).toLocaleDateString("en-US", { month: "long", year: "numeric", timeZone: "UTC" });
+if (overlays.industries[0].period !== qcewMonth) changes.push("Check industry location quotients against the new county jobs release. Rebuild county overlays.");
+if (overlays.annual[0].period !== county.annual[0].year) changes.push("Reconcile county GDP and resident counts before publishing GDP per resident.");
+// Prompt for a new source check without assuming an unpublished survey or startup year is available.
+if (now >= new Date("2027-01-01T00:00:00Z") && overlays.survey.period === "2020–24")
+  changes.push("Check Census for the delayed 2021–25 ACS and review earnings, rent, and margins together.");
+if (now >= new Date("2027-03-01T00:00:00Z") && (overlays.startups[0].period === "2023" || overlays.tax[0].period === "2023–24"))
+  changes.push("Check the Census employer firm and IRS migration release pages for new vintages.");
+if (now >= new Date("2027-06-01T00:00:00Z") && overlays.annual[0].period === "2025")
+  changes.push("Review the latest Census annual county application workbook and available BEA population years.");
 const errors = (process.env.REFRESH_FAILURES ?? "").split(",").filter(Boolean);
 for (const error of errors) changes.push(`The ${error} check failed. The retained file is not a newly verified observation.`);
 if ((now.getTime() - new Date(TJ_READ.publishedAt).getTime()) / 86400000 > 45) changes.push("TJ’s Read is more than 45 days old. Review the column separately; do not automatically rewrite or redate it.");

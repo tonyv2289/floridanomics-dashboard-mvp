@@ -1,3 +1,14 @@
+import {
+  overlayMetrics,
+  isOverlay,
+  isSector,
+  industryRow,
+  margin,
+  overlayPeriods,
+  overlayValue,
+  sourcePair,
+  unit,
+} from "./overlays";
 import annual from "../../public/data/county-annual.json";
 import economy from "../../public/data/county-economy.json";
 import payrolls from "../../public/data/county-payrolls.json";
@@ -45,6 +56,7 @@ export const metrics = {
     url: economy.sources.income,
     note: "Personal income per resident in current dollars. Includes wages, investment income, and transfers. This is an average across all residents.",
   },
+  ...overlayMetrics,
   unemployment: {
     label: "Unemployment rate",
     period: month(labor[0].date),
@@ -141,6 +153,7 @@ export const quarterly = (key: Key) =>
   ["growth", "added", "jobs", "wage", "wageIndex", "wageGrowth"].includes(key);
 export function value(c: County | null, key: Key, lag = 0): number | null {
   const fips = c?.fips ?? "12000";
+  if (isOverlay(key)) return overlayValue(key, fips, lag);
   if (key === "unemployment") return labor[lag].rows[fips];
   if (key === "gdp" || key === "income" || key === "realGrowth") {
     const row = accounts[lag].rows[fips];
@@ -159,14 +172,22 @@ export function value(c: County | null, key: Key, lag = 0): number | null {
 }
 export function format(key: Key, n: number | null) {
   if (n == null) return "Unavailable";
-  if (key === "unemployment") return n.toFixed(1) + "%";
+  if (key === "agi") return (n > 0 ? "+" : n < 0 ? "−" : "") + "$" + int(Math.abs(n));
+  if (isSector(key)) return n.toFixed(2) + "×";
+  if (key === "appRate") return n.toFixed(1);
+  if (key === "appGrowth") return (n > 0 ? "+" : "") + n.toFixed(1) + "%";
+  if (key === "unemployment" || key === "burden") return n.toFixed(1) + "%";
   if (key === "realGrowth") return (n > 0 ? "+" : "") + n.toFixed(2) + "%";
   if (key === "growth" || key === "wageGrowth") return (n > 0 ? "+" : "") + n.toFixed(1) + "%";
-  if (["gdp", "income", "value", "wage"].includes(key)) return "$" + int(n);
+  if (["gdp", "income", "value", "wage", "gdpResident", "rent", "earnings"].includes(key)) return "$" + int(n);
   if (key.endsWith("Index")) return n.toFixed(1);
-  return ((key === "migration" || key === "added") && n > 0 ? "+" : "") + int(n);
+  return ((key === "migration" || key === "added" || key === "returns") && n > 0 ? "+" : "") + int(n);
 }
 export function shortValue(key: Key, n: number | null) {
+  if (key === "agi" && n !== null && Math.abs(n) >= 1e6) {
+    const a = Math.abs(n);
+    return (n > 0 ? "+" : "−") + "$" + (a >= 1e9 ? (a / 1e9).toFixed(2) + "B" : (a / 1e6).toFixed(2) + "M");
+  }
   if ((key !== "value" && key !== "gdp") || n === null || n < 1e6) return format(key, n);
   if (n >= 1e12) return "$" + (n / 1e12).toFixed(3) + "T";
   return "$" + (n >= 1e9 ? (n / 1e9).toFixed(2) + "B" : (n / 1e6).toFixed(2) + "M");
@@ -185,6 +206,7 @@ export function rank(c: County, key: Key) {
   return n == null ? null : 1 + counties.filter((other) => (value(other, key) ?? -Infinity) > n).length;
 }
 export function periods(key: Key) {
+  if (isOverlay(key)) return overlayPeriods(key);
   if (key === "unemployment") return labor.map((q) => month(q.date));
   if (key === "gdp" || key === "realGrowth" || key === "income") return accounts.map((q) => q.year);
   if (!quarterly(key)) return ["2025", "2024"];
@@ -195,13 +217,27 @@ export function periods(key: Key) {
     );
 }
 export function countyCsv(rows: County[]) {
-  const result = [["County", "FIPS", "Metric", "Period", "Value", "Source", "Additional source"]];
+  const result = [
+    [
+      "County",
+      "FIPS",
+      "Metric",
+      "Period",
+      "Value",
+      "Source",
+      "Additional source",
+      "90% margin of error (USD or percentage points)",
+      "Industry jobs (private)",
+    ],
+  ];
   for (const c of rows)
     for (const key of keys) {
       const spec = metrics[key];
       periods(key).forEach((date, lag) => {
         let url = spec.url;
-        if (quarterly(key)) url = history[history.length - 1 - lag].sourceUrl;
+        let extra = key === "permitIndex" ? sources.population : "";
+        if (isOverlay(key)) [url, extra] = sourcePair(key, lag);
+        else if (quarterly(key)) url = history[history.length - 1 - lag].sourceUrl;
         else if (lag && key === "bridges") url = sources.bridgesPrior;
         else if (lag && url === sources.permits) url = sources.permitsPrior;
         const n = value(c, key, lag);
@@ -209,17 +245,21 @@ export function countyCsv(rows: County[]) {
           c.name,
           c.fips,
           spec.label +
-            (key === "unemployment"
-              ? " (%, unadjusted)"
-              : ["growth", "realGrowth", "wageGrowth"].includes(key)
-                ? " (% YoY)"
-                : ["value", "wage", "income", "gdp"].includes(key)
-                  ? " (USD)"
-                  : ""),
+            (isOverlay(key)
+              ? unit(key)
+              : key === "unemployment"
+                ? " (%, unadjusted)"
+                : ["growth", "realGrowth", "wageGrowth"].includes(key)
+                  ? " (% YoY)"
+                  : ["value", "wage", "income", "gdp"].includes(key)
+                    ? " (USD)"
+                    : ""),
           date,
           n === null ? "" : String(+n.toFixed(3)),
           url,
-          key === "permitIndex" ? sources.population : "",
+          extra,
+          String(margin(key, c.fips) ?? ""),
+          isSector(key) ? String(industryRow(key, c.fips, lag)?.jobs ?? "") : "",
         ]);
       });
     }

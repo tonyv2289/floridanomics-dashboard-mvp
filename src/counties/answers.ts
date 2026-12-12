@@ -1,3 +1,4 @@
+import { industryRow, isSector, isSurvey, marginText, sectors, type Overlay } from "./overlays";
 import type { DashboardDataset } from "../types/dashboard";
 import {
   counties,
@@ -170,24 +171,78 @@ function statewide(q: string, data: DashboardDataset): Answer | null {
   return null;
 }
 
+// Match specific measures before interpreting words like "income", "jobs", or "rent" in isolation.
+// Only accept these phrases with a bounded set of ranking and comparison words.
+const overlayPhrases: [Overlay, RegExp][] = [
+  ["gdpResident", /\bgdp per (?:capita|resident|person)\b/],
+  [
+    "agi",
+    /\b(?:net )?(?:agi(?: migration| inflow)?|income (?:migration|flows?)|adjusted gross income migration)\b/,
+  ],
+  ["returns", /\bnet tax returns\b/],
+  ["earnings", /\bmedian (?:annual )?earnings\b/],
+  ["burden", /\b(?:rent|rental|renter) burden\b/],
+  ["rent", /\bmedian (?:monthly )?(?:gross )?rent\b/],
+  ["startups", /\b(?:new employer firms?|employer startups?|startups?|new businesses|business formation)\b/],
+  ["appRate", /\b(?:business )?applications per (?:1 ?000|thousand) (?:people|residents)\b/],
+  ["appGrowth", /\b(?:business )?application growth\b/],
+  ["applications", /\bbusiness applications\b/],
+];
+function overlayQuestion(q: string, places: County[]): Overlay | undefined {
+  let text = q;
+  for (const c of places) text = text.replace(new RegExp("\\b" + normalize(c.name) + "s?\\b", "g"), " ");
+  let metric: Overlay | undefined;
+  for (const [key, pattern] of overlayPhrases) {
+    if (pattern.test(text)) {
+      metric = key;
+      text = text.replace(pattern, " ");
+      break;
+    }
+  }
+  if (!metric && /\b(?:concentration|concentrated|location quotient)\b/.test(text)) {
+    for (const [key, name] of Object.entries(sectors)) {
+      const label =
+        key === "aerospace"
+          ? "aerospace(?: manufacturing)?"
+          : key === "finance"
+            ? "(?:finance|financial activities)"
+            : normalize(name);
+      const pattern = new RegExp("\\b" + label + "\\b");
+      if (pattern.test(text)) {
+        metric = key as Overlay;
+        text = text.replace(pattern, " ").replace(/\b(?:concentration|concentrated|location quotient)\b/, " ");
+        break;
+      }
+    }
+  }
+  if (
+    !metric ||
+    (!places.length &&
+      !/\b(county|counties|which|where|who|highest|lowest|rank|top|bottom|most|least)\b/.test(q) &&
+      metric === "applications")
+  )
+    return;
+  if (
+    text
+      .split(/\s+/)
+      .every(
+        (w) =>
+          !w ||
+          /^(?:a|an|the|county|counties|in|of|with|has|have|what|whats|by|on|is|are|was|were|how|many|much|florida|floridas|fl|statewide|which|who|where|show|me|give|list|all|across|compare|and|vs|versus|or|for|rank|ranks|ranking|top|bottom|highest|lowest|most|least|largest|smallest|fewest|more|leads|led|latest|current|please|\d{1,2})$/.test(
+            w,
+          ) ||
+          (w === "gained" && metric === "agi") ||
+          ((w === "fastest" || w === "slowest") && metric === "appGrowth"),
+      )
+  )
+    return metric;
+}
+
 // A bounded query interpreter. Never pass questions to a remote model, analytics, or a URL.
 export function ask(question: string, data?: DashboardDataset | null): Answer | null {
   const q = normalize(question);
   if (
     /(?:\b(?:texas|california|georgia|nationwide|usa|usa wide|new york|floridas panhandle|south florida|north florida|central florida|tampa bay|southwest florida|panhandle|miami beach|district|city of|other states|united states|us average)\b)|\b(?:march|january|february|april|may|june|july|august|september|october|november|december|q[1-4])\b/.test(
-      q,
-    )
-  )
-    return null;
-  if (
-    /jobs?.*(?:and|vs) (?:weekly |average )?(?:pay|wages?)|wages?.*(?:and|vs) (?:payroll )?jobs?|job openings|population growth|domestic migration|international migration|residential electricity|unemployment claims.*rate|race|gender|home values?|rental|housing prices?|remote jobs|tech jobs|manufacturing jobs|construction jobs|private jobs|federal jobs|hourly|per square|by city|monthly exports|total investment/.test(
-      q,
-    )
-  )
-    return null;
-  if (
-    !q ||
-    /forecast|predict|next year|median|salary|crime|school|household|afford|\brent\b|house price|home price|cost of living|tax|poverty|hospital|commercial|future|in 20\d\d|\b20\d\d\b|last month|last year|per 1000|year by year|historical|by industry|occupation|minimum wage|safest|why\b|should i|touris|outside florida/.test(
       q,
     )
   )
@@ -201,44 +256,70 @@ export function ask(question: string, data?: DashboardDataset | null): Answer | 
     })
     .sort((a, b) => a.index - b.index)
     .map((m) => m.c);
-  if (!supported(q, matches)) return null;
-  // Do not infer a different denominator, a gross flow, or a missing dimension.
-  const concepts = [
-    /\b(gdp|economy|economies|output)\b/,
-    /\bincome\b/,
-    /\b(unemployment|jobless)\b/,
-    /\b(jobs?|employment|payrolls?)\b/,
-    /\b(wages?|pay|pays|earnings)\b/,
-    /\b(migration|moves)\b/,
-    /\b(population|populous)\b/,
-    /\bpermits?\b/,
-    /\bbridges?\b/,
-  ];
-  if (concepts.filter((pattern) => pattern.test(q)).length > 1) return null;
-  if (/\bmoved\b|\bper (capita|residents?|people|jobs?)\b/.test(q) && !/\bincome\b/.test(q)) return null;
-  if (
-    /income/.test(q) &&
-    (!/per (capita|resident)/.test(q) || /grow|grew|increas|declin|change|real|total/.test(q))
-  )
-    return null;
-  if (/unemployment|jobless rate/.test(q) && /grow|grew|increas|declin|change|how many|fastest|slowest/.test(q))
-    return null;
-  if (
-    /\b(rate|percent|percentage)\b/.test(q) &&
-    !/jobs?|employment|jobless|grow|grew|increas|declin|change/.test(q)
-  )
-    return null;
-  if (/\b(real|nominal)\b/.test(q) && !/gdp|economy|economies|output/.test(q)) return null;
-  if (
-    /\b(migration|permits?|homes|bridges?|population|housing)\b/.test(q) &&
-    /grow|grew|increas|declin|change|slowest|fastest/.test(q)
-  )
-    return null;
-  if (
-    /\b(gdp|output|economy)\b/.test(q) &&
-    /share|added|gain|most.*(grow|grew)|dollar.*(grow|grew)|(grow|grew).*dollar/.test(q)
-  )
-    return null;
+  const overlay = overlayQuestion(q, matches);
+  if (!overlay) {
+    if (
+      /\b(?:agi|rent|median|startups?|concentrat\w*|applications|business formation)\b/.test(q) &&
+      !(
+        !matches.length &&
+        /^(?:(?:how many|what are|show|what is|whats|the|latest|did|were|current) )*(?:(?:floridas?|statewide|fl) business applications|business applications in florida)(?: did florida have)?$/.test(
+          q,
+        )
+      )
+    )
+      return null;
+    if (
+      /jobs?.*(?:and|vs) (?:weekly |average )?(?:pay|wages?)|wages?.*(?:and|vs) (?:payroll )?jobs?|job openings|population growth|domestic migration|international migration|residential electricity|unemployment claims.*rate|race|gender|home values?|rental|housing prices?|remote jobs|tech jobs|manufacturing jobs|construction jobs|private jobs|federal jobs|hourly|per square|by city|monthly exports|total investment/.test(
+        q,
+      )
+    )
+      return null;
+    if (
+      !q ||
+      /forecast|predict|next year|median|salary|crime|school|household|afford|\brent\b|house price|home price|cost of living|tax|poverty|hospital|commercial|future|in 20\d\d|\b20\d\d\b|last month|last year|per 1000|year by year|historical|by industry|occupation|minimum wage|safest|why\b|should i|touris|outside florida/.test(
+        q,
+      )
+    )
+      return null;
+    if (!supported(q, matches)) return null;
+    // Do not infer a different denominator, a gross flow, or a missing dimension.
+    const concepts = [
+      /\b(gdp|economy|economies|output)\b/,
+      /\bincome\b/,
+      /\b(unemployment|jobless)\b/,
+      /\b(jobs?|employment|payrolls?)\b/,
+      /\b(wages?|pay|pays|earnings)\b/,
+      /\b(migration|moves)\b/,
+      /\b(population|populous)\b/,
+      /\bpermits?\b/,
+      /\bbridges?\b/,
+    ];
+    if (concepts.filter((pattern) => pattern.test(q)).length > 1) return null;
+    if (/\bmoved\b|\bper (capita|residents?|people|jobs?)\b/.test(q) && !/\bincome\b/.test(q)) return null;
+    if (
+      /income/.test(q) &&
+      (!/per (capita|resident)/.test(q) || /grow|grew|increas|declin|change|real|total/.test(q))
+    )
+      return null;
+    if (/unemployment|jobless rate/.test(q) && /grow|grew|increas|declin|change|how many|fastest|slowest/.test(q))
+      return null;
+    if (
+      /\b(rate|percent|percentage)\b/.test(q) &&
+      !/jobs?|employment|jobless|grow|grew|increas|declin|change/.test(q)
+    )
+      return null;
+    if (/\b(real|nominal)\b/.test(q) && !/gdp|economy|economies|output/.test(q)) return null;
+    if (
+      /\b(migration|permits?|homes|bridges?|population|housing)\b/.test(q) &&
+      /grow|grew|increas|declin|change|slowest|fastest/.test(q)
+    )
+      return null;
+    if (
+      /\b(gdp|output|economy)\b/.test(q) &&
+      /share|added|gain|most.*(grow|grew)|dollar.*(grow|grew)|(grow|grew).*dollar/.test(q)
+    )
+      return null;
+  }
   const countyIntent = matches.length > 0 || /\b(county|counties|rank|top|bottom)\b/.test(q);
   if (
     matches.length &&
@@ -269,20 +350,21 @@ export function ask(question: string, data?: DashboardDataset | null): Answer | 
     /\b(floridas?|statewide|fl|tampa|miami|jacksonville|orlando)\b/.test(q) &&
     !/highest|lowest|fastest|most|fewest|compare|which|where/.test(q)
   ) {
-    const result = statewide(q, data);
+    const result = overlay ? null : statewide(q, data);
     if (result) return result;
-    const key = countyMetric(q);
+    const key = overlay ?? countyMetric(q);
     if (key && !/tampa|miami|orlando|jacksonville/.test(q) && /\b(floridas?|statewide|fl)\b/.test(q))
       return { ...metrics[key], text: `Florida · ${metrics[key].label} · ${format(key, value(null, key))}` };
     return null;
   }
   if (
+    !overlay &&
     /postings|claims|vacancies|annual pay|growth in population|population growth|home sales|sale price|openings|median|cost|available|(?:domestic|international) migration/.test(
       q,
     )
   )
     return null;
-  const key = countyMetric(q);
+  const key = overlay ?? countyMetric(q);
   const ranking =
     /rank|top|bottom|highest|lowest|largest|fastest|most|least|fewest|smallest|which|what county|where|who|counties|slowest/.test(
       q,
@@ -304,7 +386,7 @@ export function ask(question: string, data?: DashboardDataset | null): Answer | 
   if (!first || places.some((c) => value(c, key) == null)) return null;
   const spec = metrics[key];
   const show = (c: County) => shortValue(key, value(c, key));
-  const label = spec.label.replace(/^./, (s) => (key === "gdp" ? s : s.toLowerCase()));
+  const label = spec.label.replace(/^./, (s) => (key === "gdp" || key === "gdpResident" ? s : s.toLowerCase()));
   let text = `${first.name} County ranks ${rank(first, key)} of ${sorted.length} for ${label} at ${show(first)}.`;
   if (!matches.length) {
     const tied = sorted.filter((c) => value(c, key) === value(first, key));
@@ -313,13 +395,14 @@ export function ask(question: string, data?: DashboardDataset | null): Answer | 
         ? `${first.name} County has the ${ascending ? "lowest" : "highest"} ${label} figure at ${show(first)}.`
         : `${tied.map((c) => c.name).join(", ")} share the ${ascending ? "lowest" : "highest"} reading of ${show(first)} for ${label}.`;
   } else if (second) {
-    const gap = Math.abs(value(first, key)! - value(second, key)!);
-    const diff = ["growth", "wageGrowth", "realGrowth", "unemployment"].includes(key)
+    const precision = key === "realGrowth" || isSector(key) ? 2 : 1;
+    const gap = Math.abs(+value(first, key)!.toFixed(precision) - +value(second, key)!.toFixed(precision));
+    const diff = ["growth", "wageGrowth", "realGrowth", "unemployment", "burden", "appGrowth"].includes(key)
       ? gap.toFixed(key === "realGrowth" ? 2 : 1) + " percentage points"
-      : key === "migration" || key === "added"
+      : key === "migration" || key === "added" || key === "returns"
         ? int(gap)
-        : shortValue(key, gap);
-    text = `${spec.label} in ${first.name} County came to ${show(first)}, compared with ${show(second)} in ${second.name} County. ${gap === 0 ? "The figures are equal." : "The gap was " + diff + "."}`;
+        : shortValue(key, gap).replace(/^\+/, "");
+    text = `${spec.label} in ${first.name} County came to ${show(first)}, compared with ${show(second)} in ${second.name} County. ${gap === 0 ? "The displayed figures are equal." : "The gap was " + diff + "."}`;
   }
   if (!matches.length && key === "gdp") {
     text = `${first.name} County had Florida’s ${ascending ? "smallest" : "largest"} economy at ${show(first)} in current dollars. Real GDP growth was ${format("realGrowth", value(first, "realGrowth"))}.`;
@@ -349,6 +432,25 @@ export function ask(question: string, data?: DashboardDataset | null): Answer | 
     (sorted.length === 1 || value(sorted[1], key) !== value(first, key))
   )
     text = `${first.name} County added the most jobs, up ${show(first).replace("+", "")} over the year. That’s ${format("growth", value(first, "growth"))}.`;
+  if (isSector(key)) {
+    if (!matches.length && sorted.filter((c) => value(c, key) === value(first, key)).length === 1)
+      text = `Among ${sorted.length} counties with published values, ${first.name} had the ${ascending ? "lowest" : "highest"} concentration in ${sectors[key].toLowerCase()} at ${show(first)} the U.S. job share.`;
+    text += ` ${first.name} had ${int(industryRow(key, first.fips)!.jobs)} private jobs in this industry.`;
+  }
+  if (isSurvey(key)) {
+    text += ` The 90% margin of error is ${marginText(key, first.fips)} for ${first.name}${matches.length === 2 ? " and " + marginText(key, second.fips) + " for " + second.name : ""}.`;
+  }
+  if (key === "agi" && matches.length < 2) {
+    const returns = value(first, "returns")!;
+    if (!matches.length)
+      text = `${first.name} County had Florida’s ${ascending ? "lowest" : "highest"} net income migration at ${show(first)}.`;
+    text +=
+      returns === 0
+        ? " The number of incoming and outgoing returns was equal."
+        : ` ${int(Math.abs(returns))} more tax returns moved ${returns > 0 ? "in than out" : "out than in"}.`;
+  }
+  if (key === "startups" && !matches.length && value(first, key) !== value(sorted[1], key))
+    text = `${first.name} County had the ${ascending ? "fewest" : "most"} new employer firms in Florida, with ${show(first)} in ${spec.period}.`;
   return { ...spec, text, key, places, ascending };
 }
 export function seriesFor(c: County, key: Key) {
