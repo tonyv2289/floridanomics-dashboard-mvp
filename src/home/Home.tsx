@@ -42,7 +42,7 @@ function RegionMap({ regions }: Pick<HomeModel, "regions">) {
 const tools = [
   { title: "CapEx readiness", action: "Compare sites, power, and taxes", tab: "capex",
     icon: "M3 26V13l9-6v7l9-6v6h3V3h4v23H3Zm5-6h2m5 0h2m5 0h2" },
-  { title: "State revenue model", action: "Test the 26-year EDR model", tab: "policy#edr-revenues",
+  { title: "State revenue model", action: "Model state tax revenue over 26 years", tab: "policy#edr-revenues",
     icon: "M2 27h28M5 24h22M7 13v8m6-8v8m6-8v8m6-8v8M3 10h26L16 3 3 10Z" },
   { title: "Ecosystem & assets", action: "Map ports, utilities, and sites", tab: "ecosystem",
     icon: "M3 7l8-3 10 3 8-3v20l-8 3-10-3-8 3V7Zm8-3v20M21 7v20" },
@@ -79,9 +79,9 @@ function CountyTable({ model }: { model: HomeModel }) {
     });
   return (
     <details className="home-counties">
-      <summary>Compare {model.countyCount} counties <span aria-hidden="true">+</span></summary>
+      <summary>{region ? `${rows.length} of ` : ""}{model.countyCount} major benchmark counties <span aria-hidden="true">+</span></summary>
       <div className="county-controls">
-        <p>{model.countyPeriod} Selected counties only. <a href={regionalEconomy.sourceUrl}>BLS source data</a></p>
+        <p>{model.countyPeriod} <a href={regionalEconomy.sourceUrl}>BLS source data</a></p>
         <select value={selected} aria-label="Filter counties by region" onChange={(e) => setSelected(e.target.value)}>
           <option value="">All regions</option>
           {model.regions.map(({id,short}) => <option key={id} value={id}>{short}</option>)}
@@ -205,10 +205,18 @@ export default function Home() {
   return (
     <main className="home home-wrap" id="home-main">
       <div className="home-cover">
+        <div className="home-scale">
+          <strong>Florida’s $1.9 trillion economy</strong>
+          <span>World’s 14th largest</span>
+          <a href="https://thefloridascorecard.org/" target="_blank" rel="noreferrer">Florida Scorecard ↗</a>
+        </div>
         <section className="home-story" aria-labelledby="home-title">
           <p className="home-kicker">Payroll jobs <span>{lead.period}</span></p>
           <h1 id="home-title">Florida {lead.verb}<br /><em>{lead.amount}</em> jobs.</h1>
           <p className="home-dek">{lead.detail}</p>
+          <aside className="home-read" aria-label="TJ’s Read">
+            <strong>TJ’s Read</strong> {lead.read}
+          </aside>
           <div className="home-actions">
             <a className="home-cta" href={to("?view=briefing")}>Read the briefing <span aria-hidden="true">→</span></a>
             <a href={to("?view=dashboard&tab=brief")}>Open dashboard <span aria-hidden="true">↗</span></a>

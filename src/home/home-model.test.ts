@@ -86,6 +86,43 @@ describe("homepage model", () => {
 });
 
 describe("statewide headline", () => {
+  it("keeps TJ’s Read in step with the payroll month and revisions to the annual gain", () => {
+    const data = dataset();
+    const payroll = data.metrics.nonfarmPayrolls;
+    payroll.latest = { date: "2026-10-01", value: 10043.2 };
+    payroll.series = [{ date: "2026-09-01", value: 10035.2 }, payroll.latest];
+    payroll.deltas.oneYear = { years: 1, absolute: 100.2, percent: 1, baseDate: "2025-10-01" };
+    const lead = () => buildHomeModel(data, regionalEconomy).lead;
+    expect(lead().detail).toContain("October accounted for 8,000");
+    expect(lead().read).toContain("October’s gain was 350 jobs below Florida’s monthly average of 8,350.");
+
+    payroll.latest = { date: "2026-11-01", value: 10052.2 };
+    payroll.series.push(payroll.latest);
+    payroll.deltas.oneYear = { years: 1, absolute: 96, percent: 1, baseDate: "2025-11-01" };
+    expect(lead().detail).toContain("November accounted for 9,000");
+    expect(lead().read).toContain("November’s gain was 1,000 jobs above Florida’s monthly average of 8,000.");
+    payroll.deltas.oneYear.absolute = 108;
+    expect(lead().read).toContain("November’s gain matched Florida’s monthly average of 9,000.");
+  });
+
+  it("omits the monthly comparison for an uneven year, a gap, or a stale payroll series", () => {
+    const data = dataset();
+    const payroll = data.metrics.nonfarmPayrolls;
+    payroll.latest = { date: "2027-01-01", value: 10010 };
+    payroll.series = [{ date: "2026-12-01", value: 10000 }, payroll.latest];
+    payroll.deltas.oneYear = { years: 1, absolute: 96, percent: 1, baseDate: "2025-12-01" };
+    const lead = () => buildHomeModel(data, regionalEconomy).lead;
+    expect(lead().read).toContain("January’s statewide numbers");
+    payroll.deltas.oneYear.baseDate = "2026-01-01";
+    expect(lead().read).toContain("2,000 jobs above");
+    payroll.series[0].date = "2026-11-01";
+    expect(lead().read).not.toContain("monthly average");
+    payroll.series[0].date = "2026-12-01";
+    payroll.latest = { date: "2027-01-01", value: 10002 };
+    expect(lead().read).not.toContain("monthly average");
+    expect(lead().detail).not.toContain("accounted for");
+  });
+
   it("states the actual payroll comparison window and direction, including a decline", () => {
     const data = dataset();
     const payroll = data.metrics.nonfarmPayrolls;
@@ -102,5 +139,6 @@ describe("statewide headline", () => {
     expect(lead.verb).toBe("had");
     expect(lead.amount).toBe(hero[0].value);
     expect(lead.period).not.toContain(" to ");
+    expect(lead.read).not.toContain("monthly average");
   });
 });

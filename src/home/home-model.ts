@@ -23,7 +23,7 @@ export type HomeFigure = { value: string; label: string; context: string; source
 export type HomeBar = { label: string; value: string; share: number };
 export type HomeLedgerRow = { id: string; label: string; period: string; value: string; rank: string; position: number; rankOf: number };
 export type HomeModel = {
-  lead: { period: string; verb: string; amount: string; detail: string };
+  lead: { period: string; verb: string; amount: string; detail: string; read: string };
   hero: HomeStat[];
   heroSources: Array<{ label: string; url: string }>;
   regions: HomeRegion[];
@@ -63,15 +63,16 @@ const signedInt = (value: number) => `${value > 0 ? "+" : value < 0 ? "−" : ""
 const pct = (value: number) => `${value > 0 ? "+" : value < 0 ? "−" : ""}${Math.abs(value).toFixed(1)}%`;
 const monthYear = (iso: string) => `${MONTHS[Number(iso.slice(5, 7)) - 1]} ${iso.slice(0, 4)}`;
 
+function isFullYear(latest: string, base: string): boolean {
+  return Number(latest.slice(0, 4)) - Number(base.slice(0, 4)) === 1 && latest.slice(5, 7) === base.slice(5, 7);
+}
+
 /**
  * "in a year" for a true one-year change. When the month a year back was never published (BLS has no October 2025
  * household data), the change is measured from the closest earlier month, so the words name that month.
  */
 function yearSpan(latestDate: string, baseDate: string | undefined): string {
-  if (!baseDate) return "in a year";
-  const months =
-    (Number(latestDate.slice(0, 4)) - Number(baseDate.slice(0, 4))) * 12 + (Number(latestDate.slice(5, 7)) - Number(baseDate.slice(5, 7)));
-  return months === 12 ? "in a year" : `since ${monthYear(baseDate)}`;
+  return !baseDate || isFullYear(latestDate, baseDate) ? "in a year" : `since ${monthYear(baseDate)}`;
 }
 
 export function formatCountyChange(value: number | null): string {
@@ -293,6 +294,18 @@ function ledgerModel(data: DashboardDataset): HomeLedgerRow[] {
     .sort((a, b) => a.position - b.position || a.label.localeCompare(b.label));
 }
 
+// Only compare a monthly gain with a full year's pace when both appear in the lead.
+function payrollRead(month: string, monthly: number | null, annual: number | null): string {
+  if (monthly === null || annual === null) {
+    return `Before I set an hourly rate, I’d put ${month}’s statewide numbers alongside local job openings and wages.`;
+  }
+  const takeaway = "If I’m adding a shift, I want to know who else is hiring in my county and what they pay.";
+  const average = Math.round(annual / 12);
+  const gap = monthly - average;
+  const comparison = gap === 0 ? "matched" : `was ${int(Math.abs(gap))} ${Math.abs(gap) === 1 ? "job" : "jobs"} ${gap > 0 ? "above" : "below"}`;
+  return `${month}’s gain ${comparison} Florida’s monthly average of ${int(average)}. ${takeaway}`;
+}
+
 export function buildHomeModel(data: DashboardDataset, regional: { counties: CountyBenchmark[]; period: string; employmentMonth: string }): HomeModel {
   const { stats, sources } = heroStats(data);
   const regions = buildRegions(regional.counties, data);
@@ -306,9 +319,14 @@ export function buildHomeModel(data: DashboardDataset, regional: { counties: Cou
   const prior = payrolls.series.at(-2);
   const lastMonth = new Date(payrolls.latest.date);
   lastMonth.setUTCMonth(lastMonth.getUTCMonth() - 1);
-  const hasMonth = prior?.date === lastMonth.toISOString().slice(0, 10) && payrolls.series.at(-1)?.date === payrolls.latest.date;
-  const detail = change > 0 && hasMonth && monthly > 0 && monthly < change
-    ? `${date.split(" ")[0]} accounted for ${int(monthly)} of those jobs. `
+  const latest = payrolls.series.at(-1);
+  const hasMonth = prior?.date === lastMonth.toISOString().slice(0, 10)
+    && latest?.date === payrolls.latest.date && latest.value === payrolls.latest.value;
+  const monthName = date.split(" ")[0];
+  const monthlyGain = change > 0 && hasMonth && monthly > 0 && monthly < change ? monthly : null;
+  const annualGain = change > 0 && delta && isFullYear(payrolls.latest.date, delta.baseDate) ? change : null;
+  const detail = monthlyGain !== null
+    ? `${monthName} accounted for ${int(monthlyGain)} of those jobs. `
     : change ? `Nonfarm payrolls totaled ${stats[0].value} in ${date}. ` : "";
 
   return {
@@ -316,6 +334,7 @@ export function buildHomeModel(data: DashboardDataset, regional: { counties: Cou
       period,
       verb: change > 0 ? "added" : change < 0 ? "lost" : "had",
       amount: change ? int(Math.abs(change)) : stats[0].value,
+      read: payrollRead(monthName, monthlyGain, annualGain),
       detail: detail + `Unemployment was ${stats[1].value}${rate.latest.date !== payrolls.latest.date || !change ? " in " + monthYear(rate.latest.date) : ""}.`,
     },
     hero: stats,
