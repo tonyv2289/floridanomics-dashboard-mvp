@@ -25,7 +25,11 @@ const economicChanged = semantic(committed) !== semantic(data);
 if (economicChanged) changes.push("The economic dataset has new observations, revisions or source changes awaiting review.");
 let committedRegions = regions;
 try { committedRegions = baseline<RegionalEconomy>("public/data/regional-economy.json"); } catch { /* Initial implementation before the first commit. */ }
-const regionalChanged = semantic(committedRegions) !== semantic(regions);
+const historyFile = "public/data/county-payrolls.json";
+const countyHistory = await load<unknown>(historyFile);
+let priorHistory: unknown;
+try { priorHistory = baseline<unknown>(historyFile); } catch { /* First release of county history. */ }
+const regionalChanged = semantic(committedRegions) !== semantic(regions) || semantic(priorHistory) !== semantic(countyHistory);
 if (regionalChanged) changes.push("County employment and wage benchmarks changed and await review.");
 let committedCalendar = calendar;
 try { committedCalendar = baseline<ReleaseCalendar>("public/data/release-calendar.json"); } catch { /* First implementation. */ }

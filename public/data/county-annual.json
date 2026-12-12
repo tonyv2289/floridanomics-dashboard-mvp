@@ -1,0 +1,1620 @@
+{
+  "sources": {
+    "population": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/counties/totals/co-est2025-alldata.csv",
+    "housing": "https://www2.census.gov/programs-surveys/popest/tables/2020-2025/housing/totals/CO-EST2025-HU-12.xlsx",
+    "permits": "https://www2.census.gov/econ/bps/County/co2025a.txt",
+    "permitsPrior": "https://www2.census.gov/econ/bps/County/co2024a.txt",
+    "bridges": "https://www.fhwa.dot.gov/bridge/nbi/2025/delimited/FL25.txt",
+    "bridgesPrior": "https://www.fhwa.dot.gov/bridge/nbi/2024/delimited/FL24.txt"
+  },
+  "counties": [
+    {
+      "fips": "12001",
+      "name": "Alachua",
+      "annual": [
+        {
+          "year": 2024,
+          "population": 289446,
+          "migration": 1331,
+          "housing": 131535,
+          "units": 1750,
+          "value": 408741224,
+          "bridges": 115
+        },
+        {
+          "year": 2025,
+          "population": 290028,
+          "migration": 251,
+          "housing": 133125,
+          "units": 3336,
+          "value": 597512240,
+          "bridges": 116
+        }
+      ]
+    },
+    {
+      "fips": "12003",
+      "name": "Baker",
+      "annual": [
+        {
+          "year": 2024,
+          "population": 29511,
+          "migration": 770,
+          "housing": 10397,
+          "units": 99,
+          "value": 24106448,
+          "bridges": 93
+        },
+        {
+          "year": 2025,
+          "population": 29737,
+          "migration": 168,
+          "housing": 10497,
+          "units": 121,
+          "value": 40065570,
+          "bridges": 92
+        }
+      ]
+    },
+    {
+      "fips": "12005",
+      "name": "Bay",
+      "annual": [
+        {
+          "year": 2024,
+          "population": 200142,
+          "migration": 6961,
+          "housing": 112926,
+          "units": 2473,
+          "value": 784995469,
+          "bridges": 130
+        },
+        {
+          "year": 2025,
+          "population": 204479,
+          "migration": 4085,
+          "housing": 115291,
+          "units": 2072,
+          "value": 676952263,
+          "bridges": 131
+        }
+      ]
+    },
+    {
+      "fips": "12007",
+      "name": "Bradford",
+      "annual": [
+        {
+          "year": 2024,
+          "population": 28154,
+          "migration": 374,
+          "housing": 11056,
+          "units": 90,
+          "value": 22375517,
+          "bridges": 75
+        },
+        {
+          "year": 2025,
+          "population": 28307,
+          "migration": 160,
+          "housing": 11143,
+          "units": 66,
+          "value": 18443000,
+          "bridges": 76
+        }
+      ]
+    },
+    {
+      "fips": "12009",
+      "name": "Brevard",
+      "annual": [
+        {
+          "year": 2024,
+          "population": 656254,
+          "migration": 13217,
+          "housing": 309862,
+          "units": 4603,
+          "value": 1741288628,
+          "bridges": 249
+        },
+        {
+          "year": 2025,
+          "population": 663982,
+          "migration": 10630,
+          "housing": 314114,
+          "units": 4624,
+          "value": 1643978879,
+          "bridges": 250
+        }
+      ]
+    },
+    {
+      "fips": "12011",
+      "name": "Broward",
+      "annual": [
+        {
+          "year": 2024,
+          "population": 2013689,
+          "migration": 9577,
+          "housing": 870181,
+          "units": 1655,
+          "value": 408728845,
+          "bridges": 686
+        },
+        {
+          "year": 2025,
+          "population": 2013317,
+          "migration": -4573,
+          "housing": 870571,
+          "units": 2690,
+          "value": 715131958,
+          "bridges": 685
+        }
+      ]
+    },
+    {
+      "fips": "12013",
+      "name": "Calhoun",
+      "annual": [
+        {
+          "year": 2024,
+          "population": 13220,
+          "migration": -143,
+          "housing": 5727,
+          "units": 28,
+          "value": 5221096,
+          "bridges": 49
+        },
+        {
+          "year": 2025,
+          "population": 13289,
+          "migration": 170,
+          "housing": 5755,
+          "units": 4,
+          "value": 746205,
+          "bridges": 49
+        }
+      ]
+    },
+    {
+      "fips": "12015",
+      "name": "Charlotte",
+      "annual": [
+        {
+          "year": 2024,
+          "population": 211456,
+          "migration": 6699,
+          "housing": 127536,
+          "units": 4585,
+          "value": 1306197974,
+          "bridges": 211
+        },
+        {
+          "year": 2025,
+          "population": 217212,
+          "migration": 7916,
+          "housing": 131960,
+          "units": 3015,
+          "value": 898468798,
+          "bridges": 211
+        }
+      ]
+    },
+    {
+      "fips": "12017",
+      "name": "Citrus",
+      "annual": [
+        {
+          "year": 2024,
+          "population": 169821,
+          "migration": 5128,
+          "housing": 88519,
+          "units": 2443,
+          "value": 531193282,
+          "bridges": 53
+        },
+        {
+          "year": 2025,
+          "population": 171666,
+          "migration": 3850,
+          "housing": 90919,
+          "units": 2102,
+          "value": 514893490,
+          "bridges": 53
+        }
+      ]
+    },
+    {
+      "fips": "12019",
+      "name": "Clay",
+      "annual": [
+        {
+          "year": 2024,
+          "population": 237278,
+          "migration": 3987,
+          "housing": 92982,
+          "units": 1880,
+          "value": 536284414,
+          "bridges": 90
+        },
+        {
+          "year": 2025,
+          "population": 239593,
+          "migration": 2202,
+          "housing": 94791,
+          "units": 1522,
+          "value": 404209118,
+          "bridges": 90
+        }
+      ]
+    },
+    {
+      "fips": "12021",
+      "name": "Collier",
+      "annual": [
+        {
+          "year": 2024,
+          "population": 416722,
+          "migration": 6136,
+          "housing": 248499,
+          "units": 3524,
+          "value": 1818576180,
+          "bridges": 370
+        },
+        {
+          "year": 2025,
+          "population": 417131,
+          "migration": 1095,
+          "housing": 251795,
+          "units": 2736,
+          "value": 1464941317,
+          "bridges": 367
+        }
+      ]
+    },
+    {
+      "fips": "12023",
+      "name": "Columbia",
+      "annual": [
+        {
+          "year": 2024,
+          "population": 73721,
+          "migration": 613,
+          "housing": 30725,
+          "units": 178,
+          "value": 43453168,
+          "bridges": 112
+        },
+        {
+          "year": 2025,
+          "population": 74094,
+          "migration": 587,
+          "housing": 30906,
+          "units": 182,
+          "value": 49856286,
+          "bridges": 112
+        }
+      ]
+    },
+    {
+      "fips": "12027",
+      "name": "DeSoto",
+      "annual": [
+        {
+          "year": 2024,
+          "population": 36889,
+          "migration": 688,
+          "housing": 16204,
+          "units": 71,
+          "value": 16150359,
+          "bridges": 57
+        },
+        {
+          "year": 2025,
+          "population": 37078,
+          "migration": 246,
+          "housing": 16277,
+          "units": 159,
+          "value": 41329579,
+          "bridges": 57
+        }
+      ]
+    },
+    {
+      "fips": "12029",
+      "name": "Dixie",
+      "annual": [
+        {
+          "year": 2024,
+          "population": 17870,
+          "migration": 503,
+          "housing": 9518,
+          "units": 49,
+          "value": 4877378,
+          "bridges": 55
+        },
+        {
+          "year": 2025,
+          "population": 18038,
+          "migration": 326,
+          "housing": 9534,
+          "units": 126,
+          "value": 27549530,
+          "bridges": 55
+        }
+      ]
+    },
+    {
+      "fips": "12031",
+      "name": "Duval",
+      "annual": [
+        {
+          "year": 2024,
+          "population": 1054732,
+          "migration": 10076,
+          "housing": 473833,
+          "units": 6495,
+          "value": 1287166980,
+          "bridges": 831
+        },
+        {
+          "year": 2025,
+          "population": 1062963,
+          "migration": 4854,
+          "housing": 479651,
+          "units": 6017,
+          "value": 1127086227,
+          "bridges": 829
+        }
+      ]
+    },
+    {
+      "fips": "12033",
+      "name": "Escambia",
+      "annual": [
+        {
+          "year": 2024,
+          "population": 332372,
+          "migration": 3635,
+          "housing": 152081,
+          "units": 1462,
+          "value": 432838998,
+          "bridges": 250
+        },
+        {
+          "year": 2025,
+          "population": 333834,
+          "migration": 1594,
+          "housing": 153340,
+          "units": 1398,
+          "value": 411431741,
+          "bridges": 252
+        }
+      ]
+    },
+    {
+      "fips": "12035",
+      "name": "Flagler",
+      "annual": [
+        {
+          "year": 2024,
+          "population": 136284,
+          "migration": 5256,
+          "housing": 66202,
+          "units": 2588,
+          "value": 905024830,
+          "bridges": 105
+        },
+        {
+          "year": 2025,
+          "population": 140360,
+          "migration": 4977,
+          "housing": 68720,
+          "units": 2586,
+          "value": 895685065,
+          "bridges": 105
+        }
+      ]
+    },
+    {
+      "fips": "12037",
+      "name": "Franklin",
+      "annual": [
+        {
+          "year": 2024,
+          "population": 12954,
+          "migration": 423,
+          "housing": 8768,
+          "units": 113,
+          "value": 24752051,
+          "bridges": 43
+        },
+        {
+          "year": 2025,
+          "population": 13029,
+          "migration": 158,
+          "housing": 8873,
+          "units": 112,
+          "value": 24533007,
+          "bridges": 41
+        }
+      ]
+    },
+    {
+      "fips": "12039",
+      "name": "Gadsden",
+      "annual": [
+        {
+          "year": 2024,
+          "population": 44269,
+          "migration": 216,
+          "housing": 19370,
+          "units": 109,
+          "value": 26896360,
+          "bridges": 121
+        },
+        {
+          "year": 2025,
+          "population": 44298,
+          "migration": 129,
+          "housing": 19470,
+          "units": 122,
+          "value": 39759591,
+          "bridges": 121
+        }
+      ]
+    },
+    {
+      "fips": "12041",
+      "name": "Gilchrist",
+      "annual": [
+        {
+          "year": 2024,
+          "population": 20131,
+          "migration": 412,
+          "housing": 8152,
+          "units": 94,
+          "value": 24486538,
+          "bridges": 10
+        },
+        {
+          "year": 2025,
+          "population": 20488,
+          "migration": 371,
+          "housing": 8251,
+          "units": 94,
+          "value": 23897714,
+          "bridges": 10
+        }
+      ]
+    },
+    {
+      "fips": "12043",
+      "name": "Glades",
+      "annual": [
+        {
+          "year": 2024,
+          "population": 13186,
+          "migration": 396,
+          "housing": 6873,
+          "units": 65,
+          "value": 14797689,
+          "bridges": 59
+        },
+        {
+          "year": 2025,
+          "population": 13270,
+          "migration": 165,
+          "housing": 6941,
+          "units": 108,
+          "value": 22212028,
+          "bridges": 59
+        }
+      ]
+    },
+    {
+      "fips": "12045",
+      "name": "Gulf",
+      "annual": [
+        {
+          "year": 2024,
+          "population": 15896,
+          "migration": 207,
+          "housing": 9913,
+          "units": 302,
+          "value": 89659731,
+          "bridges": 62
+        },
+        {
+          "year": 2025,
+          "population": 15943,
+          "migration": 133,
+          "housing": 10210,
+          "units": 302,
+          "value": 87529664,
+          "bridges": 62
+        }
+      ]
+    },
+    {
+      "fips": "12047",
+      "name": "Hamilton",
+      "annual": [
+        {
+          "year": 2024,
+          "population": 14237,
+          "migration": 611,
+          "housing": 5701,
+          "units": 26,
+          "value": 5235097,
+          "bridges": 60
+        },
+        {
+          "year": 2025,
+          "population": 14180,
+          "migration": 24,
+          "housing": 5707,
+          "units": 34,
+          "value": 6496490,
+          "bridges": 61
+        }
+      ]
+    },
+    {
+      "fips": "12049",
+      "name": "Hardee",
+      "annual": [
+        {
+          "year": 2024,
+          "population": 26107,
+          "migration": 126,
+          "housing": 10081,
+          "units": 123,
+          "value": 34101229,
+          "bridges": 85
+        },
+        {
+          "year": 2025,
+          "population": 25932,
+          "migration": -232,
+          "housing": 10200,
+          "units": 104,
+          "value": 27804573,
+          "bridges": 84
+        }
+      ]
+    },
+    {
+      "fips": "12051",
+      "name": "Hendry",
+      "annual": [
+        {
+          "year": 2024,
+          "population": 46641,
+          "migration": 1798,
+          "housing": 17333,
+          "units": 557,
+          "value": 89037719,
+          "bridges": 87
+        },
+        {
+          "year": 2025,
+          "population": 48276,
+          "migration": 1319,
+          "housing": 17890,
+          "units": 470,
+          "value": 77414146,
+          "bridges": 87
+        }
+      ]
+    },
+    {
+      "fips": "12053",
+      "name": "Hernando",
+      "annual": [
+        {
+          "year": 2024,
+          "population": 217572,
+          "migration": 5709,
+          "housing": 95981,
+          "units": 2505,
+          "value": 672226628,
+          "bridges": 60
+        },
+        {
+          "year": 2025,
+          "population": 221701,
+          "migration": 5511,
+          "housing": 98407,
+          "units": 1975,
+          "value": 528051338,
+          "bridges": 61
+        }
+      ]
+    },
+    {
+      "fips": "12055",
+      "name": "Highlands",
+      "annual": [
+        {
+          "year": 2024,
+          "population": 109892,
+          "migration": 2566,
+          "housing": 59927,
+          "units": 980,
+          "value": 202424556,
+          "bridges": 63
+        },
+        {
+          "year": 2025,
+          "population": 111122,
+          "migration": 2061,
+          "housing": 60884,
+          "units": 768,
+          "value": 183146246,
+          "bridges": 63
+        }
+      ]
+    },
+    {
+      "fips": "12057",
+      "name": "Hillsborough",
+      "annual": [
+        {
+          "year": 2024,
+          "population": 1571198,
+          "migration": 10229,
+          "housing": 656660,
+          "units": 9053,
+          "value": 2197729315,
+          "bridges": 840
+        },
+        {
+          "year": 2025,
+          "population": 1574115,
+          "migration": -1999,
+          "housing": 664934,
+          "units": 8696,
+          "value": 2316507837,
+          "bridges": 845
+        }
+      ]
+    },
+    {
+      "fips": "12059",
+      "name": "Holmes",
+      "annual": [
+        {
+          "year": 2024,
+          "population": 20124,
+          "migration": 300,
+          "housing": 8693,
+          "units": 12,
+          "value": 1596996,
+          "bridges": 156
+        },
+        {
+          "year": 2025,
+          "population": 20119,
+          "migration": 93,
+          "housing": 8707,
+          "units": 12,
+          "value": 1596996,
+          "bridges": 156
+        }
+      ]
+    },
+    {
+      "fips": "12061",
+      "name": "Indian River",
+      "annual": [
+        {
+          "year": 2024,
+          "population": 171560,
+          "migration": 2485,
+          "housing": 89075,
+          "units": 557,
+          "value": 201291888,
+          "bridges": 120
+        },
+        {
+          "year": 2025,
+          "population": 172799,
+          "migration": 2490,
+          "housing": 89548,
+          "units": 252,
+          "value": 132055984,
+          "bridges": 121
+        }
+      ]
+    },
+    {
+      "fips": "12063",
+      "name": "Jackson",
+      "annual": [
+        {
+          "year": 2024,
+          "population": 49937,
+          "migration": 1430,
+          "housing": 20408,
+          "units": 145,
+          "value": 27093854,
+          "bridges": 146
+        },
+        {
+          "year": 2025,
+          "population": 49629,
+          "migration": -134,
+          "housing": 20547,
+          "units": 98,
+          "value": 27430264,
+          "bridges": 145
+        }
+      ]
+    },
+    {
+      "fips": "12065",
+      "name": "Jefferson",
+      "annual": [
+        {
+          "year": 2024,
+          "population": 15945,
+          "migration": 439,
+          "housing": 7030,
+          "units": 64,
+          "value": 18399408,
+          "bridges": 70
+        },
+        {
+          "year": 2025,
+          "population": 16007,
+          "migration": 127,
+          "housing": 7090,
+          "units": 55,
+          "value": 16162920,
+          "bridges": 70
+        }
+      ]
+    },
+    {
+      "fips": "12067",
+      "name": "Lafayette",
+      "annual": [
+        {
+          "year": 2024,
+          "population": 8723,
+          "migration": 520,
+          "housing": 3436,
+          "units": 42,
+          "value": 3451452,
+          "bridges": 28
+        },
+        {
+          "year": 2025,
+          "population": 8792,
+          "migration": 72,
+          "housing": 3477,
+          "units": 41,
+          "value": 3372084,
+          "bridges": 28
+        }
+      ]
+    },
+    {
+      "fips": "12069",
+      "name": "Lake",
+      "annual": [
+        {
+          "year": 2024,
+          "population": 443454,
+          "migration": 17889,
+          "housing": 198062,
+          "units": 4990,
+          "value": 1345452943,
+          "bridges": 113
+        },
+        {
+          "year": 2025,
+          "population": 456068,
+          "migration": 13742,
+          "housing": 202942,
+          "units": 5342,
+          "value": 1492388131,
+          "bridges": 116
+        }
+      ]
+    },
+    {
+      "fips": "12071",
+      "name": "Lee",
+      "annual": [
+        {
+          "year": 2024,
+          "population": 861667,
+          "migration": 16217,
+          "housing": 464564,
+          "units": 15411,
+          "value": 3895717264,
+          "bridges": 391
+        },
+        {
+          "year": 2025,
+          "population": 875607,
+          "migration": 14515,
+          "housing": 479540,
+          "units": 13547,
+          "value": 3763847470,
+          "bridges": 391
+        }
+      ]
+    },
+    {
+      "fips": "12073",
+      "name": "Leon",
+      "annual": [
+        {
+          "year": 2024,
+          "population": 298712,
+          "migration": -5,
+          "housing": 141652,
+          "units": 1765,
+          "value": 278657359,
+          "bridges": 165
+        },
+        {
+          "year": 2025,
+          "population": 299048,
+          "migration": -143,
+          "housing": 143256,
+          "units": 2047,
+          "value": 436607402,
+          "bridges": 166
+        }
+      ]
+    },
+    {
+      "fips": "12075",
+      "name": "Levy",
+      "annual": [
+        {
+          "year": 2024,
+          "population": 47644,
+          "migration": 1242,
+          "housing": 21979,
+          "units": 199,
+          "value": 42280722,
+          "bridges": 73
+        },
+        {
+          "year": 2025,
+          "population": 48520,
+          "migration": 1129,
+          "housing": 22192,
+          "units": 244,
+          "value": 56155309,
+          "bridges": 73
+        }
+      ]
+    },
+    {
+      "fips": "12077",
+      "name": "Liberty",
+      "annual": [
+        {
+          "year": 2024,
+          "population": 7977,
+          "migration": 172,
+          "housing": 3249,
+          "units": 8,
+          "value": 2030000,
+          "bridges": 77
+        },
+        {
+          "year": 2025,
+          "population": 8035,
+          "migration": 57,
+          "housing": 3258,
+          "units": 25,
+          "value": 7349431,
+          "bridges": 77
+        }
+      ]
+    },
+    {
+      "fips": "12079",
+      "name": "Madison",
+      "annual": [
+        {
+          "year": 2024,
+          "population": 18644,
+          "migration": 207,
+          "housing": 8501,
+          "units": 30,
+          "value": 7381675,
+          "bridges": 60
+        },
+        {
+          "year": 2025,
+          "population": 18759,
+          "migration": 223,
+          "housing": 8521,
+          "units": 39,
+          "value": 12007851,
+          "bridges": 60
+        }
+      ]
+    },
+    {
+      "fips": "12081",
+      "name": "Manatee",
+      "annual": [
+        {
+          "year": 2024,
+          "population": 458956,
+          "migration": 14521,
+          "housing": 236532,
+          "units": 7472,
+          "value": 1918186679,
+          "bridges": 254
+        },
+        {
+          "year": 2025,
+          "population": 468200,
+          "migration": 10211,
+          "housing": 243784,
+          "units": 11015,
+          "value": 2430613733,
+          "bridges": 255
+        }
+      ]
+    },
+    {
+      "fips": "12083",
+      "name": "Marion",
+      "annual": [
+        {
+          "year": 2024,
+          "population": 427995,
+          "migration": 18040,
+          "housing": 199122,
+          "units": 6729,
+          "value": 1286449684,
+          "bridges": 78
+        },
+        {
+          "year": 2025,
+          "population": 442660,
+          "migration": 17301,
+          "housing": 205732,
+          "units": 5985,
+          "value": 1203725227,
+          "bridges": 78
+        }
+      ]
+    },
+    {
+      "fips": "12085",
+      "name": "Martin",
+      "annual": [
+        {
+          "year": 2024,
+          "population": 165202,
+          "migration": 2298,
+          "housing": 84947,
+          "units": 646,
+          "value": 443944809,
+          "bridges": 129
+        },
+        {
+          "year": 2025,
+          "population": 166272,
+          "migration": 2136,
+          "housing": 85507,
+          "units": 845,
+          "value": 500351185,
+          "bridges": 129
+        }
+      ]
+    },
+    {
+      "fips": "12086",
+      "name": "Miami-Dade",
+      "annual": [
+        {
+          "year": 2024,
+          "population": 2812144,
+          "migration": 10015,
+          "housing": 1116517,
+          "units": 10608,
+          "value": 4157696269,
+          "bridges": 1057
+        },
+        {
+          "year": 2025,
+          "population": 2802029,
+          "migration": -18050,
+          "housing": 1125274,
+          "units": 16535,
+          "value": 4730017820,
+          "bridges": 1056
+        }
+      ]
+    },
+    {
+      "fips": "12087",
+      "name": "Monroe",
+      "annual": [
+        {
+          "year": 2024,
+          "population": 82015,
+          "migration": -682,
+          "housing": 55743,
+          "units": 334,
+          "value": 222607122,
+          "bridges": 100
+        },
+        {
+          "year": 2025,
+          "population": 80406,
+          "migration": -1572,
+          "housing": 56009,
+          "units": 279,
+          "value": 199472431,
+          "bridges": 98
+        }
+      ]
+    },
+    {
+      "fips": "12089",
+      "name": "Nassau",
+      "annual": [
+        {
+          "year": 2024,
+          "population": 104492,
+          "migration": 2990,
+          "housing": 48070,
+          "units": 953,
+          "value": 398640641,
+          "bridges": 104
+        },
+        {
+          "year": 2025,
+          "population": 106879,
+          "migration": 2543,
+          "housing": 49001,
+          "units": 1060,
+          "value": 445130332,
+          "bridges": 106
+        }
+      ]
+    },
+    {
+      "fips": "12091",
+      "name": "Okaloosa",
+      "annual": [
+        {
+          "year": 2024,
+          "population": 220105,
+          "migration": 96,
+          "housing": 107463,
+          "units": 1268,
+          "value": 356476316,
+          "bridges": 218
+        },
+        {
+          "year": 2025,
+          "population": 221810,
+          "migration": 1271,
+          "housing": 108608,
+          "units": 1057,
+          "value": 324614501,
+          "bridges": 219
+        }
+      ]
+    },
+    {
+      "fips": "12093",
+      "name": "Okeechobee",
+      "annual": [
+        {
+          "year": 2024,
+          "population": 42341,
+          "migration": 771,
+          "housing": 18651,
+          "units": 18,
+          "value": 6601789,
+          "bridges": 67
+        },
+        {
+          "year": 2025,
+          "population": 42608,
+          "migration": 259,
+          "housing": 18681,
+          "units": 88,
+          "value": 32199032,
+          "bridges": 67
+        }
+      ]
+    },
+    {
+      "fips": "12095",
+      "name": "Orange",
+      "annual": [
+        {
+          "year": 2024,
+          "population": 1520988,
+          "migration": 12427,
+          "housing": 607036,
+          "units": 8052,
+          "value": 2270077906,
+          "bridges": 885
+        },
+        {
+          "year": 2025,
+          "population": 1528002,
+          "migration": -41,
+          "housing": 614386,
+          "units": 13140,
+          "value": 3142987936,
+          "bridges": 890
+        }
+      ]
+    },
+    {
+      "fips": "12097",
+      "name": "Osceola",
+      "annual": [
+        {
+          "year": 2024,
+          "population": 465876,
+          "migration": 15839,
+          "housing": 187006,
+          "units": 8813,
+          "value": 1817422434,
+          "bridges": 255
+        },
+        {
+          "year": 2025,
+          "population": 481718,
+          "migration": 13775,
+          "housing": 195640,
+          "units": 7366,
+          "value": 1733067362,
+          "bridges": 256
+        }
+      ]
+    },
+    {
+      "fips": "12099",
+      "name": "Palm Beach",
+      "annual": [
+        {
+          "year": 2024,
+          "population": 1574148,
+          "migration": 15088,
+          "housing": 730087,
+          "units": 4089,
+          "value": 1838946690,
+          "bridges": 610
+        },
+        {
+          "year": 2025,
+          "population": 1575726,
+          "migration": 2349,
+          "housing": 733242,
+          "units": 4228,
+          "value": 1667470580,
+          "bridges": 607
+        }
+      ]
+    },
+    {
+      "fips": "12101",
+      "name": "Pasco",
+      "annual": [
+        {
+          "year": 2024,
+          "population": 656190,
+          "migration": 22667,
+          "housing": 286772,
+          "units": 6765,
+          "value": 1813381475,
+          "bridges": 151
+        },
+        {
+          "year": 2025,
+          "population": 674516,
+          "migration": 19929,
+          "housing": 293367,
+          "units": 7878,
+          "value": 2161005859,
+          "bridges": 150
+        }
+      ]
+    },
+    {
+      "fips": "12103",
+      "name": "Pinellas",
+      "annual": [
+        {
+          "year": 2024,
+          "population": 960397,
+          "migration": 255,
+          "housing": 524519,
+          "units": 2627,
+          "value": 801275926,
+          "bridges": 435
+        },
+        {
+          "year": 2025,
+          "population": 948563,
+          "migration": -6567,
+          "housing": 526414,
+          "units": 4198,
+          "value": 1114793634,
+          "bridges": 449
+        }
+      ]
+    },
+    {
+      "fips": "12105",
+      "name": "Polk",
+      "annual": [
+        {
+          "year": 2024,
+          "population": 851434,
+          "migration": 25692,
+          "housing": 364555,
+          "units": 10384,
+          "value": 2737530441,
+          "bridges": 360
+        },
+        {
+          "year": 2025,
+          "population": 874790,
+          "migration": 22474,
+          "housing": 374738,
+          "units": 8236,
+          "value": 2263404195,
+          "bridges": 359
+        }
+      ]
+    },
+    {
+      "fips": "12107",
+      "name": "Putnam",
+      "annual": [
+        {
+          "year": 2024,
+          "population": 77173,
+          "migration": 1399,
+          "housing": 38512,
+          "units": 110,
+          "value": 25508355,
+          "bridges": 73
+        },
+        {
+          "year": 2025,
+          "population": 77734,
+          "migration": 931,
+          "housing": 38646,
+          "units": 127,
+          "value": 34171154,
+          "bridges": 73
+        }
+      ]
+    },
+    {
+      "fips": "12109",
+      "name": "St. Johns",
+      "annual": [
+        {
+          "year": 2024,
+          "population": 333334,
+          "migration": 12216,
+          "housing": 147374,
+          "units": 5575,
+          "value": 1392910895,
+          "bridges": 141
+        },
+        {
+          "year": 2025,
+          "population": 346328,
+          "migration": 13009,
+          "housing": 152804,
+          "units": 4735,
+          "value": 1199866774,
+          "bridges": 141
+        }
+      ]
+    },
+    {
+      "fips": "12111",
+      "name": "St. Lucie",
+      "annual": [
+        {
+          "year": 2024,
+          "population": 391592,
+          "migration": 13976,
+          "housing": 171519,
+          "units": 4869,
+          "value": 1208382516,
+          "bridges": 151
+        },
+        {
+          "year": 2025,
+          "population": 402449,
+          "migration": 11214,
+          "housing": 176160,
+          "units": 4008,
+          "value": 1162670787,
+          "bridges": 150
+        }
+      ]
+    },
+    {
+      "fips": "12113",
+      "name": "Santa Rosa",
+      "annual": [
+        {
+          "year": 2024,
+          "population": 207471,
+          "migration": 3895,
+          "housing": 83442,
+          "units": 1983,
+          "value": 554313284,
+          "bridges": 192
+        },
+        {
+          "year": 2025,
+          "population": 211115,
+          "migration": 3537,
+          "housing": 85354,
+          "units": 1929,
+          "value": 456026759,
+          "bridges": 194
+        }
+      ]
+    },
+    {
+      "fips": "12115",
+      "name": "Sarasota",
+      "annual": [
+        {
+          "year": 2024,
+          "population": 475989,
+          "migration": 7233,
+          "housing": 280292,
+          "units": 7466,
+          "value": 2728710685,
+          "bridges": 298
+        },
+        {
+          "year": 2025,
+          "population": 479958,
+          "migration": 7341,
+          "housing": 287411,
+          "units": 6627,
+          "value": 2460456591,
+          "bridges": 299
+        }
+      ]
+    },
+    {
+      "fips": "12117",
+      "name": "Seminole",
+      "annual": [
+        {
+          "year": 2024,
+          "population": 489664,
+          "migration": 1644,
+          "housing": 204544,
+          "units": 2280,
+          "value": 424727791,
+          "bridges": 177
+        },
+        {
+          "year": 2025,
+          "population": 491884,
+          "migration": 1524,
+          "housing": 206563,
+          "units": 1997,
+          "value": 546915807,
+          "bridges": 178
+        }
+      ]
+    },
+    {
+      "fips": "12119",
+      "name": "Sumter",
+      "annual": [
+        {
+          "year": 2024,
+          "population": 154261,
+          "migration": 4411,
+          "housing": 91793,
+          "units": 3961,
+          "value": 894089504,
+          "bridges": 112
+        },
+        {
+          "year": 2025,
+          "population": 157772,
+          "migration": 5649,
+          "housing": 95691,
+          "units": 3516,
+          "value": 790254871,
+          "bridges": 113
+        }
+      ]
+    },
+    {
+      "fips": "12121",
+      "name": "Suwannee",
+      "annual": [
+        {
+          "year": 2024,
+          "population": 47803,
+          "migration": 1756,
+          "housing": 19478,
+          "units": 136,
+          "value": 29363495,
+          "bridges": 37
+        },
+        {
+          "year": 2025,
+          "population": 48149,
+          "migration": 613,
+          "housing": 19610,
+          "units": 136,
+          "value": 33008045,
+          "bridges": 37
+        }
+      ]
+    },
+    {
+      "fips": "12123",
+      "name": "Taylor",
+      "annual": [
+        {
+          "year": 2024,
+          "population": 21689,
+          "migration": 127,
+          "housing": 11448,
+          "units": 49,
+          "value": 10535271,
+          "bridges": 90
+        },
+        {
+          "year": 2025,
+          "population": 21210,
+          "migration": -346,
+          "housing": 11356,
+          "units": 58,
+          "value": 11252315,
+          "bridges": 90
+        }
+      ]
+    },
+    {
+      "fips": "12125",
+      "name": "Union",
+      "annual": [
+        {
+          "year": 2024,
+          "population": 15765,
+          "migration": -123,
+          "housing": 4926,
+          "units": 45,
+          "value": 489522,
+          "bridges": 28
+        },
+        {
+          "year": 2025,
+          "population": 16250,
+          "migration": 589,
+          "housing": 4977,
+          "units": 45,
+          "value": 489523,
+          "bridges": 28
+        }
+      ]
+    },
+    {
+      "fips": "12127",
+      "name": "Volusia",
+      "annual": [
+        {
+          "year": 2024,
+          "population": 601107,
+          "migration": 12114,
+          "housing": 291109,
+          "units": 3403,
+          "value": 1147584269,
+          "bridges": 238
+        },
+        {
+          "year": 2025,
+          "population": 606573,
+          "migration": 8364,
+          "housing": 294180,
+          "units": 2826,
+          "value": 903342204,
+          "bridges": 240
+        }
+      ]
+    },
+    {
+      "fips": "12129",
+      "name": "Wakulla",
+      "annual": [
+        {
+          "year": 2024,
+          "population": 37122,
+          "migration": 622,
+          "housing": 15545,
+          "units": 468,
+          "value": 80235269,
+          "bridges": 48
+        },
+        {
+          "year": 2025,
+          "population": 38089,
+          "migration": 991,
+          "housing": 16012,
+          "units": 518,
+          "value": 86873762,
+          "bridges": 50
+        }
+      ]
+    },
+    {
+      "fips": "12131",
+      "name": "Walton",
+      "annual": [
+        {
+          "year": 2024,
+          "population": 90096,
+          "migration": 3378,
+          "housing": 66297,
+          "units": 2883,
+          "value": 1254272872,
+          "bridges": 229
+        },
+        {
+          "year": 2025,
+          "population": 93288,
+          "migration": 3105,
+          "housing": 69132,
+          "units": 2399,
+          "value": 1159056347,
+          "bridges": 232
+        }
+      ]
+    },
+    {
+      "fips": "12133",
+      "name": "Washington",
+      "annual": [
+        {
+          "year": 2024,
+          "population": 26458,
+          "migration": 1013,
+          "housing": 11315,
+          "units": 217,
+          "value": 50590969,
+          "bridges": 99
+        },
+        {
+          "year": 2025,
+          "population": 26695,
+          "migration": 303,
+          "housing": 11534,
+          "units": 223,
+          "value": 79398329,
+          "bridges": 99
+        }
+      ]
+    }
+  ]
+}

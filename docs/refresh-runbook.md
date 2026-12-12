@@ -126,3 +126,13 @@ npm run data:validate
 - GitHub Actions must pass these secrets into refresh steps explicitly; repository secrets are not automatically available to shell commands
 - Direct API calls belong in refresh scripts, not browser components
 - The validator now checks the full v3 product contract, not just the older MVP metric shell
+
+## County profiles and Ask Floridanomics
+
+The 19 regional benchmarks and all 67 county profiles share the same QCEW release. Running `npm run data:regions` updates both files, including same-quarter revisions. Keep the Florida row supplied by BLS. County sums exclude unassigned jobs. Gaps, backdating, duplicate rows, and missing employment or wages fail validation. A suppressed annual change stays unavailable.
+
+To reconstruct the series, run `npx tsx scripts/backfill-counties.ts /path/to/cache`. The script reads the quarter roster in `county-payrolls.json`, accepts prior extracts named like `q226.csv`, and fetches missing files directly from BLS. Use a new directory for current revisions. Compare the candidate with the checked-in version, confirm retrieval dates for cached files, and reconcile the 19 benchmarks before updating either file.
+
+Annual data uses Census estimates, the Building Permits Survey, and the FHWA bridge inventory. Run `python3 scripts/county-annual.py /path/to/cache` with Python 3.9+ and openpyxl to rebuild 2024 and 2025. The next annual vintage requires an explicit review of source URLs, field definitions, periods, and state checks. Round permit valuations only for display. They measure authorized private residential construction. The two indices use Florida as 100 and compare weekly wages and permitted homes per resident. Dated capital project examples stay separate.
+
+Ask runs in the browser. It answers supported questions from these tables, with periods and agency links. Review the examples and unsupported questions in `src/counties/counties.test.ts` when changing matching rules. Test directory, comparison links, CSV, charts, and all profiles on both static and interactive builds.

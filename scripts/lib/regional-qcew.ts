@@ -17,18 +17,20 @@ export function parseCsv(text: string): string[][] {
   return rows;
 }
 
-export function buildCountyBenchmarks(csv: string, year: number, quarter: number, retrievedAt: string): RegionalEconomy {
+export function buildCountyBenchmarks(csv: string, year: number, quarter: number, retrievedAt: string, roster?: Array<{name:string;fips:string}>): RegionalEconomy {
   const [headers, ...rows] = parseCsv(csv);
   if (!headers?.includes("avg_wkly_wage")) throw new Error("QCEW schema unavailable");
   const records = rows.map((row) => Object.fromEntries(headers.map((key, index) => [key, row[index]])));
-  const counties = Object.values(REGION_COUNTIES).flat().map((county) => {
-    const matches = records.filter((row) => row.area_fips === county.fips && row.own_code === "0" && row.industry_code === "10" && row.agglvl_code === "70" && row.size_code === "0" && row.year === String(year) && row.qtr === String(quarter));
+  const counties = (roster ?? Object.values(REGION_COUNTIES).flat()).map((county) => {
+    const matches = records.filter((row) => row.area_fips === county.fips && row.own_code === "0" && row.industry_code === "10" && row.agglvl_code === (county.fips === "12000" ? "50" : "70") && row.size_code === "0" && row.year === String(year) && row.qtr === String(quarter));
     if (matches.length !== 1) throw new Error(`Missing or duplicate QCEW county: ${county.name}`);
     const row = matches[0];
     const jobs = Number(row.month3_emplvl), weeklyWage = Number(row.avg_wkly_wage);
     if (row.disclosure_code?.trim() || !Number.isFinite(jobs) || !Number.isFinite(weeklyWage) || jobs <= 0 || weeklyWage <= 0) throw new Error(`Unavailable QCEW county: ${county.name}`);
     const change = row.oty_disclosure_code?.trim() || !row.oty_month3_emplvl_pct_chg?.trim() ? null : Number(row.oty_month3_emplvl_pct_chg);
-    return { ...county, jobs, weeklyWage, employmentChangePercent: change !== null && Number.isFinite(change) ? change : null };
+    const rawCount = row.oty_month3_emplvl_chg?.trim();
+    const count = !row.oty_disclosure_code?.trim() && rawCount ? Number(rawCount) : null;
+    return { ...county, ...(roster ? { annualJobChange: Number.isInteger(count) ? count : null } : {}), jobs, weeklyWage, employmentChangePercent: change !== null && Number.isFinite(change) ? change : null };
   });
   return {
     period: `Q${quarter} ${year}`,

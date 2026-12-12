@@ -56,10 +56,10 @@ describe("regional profiles", () => {
   });
 });
 
-describe("five-section navigation", () => {
-  it("presents the same five top-level destinations on every page", () => {
+describe("site navigation", () => {
+  it("presents the same six top-level destinations on every page", () => {
     const html = renderToStaticMarkup(createElement(SiteNav, { active: "regions", base: "/" }));
-    for (const label of ["Briefing", "Regions", "Industry &amp; Investment", "Policy", "Sources"]) expect(html).toContain(label);
+    for (const label of ["Briefing", "Regions", "Counties", "Industry &amp; Investment", "Policy", "Sources"]) expect(html).toContain(label);
     expect(html.match(/aria-current="page"/g)).toHaveLength(1);
     expect(html).not.toContain("undefined");
   });

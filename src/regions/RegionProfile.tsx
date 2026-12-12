@@ -1,3 +1,4 @@
+import { countyUrl } from "../counties/paths";
 import * as React from "react";
 import { REGIONS, SOURCE_CHECKED } from "../atlas/data";
 import { REGION_COUNTIES, type RegionalEconomy } from "./geographies";
@@ -32,7 +33,7 @@ export function RegionProfile({ profile, economy, base = "/" }: { profile: Regio
       {otherAnchors.length > 0 && <section className="region-section"><h2>Other Regional Anchors</h2><div className="region-anchor-grid">{otherAnchors.map((asset) => <Entry key={asset.id} entry={{ name: asset.name, detail: asset.summary, source: { label: asset.sourceName, url: asset.source, asOf: SOURCE_CHECKED } }} />)}</div></section>}
     </div><aside className="region-context" aria-label="Workforce figures and regional context">
       <section className="region-workforce"><p className="region-kicker">Workforce & Pay</p><h2>Selected County Benchmarks</h2><p>Jobs in {employmentMonth}. Average weekly wages in {economy.period}.</p>
-        <div className="region-table-wrap"><table><caption>All industries, public and private employers</caption><thead><tr><th scope="col">County</th><th scope="col">Jobs</th><th scope="col">Weekly wage</th></tr></thead><tbody>{counties.map((county) => <tr key={county.fips}><th scope="row">{county.name}</th><td>{county.jobs.toLocaleString("en-US")}</td><td>${county.weeklyWage.toLocaleString("en-US")}</td></tr>)}</tbody></table></div>
+        <div className="region-table-wrap"><table><caption>All industries, public and private employers</caption><thead><tr><th scope="col">County</th><th scope="col">Jobs</th><th scope="col">Weekly wage</th></tr></thead><tbody>{counties.map((county) => <tr key={county.fips}><th scope="row"><a href={countyUrl(base,county)}>{county.name}</a></th><td>{county.jobs.toLocaleString("en-US")}</td><td>${county.weeklyWage.toLocaleString("en-US")}</td></tr>)}</tbody></table></div>
         <p className="region-small">BLS QCEW counts covered jobs by place of work, not residents in the labor force. Wages are nominal averages across covered jobs, not median household income or pay in a specific occupation. Data are not seasonally adjusted and may be revised.</p>
         <p className="region-small">These counties are reference points, not totals for the illustrated map region. Counties and map pieces have different boundaries.</p>
         <a href={economy.sourceUrl}>BLS QCEW source data ↗</a><small>Retrieved {economy.retrievedAt}</small>
