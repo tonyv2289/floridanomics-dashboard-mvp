@@ -84,3 +84,23 @@ describe("homepage model", () => {
     expect(JSON.stringify(model())).not.toContain("—");
   });
 });
+
+describe("statewide headline", () => {
+  it("states the actual payroll comparison window and direction, including a decline", () => {
+    const data = dataset();
+    const payroll = data.metrics.nonfarmPayrolls;
+    payroll.latest.date = "2026-10-01";
+    payroll.deltas.oneYear = { years: 1, absolute: -2.3, percent: -0.02, baseDate: "2025-09-01" };
+    expect(buildHomeModel(data, regionalEconomy).lead).toMatchObject({
+      period: "September 2025 to October 2026", verb: "lost", amount: "2,300",
+    });
+  });
+  it("falls back to the payroll level without inventing a change", () => {
+    const data = dataset();
+    data.metrics.nonfarmPayrolls.deltas.oneYear = null;
+    const {lead, hero} = buildHomeModel(data, regionalEconomy);
+    expect(lead.verb).toBe("had");
+    expect(lead.amount).toBe(hero[0].value);
+    expect(lead.period).not.toContain(" to ");
+  });
+});

@@ -131,14 +131,13 @@ export function EdrRevenueModel() {
 
   return (
     <section id="edr-revenues" className="v3-edr-section" aria-label="Florida EDR State Revenues and Forecast Model">
-      <Frame label="State fiscal ledger &amp; forecast model">
+      <Frame label="Fiscal years 2006–07 to 2031–32">
         <div className="v3-panel-head v3-edr-head">
           <div>
-            <h2>Florida state tax revenues, total receipts, and EDR forecasting model (FY 06-07 to FY 31-32).</h2>
+            <h2>Florida’s state revenue model</h2>
             <p>
-              Twenty years of verified Florida EDR actuals paired with the August 14, 2026 General Revenue consensus
-              forecast, Fall 2026 Long-Range Financial Outlook, and live FY 26-27 cash collections. Adjust the sliders
-              below to stress-test state revenue growth against EDR&apos;s baseline.
+              Compare 20 years of receipts with the August 2026 EDR forecast.
+              Adjust sales tax, corporate income tax, and other revenue growth to see how the outlook changes.
             </p>
           </div>
           <div className="v3-edr-ytd-badge" title="Florida EDR September 2026 Monthly Revenue Report">
@@ -177,9 +176,9 @@ export function EdrRevenueModel() {
         </div>
 
         <div className="v3-edr-takeaway" role="note">
-          <strong>Bottom line before the sliders:</strong> Florida&apos;s $52.34B General Revenue base draws 72.5% from
+          <strong>What drives the forecast?</strong> Florida&apos;s $52.34B General Revenue base draws 72.5% from
           sales tax and 11.2% from corporate income tax. Under Fall 2026 EDR baseline growth (~2.1%/yr), projected
-          commitments open a ~$1.0B shortfall by FY 29-30; faster corporate and industrial CapEx growth closes it, while
+          commitments open a ~$1.0B shortfall by FY 29-30. Faster corporate and industrial CapEx growth closes it, while
           a 2008-style downturn widens it sharply.
         </div>
 

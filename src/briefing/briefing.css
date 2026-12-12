@@ -32,13 +32,15 @@
 @media print { .home-regions { display:none; } .tj-read { display:block; } .tj-read h2,.tj-read p,.tj-read-byline strong { color:#0b1526!important; } }
 
 @media screen {
-  .briefing-root { background:#02060d; color:#e8eef9; padding:1.5rem clamp(1rem,3vw,3rem) 3rem; }
-  .briefing-root .briefing { max-width:1500px; background:transparent; color:#e8eef9; border:0; padding:0; }
-  .briefing-root .briefing-actions { max-width:1500px; justify-content:flex-end; }
+  .briefing-root { background:#02060d; color:#e8eef9; padding:0 5% 3rem; }
+  .briefing-root .briefing { max-width:1240px; background:transparent; color:#e8eef9; border:0; padding:0; }
+  .briefing-root .briefing-actions { margin:0 0 0 auto; flex-wrap:wrap; align-items:center; gap:12px 20px; }
+  .briefing-root .briefing-actions button { background:#ff8f3f; color:#02060d; border-radius:5px; }
+  .briefing-root .briefing-brand :is(svg,.briefing-wordmark) { display:none; }
   .briefing-root .briefing-actions a { color:#a6b5c8; font-size:.875rem; }
-  .briefing-root .briefing-masthead { border-bottom:1px solid #23303f; padding:1rem 0 1.5rem; }
+  .briefing-root .briefing-masthead { display:flex; flex-wrap:wrap; justify-content:flex-start; gap:12px 24px; align-items:center; border-bottom:1px solid #23303f; padding:1.4rem 0; }
   .briefing-root .briefing-wordmark, .briefing-root .briefing-stamp strong { color:#e8eef9; }
-  .briefing-root .briefing-doc-title { color:#ff8f3f; font-size:.875rem; }
+  .briefing-root .briefing-doc-title { color:#e8eef9; font-size:clamp(1.2rem,2.1vw,1.7rem); letter-spacing:-.03em; text-transform:none; margin:0; }
   .briefing-root .briefing-stamp, .briefing-root .briefing-stamp span { color:#a6b5c8; font-size:.8rem; }
   .briefing-map-layout { display:grid; grid-template-columns:minmax(270px,.75fr) minmax(0,1.65fr); gap:2rem; align-items:stretch; }
   .briefing-map-layout .briefing-hero { display:flex; flex-direction:column; justify-content:center; gap:2rem; border:0; }
@@ -69,8 +71,8 @@
   .briefing-map-layout { grid-template-columns:1fr; gap:0; }
   .briefing-map-layout .briefing-hero { display:grid; grid-template-columns:1fr 1fr; gap:1rem; padding:1.5rem 0; }
   .briefing-map-layout .briefing-hero-stats { gap:1rem; }
-  .briefing-root .briefing-brand { display:none; }
-  .briefing-root .briefing-stamp { text-align:left; }
+  .briefing-root .briefing-actions { margin:0; }
+  .briefing-root .briefing-stamp { display:flex; gap:12px; text-align:left; }
 }
 @media screen and (max-width:480px) {
   .briefing-map-layout .briefing-hero { grid-template-columns:1fr; }

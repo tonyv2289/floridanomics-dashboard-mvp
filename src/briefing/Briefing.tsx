@@ -68,15 +68,6 @@ function Briefing() {
 
   return (
     <main className="briefing-root" id="briefing-main">
-      {isSnapshot ? null : (
-        <div className="briefing-actions">
-          <a href="?view=dashboard&tab=brief">Economic detail</a>
-          <button type="button" onClick={() => window.print()}>
-            Download as PDF
-          </button>
-        </div>
-      )}
-
       <article className="briefing">
         <header className="briefing-masthead">
           <div className="briefing-brand">
@@ -85,20 +76,27 @@ function Briefing() {
               <p className="briefing-wordmark">
                 FLORIDA<span>NOMICS</span>
               </p>
-              <p className="briefing-doc-title">Florida economic briefing</p>
+              <h1 className="briefing-doc-title">Florida economic briefing</h1>
             </div>
           </div>
           <div className="briefing-stamp">
             <strong>{formatDateLabel(data.generatedAt)}</strong>
             <span>Labor data: {data.asOfLaborMarket}</span>
-            <span>Annual figures and research benchmarks show the period they cover</span>
           </div>
+          {isSnapshot ? null : (
+            <div className="briefing-actions">
+              <a href="?view=dashboard&tab=brief">Open dashboard</a>
+              <button type="button" onClick={() => window.print()}>
+                Print or save PDF
+              </button>
+            </div>
+          )}
         </header>
 
         <div className="briefing-map-layout">
         <section className="briefing-hero">
           <div className="briefing-hero-main">
-            <p className="briefing-kicker">Florida today</p>
+            <p className="briefing-kicker">Monthly payroll change</p>
             <strong className={clsx(payrollChange >= 0 ? "tone-good" : "tone-warn")}>
               {formatSignedInteger(payrollChange)}
             </strong>

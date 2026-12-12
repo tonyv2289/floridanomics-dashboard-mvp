@@ -108,8 +108,17 @@ export function HowToRead({ children }: { children: ReactNode }) {
 
 export function TabNav({ activeTab, onChange }: { activeTab: V3TabId; onChange: (tab: V3TabId) => void }) {
   const tabs = SECTION_TABS[sectionForTab(activeTab)];
+  if (tabs.length < 2) return null;
   return (
     <nav className="section-tabs" aria-label="Section navigation">
+      {tabs.length > 2 && (
+        <select aria-label="Industry and investment view" value={activeTab} onChange={(event) => {
+          const tab = tabs.find((option) => option.id === event.target.value);
+          if (tab) startTransition(() => onChange(tab.id));
+        }}>
+          {tabs.map((tab) => <option value={tab.id} key={tab.id}>{tab.label}</option>)}
+        </select>
+      )}
       {tabs.map((tab) => <button key={tab.id} type="button" aria-current={activeTab === tab.id ? "page" : undefined} onClick={() => startTransition(() => onChange(tab.id))}>{tab.label}</button>)}
     </nav>
   );

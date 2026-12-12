@@ -159,31 +159,18 @@ export function EcosystemTab() {
 
   return (
     <div className="v3-eco-root">
-      <div className="v3-eco-masthead">
-        <div className="v3-eco-meta">
-          <span>FLORIDA CRITICAL ASSETS &amp; ECOSYSTEM</span>
-          <span className="v3-eco-dot" aria-hidden="true" />
-          <span>UPDATED {ECOSYSTEM_META.updatedOn}</span>
-          <span className="v3-eco-dot" aria-hidden="true" />
-          <span>V{ECOSYSTEM_META.version} PUBLIC INVENTORY</span>
-        </div>
-        <p className="v3-eco-disclosure">{ECOSYSTEM_META.disclosure}</p>
-      </div>
-
       <section className="v3-eco-hero" aria-label="Florida Ecosystem and Critical Infrastructure overview">
         <div className="v3-eco-hero-copy">
-          <p className="v3-eco-eyebrow">EIGHT CANONICAL REGIONS &middot; ONE OPERATING SYSTEM</p>
-          <h2 className="v3-eco-h1">
-            Florida has the physical assets.{" "}
-            <span className="v3-eco-sun">Statewide alignment is the multiplier.</span>
-          </h2>
-          <p className="v3-eco-lead">{ECOSYSTEM_META.thesis}</p>
+          <p className="v3-eco-eyebrow">Florida infrastructure · Updated {ECOSYSTEM_META.updatedOn}</p>
+          <h1 className="v3-eco-h1">Where can Florida build?</h1>
+          <p className="v3-eco-lead">Find sites by region, power supply, rail access, and port access.
+            Check which assets are operating, under construction, or planned.</p>
           <div className="v3-eco-hero-links">
             <a className="v3-eco-region-link" href={toBase("?view=dashboard&tab=capex")}>
-              Compare CapEx readiness vs. 5 peer states &rarr;
+              Compare CapEx readiness &rarr;
             </a>
             <a className="v3-eco-secondary-link" href={toBase("?view=dashboard&tab=policy#edr-revenues")}>
-              Open 26-year EDR revenue model &rarr;
+              State revenue model &rarr;
             </a>
           </div>
         </div>
@@ -202,18 +189,22 @@ export function EcosystemTab() {
             <p>Universities, ports, utilities, labs, capital, and EDOs</p>
           </article>
           <article className="v3-eco-kpi">
-            <span>Canonical Regions</span>
+            <span>Regions</span>
             <strong className="v3-eco-good">{ECOSYSTEM_REGIONS.length}</strong>
-            <p>Aligned 1-to-1 with regional labor profiles</p>
+            <p>Each links to a regional labor profile</p>
           </article>
           <article className="v3-eco-kpi">
-            <span>Alignment Corridors</span>
+            <span>Regional corridors</span>
             <strong>{ECOSYSTEM_CORRIDORS.length}</strong>
             <p>Cross-regional defense, power, chip, and biotech links</p>
           </article>
         </div>
       </section>
 
+      <details className="v3-howto">
+        <summary>About this inventory</summary>
+        <p className="v3-eco-disclosure">Version {ECOSYSTEM_META.version}. {ECOSYSTEM_META.disclosure}</p>
+      </details>
       <section className="v3-eco-regions" aria-label="Filter by Florida region">
         <p className="v3-eco-pill-legend">
           Filter by region <span>(counts show critical assets / anchor institutions)</span>
@@ -295,7 +286,7 @@ export function EcosystemTab() {
               className={subView === "corridors" ? "v3-eco-subtab is-active" : "v3-eco-subtab"}
               onClick={() => setSubView("corridors")}
             >
-              Alignment Corridors ({filteredCorridors.length})
+              Regional corridors ({filteredCorridors.length})
             </button>
           </div>
 

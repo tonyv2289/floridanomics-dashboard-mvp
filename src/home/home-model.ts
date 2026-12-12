@@ -2,21 +2,19 @@ import type { DashboardDataset, StateInvestmentMeasure } from "../types/dashboar
 import type { CountyBenchmark } from "../regions/geographies";
 import { REGION_COUNTIES } from "../regions/geographies";
 import { REGIONAL_PROFILES, regionalPath } from "../regions/profiles";
+import { getMonthlyPayrollChange } from "../v3/format";
 import { formatStateValue, ordinal } from "../v3/state-investment";
 
 // Everything the homepage shows is derived here from the published datasets, so it stays current as the data refreshes.
 
-export type LabelSide = "l" | "r" | "t";
-export type HomeCounty = { fips: string; name: string; jobs: number; weeklyWage: number; change: number | null; lonLat: [number, number]; side: "l" | "r" };
+export type HomeCounty = { fips: string; name: string; jobs: number; weeklyWage: number; change: number | null };
 export type HomeRegion = {
   id: string;
   title: string;
   short: string;
   href: string;
   center: [number, number];
-  zoom: number;
-  radius: number;
-  label: LabelSide;
+  label: [number, number];
   counties: HomeCounty[];
   note: string;
 };
@@ -25,6 +23,7 @@ export type HomeFigure = { value: string; label: string; context: string; source
 export type HomeBar = { label: string; value: string; share: number };
 export type HomeLedgerRow = { id: string; label: string; period: string; value: string; rank: string; position: number; rankOf: number };
 export type HomeModel = {
+  lead: { period: string; verb: string; amount: string; detail: string };
   hero: HomeStat[];
   heroSources: Array<{ label: string; url: string }>;
   regions: HomeRegion[];
@@ -41,32 +40,22 @@ export type HomeModel = {
     source: { label: string; url: string } | null;
   } | null;
   launches: { count: number; year: string; line: string; extras: HomeFigure[]; source: HomeFigure["source"] } | null;
-  ports: { total: string; line: string; bars: HomeBar[]; aside: HomeFigure | null; source: HomeFigure["source"] } | null;
+  ports: { total: string; line: string; bars: HomeBar[]; aside: HomeFigure | null; sources: HomeFigure["source"][] } | null;
   migration: { value: string; line: string; bars: HomeBar[]; note: string; source: HomeFigure["source"] } | null;
   ledger: HomeLedgerRow[];
 };
 
-// Travel order: west to east across the north, then down the peninsula. Centers and zoom place the map camera;
-// radius (projected degrees) sets how far the highlight spreads.
-const REGION_ORDER: Array<{ id: string; short: string; center: [number, number]; zoom: number; radius: number; label: LabelSide }> = [
-  { id: "panhandle", short: "Panhandle", center: [-86.45, 30.52], zoom: 3.0, radius: 1.25, label: "r" },
-  { id: "north-central", short: "North Central", center: [-83.3, 30.05], zoom: 2.7, radius: 1.3, label: "l" },
-  { id: "northeast", short: "Northeast", center: [-81.55, 30.12], zoom: 3.6, radius: 0.7, label: "r" },
-  { id: "orlando-osceola", short: "Orlando", center: [-81.24, 28.3], zoom: 3.8, radius: 0.62, label: "t" },
-  { id: "space-coast", short: "Space Coast", center: [-80.72, 28.26], zoom: 3.8, radius: 0.55, label: "r" },
-  { id: "tampa-bay", short: "Tampa Bay", center: [-82.5, 28.02], zoom: 3.6, radius: 0.66, label: "l" },
-  { id: "southwest", short: "Southwest", center: [-81.72, 26.5], zoom: 3.3, radius: 0.8, label: "l" },
-  { id: "south-florida", short: "South Florida", center: [-80.47, 26.12], zoom: 3.1, radius: 0.8, label: "r" },
+// Anchors in longitude and latitude. Label positions use the 640 x 512 cartographic viewBox.
+const REGION_ORDER: Pick<HomeRegion, "id" | "short" | "center" | "label">[] = [
+  { id: "panhandle", short: "Panhandle", center: [-86.45, 30.52], label: [156, 21] },
+  { id: "north-central", short: "North Central", center: [-82.65, 29.9], label: [233, 157] },
+  { id: "northeast", short: "Northeast", center: [-81.65, 30.33], label: [474, 85] },
+  { id: "orlando-osceola", short: "Orlando", center: [-81.38, 28.54], label: [295, 213] },
+  { id: "space-coast", short: "Space Coast", center: [-80.68, 28.5], label: [488, 242] },
+  { id: "tampa-bay", short: "Tampa Bay", center: [-82.46, 27.95], label: [245, 281] },
+  { id: "southwest", short: "Southwest", center: [-81.8, 26.55], label: [294, 352] },
+  { id: "south-florida", short: "South Florida", center: [-80.3, 26.16], label: [488, 409] },
 ];
-
-// Approximate county centers for map pins (longitude, latitude); Pinellas labels to its Gulf side.
-const COUNTY_POINTS: Record<string, [number, number]> = {
-  "12033": [-87.34, 30.61], "12091": [-86.59, 30.66], "12005": [-85.63, 30.24], "12073": [-84.28, 30.46], "12001": [-82.36, 29.67],
-  "12031": [-81.66, 30.33], "12109": [-81.41, 29.91], "12095": [-81.32, 28.51], "12097": [-81.15, 28.06], "12009": [-80.73, 28.26],
-  "12057": [-82.35, 27.91], "12103": [-82.74, 27.9], "12101": [-82.45, 28.3], "12015": [-81.93, 26.9], "12071": [-81.86, 26.55],
-  "12021": [-81.4, 26.1], "12099": [-80.44, 26.65], "12011": [-80.45, 26.15], "12086": [-80.5, 25.61],
-};
-const LEFT_LABELS = new Set(["12103"]);
 
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 const int = (value: number) => Math.round(value).toLocaleString("en-US");
@@ -173,15 +162,13 @@ export function buildRegions(counties: CountyBenchmark[], data: DashboardDataset
     const profile = REGIONAL_PROFILES.find((item) => item.id === config.id);
     const members = (REGION_COUNTIES[config.id] ?? [])
       .map(({ fips }) => byFips.get(fips))
-      .filter((county): county is CountyBenchmark => Boolean(county && COUNTY_POINTS[county.fips]))
+      .filter((county): county is CountyBenchmark => Boolean(county))
       .map((county) => ({
         fips: county.fips,
         name: county.name,
         jobs: county.jobs,
         weeklyWage: county.weeklyWage,
         change: county.employmentChangePercent,
-        lonLat: COUNTY_POINTS[county.fips],
-        side: LEFT_LABELS.has(county.fips) ? ("l" as const) : ("r" as const),
       }));
     return { ...config, title: profile?.title ?? config.short, href: regionalPath(config.id, import.meta.env?.BASE_URL ?? "/"), counties: members, note: "" };
   });
@@ -200,7 +187,7 @@ export function buildRegions(counties: CountyBenchmark[], data: DashboardDataset
     if (distinctive) parts.push(distinctive);
     if (!parts.length && region.counties.length > 1) {
       const top = region.counties.reduce((a, b) => (b.weeklyWage > a.weeklyWage ? b : a));
-      parts.push(`${top.name} pays the region's highest average weekly wage, $${int(top.weeklyWage)}.`);
+      parts.push(`${top.name} has the highest weekly wage among this region's benchmark counties, $${int(top.weeklyWage)}.`);
     } else if (!parts.length && region.counties.length === 1) {
       parts.push(`${region.counties[0].name} pays $${int(region.counties[0].weeklyWage)} a week on average.`);
     }
@@ -214,7 +201,7 @@ function climbModel(data: DashboardDataset): HomeModel["climb"] {
   const florida = history?.states.find((row) => row.state === "Florida");
   if (!history || !florida || history.years.length < 2) return null;
   const last = history.years.length - 1;
-  const below = florida.perMillion[last] < history.medianPerMillion[last];
+  const difference = florida.perMillion[last] - history.medianPerMillion[last];
   const sources = new Map(data.competition.sources.map((source) => [source.id, source]));
   const source = sources.get(`si_site_selection_${history.years[last]}`) ?? null;
   return {
@@ -227,7 +214,7 @@ function climbModel(data: DashboardDataset): HomeModel["climb"] {
     body:
       `Site Selection counts every new or expanded facility that clears its threshold. Florida's count went from ${int(florida.projects[0])} to ` +
       `${int(florida.projects[last])}, ${ordinal(florida.rankProjects[last])} in the nation in ${history.years[last]}. Per resident, it sits ` +
-      `${below ? "below" : "above"} the 50-state median.`,
+      `${difference < 0 ? "below" : difference > 0 ? "above" : "at"} the 50-state median.`,
     source: source ? { label: "Site Selection Governor's Cups", url: source.url } : null,
   };
 }
@@ -262,12 +249,12 @@ function portsModel(data: DashboardDataset): HomeModel["ports"] {
   const share = stats.find((item) => /share/i.test(item.label));
   return {
     total: `${(total / 1e6).toFixed(2)}M`,
-    line: `containers, in twenty-foot equivalent units, through ${names.join(" and ")}${fy ? ` in fiscal ${fy}` : ""}.${preliminary.length ? ` ${preliminary.join(" and ")} figure is preliminary.` : ""}`,
+    line: `twenty-foot equivalent units through ${names.join(" and ")}${fy ? ` in fiscal ${fy}` : ""}.${preliminary.length ? ` ${preliminary.join(" and ")} figure is preliminary.` : ""}`,
     bars: flows
       .map((_, index) => ({ label: names[index], value: `${int(nums[index])} TEUs`, share: nums[index] / max }))
       .sort((a, b) => b.share - a.share),
     aside: share ? figure(share) : null,
-    source: flows[0].source ?? null,
+    sources: flows.map((flow) => flow.source ?? null),
   };
 }
 
@@ -275,13 +262,14 @@ function migrationModel(data: DashboardDataset): HomeModel["migration"] {
   const stats = distinctiveStats(data, "snowbirdIndex");
   const hourly = stats.find((item) => /^net income migration$/i.test(item.label));
   if (!hourly) return null;
+  const period = hourly.context?.match(/in (\d{4}-\d{2})/)?.[1];
   const counties = stats.filter((item) => /\bnet income migration$/i.test(item.label) && item !== hourly);
   const values = counties.map((item) => parseScaled(item.value));
   const max = Math.max(...values.map((value) => value ?? 0), 1);
   const year = counties[0]?.context?.match(/\b(20\d\d)\b/)?.[1];
   return {
     value: hourly.value.replace(/\s*\/\s*hr$/i, ""),
-    line: `${/\/\s*hr$/i.test(hourly.value) ? "an hour " : ""}in net income migration, the income of people moving to Florida minus those leaving, from IRS data expressed per hour by the Florida Scorecard.`,
+    line: `${/\/\s*hr$/i.test(hourly.value) ? "an hour " : ""}in net income migration${period ? " in " + period : ""}. This is the income people brought to Florida less the income of those who left.`,
     bars: counties
       .map((item, index) => ({ label: item.label.replace(/\s*net income migration$/i, " County"), value: item.value, share: (values[index] ?? 0) / max }))
       .filter((bar) => bar.share > 0),
@@ -309,12 +297,32 @@ export function buildHomeModel(data: DashboardDataset, regional: { counties: Cou
   const { stats, sources } = heroStats(data);
   const regions = buildRegions(regional.counties, data);
   const month = regional.employmentMonth;
+  const { nonfarmPayrolls: payrolls, unemploymentRate: rate } = data.metrics;
+  const delta = payrolls.deltas.oneYear;
+  const date = monthYear(payrolls.latest.date);
+  const change = delta?.baseDate ? Math.round(delta.absolute * 1000) : 0;
+  const period = change && delta ? `${monthYear(delta.baseDate)} to ${date}` : date;
+  const monthly = getMonthlyPayrollChange(data);
+  const prior = payrolls.series.at(-2);
+  const lastMonth = new Date(payrolls.latest.date);
+  lastMonth.setUTCMonth(lastMonth.getUTCMonth() - 1);
+  const hasMonth = prior?.date === lastMonth.toISOString().slice(0, 10) && payrolls.series.at(-1)?.date === payrolls.latest.date;
+  const detail = change > 0 && hasMonth && monthly > 0 && monthly < change
+    ? `${date.split(" ")[0]} accounted for ${int(monthly)} of those jobs. `
+    : change ? `Nonfarm payrolls totaled ${stats[0].value} in ${date}. ` : "";
+
   return {
+    lead: {
+      period,
+      verb: change > 0 ? "added" : change < 0 ? "lost" : "had",
+      amount: change ? int(Math.abs(change)) : stats[0].value,
+      detail: detail + `Unemployment was ${stats[1].value}${rate.latest.date !== payrolls.latest.date || !change ? " in " + monthYear(rate.latest.date) : ""}.`,
+    },
     hero: stats,
     heroSources: sources,
     regions,
     countyCount: regions.reduce((sum, region) => sum + region.counties.length, 0),
-    countyPeriod: `Jobs in ${monthYear(month)} and change from a year earlier; average weekly wage, ${regional.period.replace(/^Q(\d) (\d{4})$/, (_, q: string, y: string) => `${["first", "second", "third", "fourth"][Number(q) - 1]} quarter ${y}`)}.`,
+    countyPeriod: `Jobs in ${monthYear(month)} and change from a year earlier. Average weekly wage for the ${regional.period.replace(/^Q(\d) (\d{4})$/, (_, q: string, y: string) => `${["first", "second", "third", "fourth"][Number(q) - 1]} quarter of ${y}`)}.`,
     climb: climbModel(data),
     launches: launchesModel(data),
     ports: portsModel(data),

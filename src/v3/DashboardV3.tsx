@@ -10,11 +10,10 @@ import {
   isInnovationMetricId,
 } from "../lib/dashboard";
 import { trackDashboardView } from "../lib/analytics";
-import { sectionForTab, type CompetitionViewId, type V3TabId } from "./constants";
+import { sectionForTab, SECTION_TABS, type CompetitionViewId, type V3TabId } from "./constants";
 import { SiteNav } from "../components/SiteNav";
 import { isCompetitionViewId, isV3TabId, readSearchParam } from "./url";
 import { SourceFooter, TabNav } from "./primitives";
-import { BrandMark } from "./BrandMark";
 import { SignupForm } from "../components/SignupForm";
 import { BriefTab } from "./BriefTab";
 import { LensTab } from "./LensTab";
@@ -217,41 +216,23 @@ function DashboardV3() {
   return (
     <><SiteNav active={sectionForTab(activeTab)} /><main className="v3-root" id="v3-main">
       <div className="v3-shell">
-        <div className="v3-masthead">
-          <div>
-            <div className="v3-brand">
-              <BrandMark metric={data.metrics.nonfarmPayrolls} />
-              <p className="v3-wordmark">
-                FLORIDA<span>NOMICS</span>
-              </p>
-            </div>
-            <h1>Florida's economy, by the numbers and across its regions.</h1>
-          </div>
-          <div className="v3-freshness">
-            {isReturningWithUpdate ? (
-              <span className="v3-fresh-pill">Updated since your last visit</span>
-            ) : null}
-            <span>Data updated</span>
-            <strong>{formatDateLabel(data.generatedAt)}</strong>
-            <small>Latest official labor period: {data.asOfLaborMarket} | Population vintage: {data.asOfPopulation}</small>
-            <a className="v3-briefing-link" href="?view=briefing">
-              Open the briefing
-            </a>
-            <a className="v3-briefing-link" href="?view=atlas">Explore Florida atlas</a>
-            <label className="v3-region-select">
-              <span className="v3-visually-hidden">Focus region</span>
-              <select value={region} onChange={(event) => setRegion(event.target.value as typeof region)}>
-                {REGION_OPTIONS.map((option) => (
-                  <option key={option.id} value={option.id}>
-                    {option.label}
-                  </option>
-                ))}
-              </select>
-            </label>
-          </div>
-        </div>
-
         <TabNav activeTab={activeTab} onChange={setActiveTab} />
+        {!(["brief", "policy", "evidence", "capex", "ecosystem"].includes(activeTab)) && (
+          <h1 className="v3-visually-hidden">{SECTION_TABS[sectionForTab(activeTab)].find((tab) => tab.id === activeTab)?.label}</h1>
+        )}
+        {(activeTab === "brief" || activeTab === "scorecard") && (
+          <div className="v3-dates">
+            <span>Labor · {data.asOfLaborMarket} &nbsp; / &nbsp; Population · {data.asOfPopulation}</span>
+            {isReturningWithUpdate && <span className="v3-fresh-pill">Updated since your last visit</span>}
+            {activeTab === "brief" && (
+              <label className="v3-region-select">Local alerts&ensp;
+                <select value={region} onChange={(event) => setRegion(event.target.value as typeof region)}>
+                  {REGION_OPTIONS.map((option) => <option key={option.id} value={option.id}>{option.label}</option>)}
+                </select>
+              </label>
+            )}
+          </div>
+        )}
 
         <Suspense
           fallback={
@@ -310,6 +291,7 @@ function DashboardV3() {
         </Suspense>
 
         <SignupForm source={`dashboard:${activeTab}`} />
+        <p className="v3-dates">Statewide dataset updated {formatDateLabel(data.generatedAt)}</p>
         <SourceFooter dataset={data} compact={activeTab !== "evidence"} />
       </div>
     </main></>

@@ -91,27 +91,6 @@ export function CapExReadinessTab() {
 
   return (
     <div className="v3-capex-root">
-      <div className="v3-capex-masthead">
-        <div className="v3-capex-meta">
-          <span>
-            <strong>Published:</strong> {CAPEX_METADATA.publishedOn}
-          </span>
-          <span className="v3-capex-dot" aria-hidden="true">
-            &middot;
-          </span>
-          <span>
-            <strong>Indicator years:</strong> {CAPEX_METADATA.indicatorYears}
-          </span>
-          <span className="v3-capex-dot" aria-hidden="true">
-            &middot;
-          </span>
-          <span>
-            <strong>Mode:</strong> {CAPEX_METADATA.mode}
-          </span>
-        </div>
-        <div className="v3-capex-disclosure">Disclosure: {CAPEX_METADATA.disclosure}</div>
-      </div>
-
       <section className="v3-capex-hero" aria-label="CapEx and Megasite Readiness overview">
         <div>
           <p className="v3-capex-eyebrow">
@@ -121,15 +100,12 @@ export function CapExReadinessTab() {
             </span>
             <span className="v3-capex-muted">FLORIDA AND FIVE COMPETITOR STATES</span>
           </p>
-          <h2 className="v3-capex-h1">
-            Florida leads the nation in new businesses and incoming wealth.{" "}
-            <span className="v3-capex-sun">Billion-dollar plants are the gap.</span>
-          </h2>
+          <h1 className="v3-capex-h1">
+            How does Florida compete for <span className="v3-capex-sun">billion-dollar plants?</span>
+          </h1>
           <p className="v3-capex-lead">
-            Site selectors cut states from the list before they visit. This page compares Florida
-            with five competitor states on what they check first: sites and power, workers, taxes
-            and costs, how fast the state moves, and public infrastructure. Every number links to
-            its public source.
+            Compare Florida with five competing states on industrial sites, power, labor, taxes, and permitting.
+            The project count includes announcements. Check the status of each site in the inventory.
           </p>
           <div className="v3-capex-leads" aria-label="Where Florida leads">
             {CAPEX_LEADS.map((item) => (
@@ -165,7 +141,7 @@ export function CapExReadinessTab() {
               <a href={csvHref} target="_blank" rel="noopener noreferrer">
                 Floridanomics inventory CSV
               </a>
-              ; statuses checked Sept. 26 and Nov. 12, 2026).
+              ). Statuses checked Sept. 26 and Nov. 12, 2026.
             </p>
             <p className="v3-capex-outcome-caveat">
               Includes 3 non-data-center builds (SpaceX, Williams International, J&amp;J Vision)
@@ -186,6 +162,11 @@ export function CapExReadinessTab() {
           </div>
         </aside>
       </section>
+
+      <div className="v3-capex-masthead">
+        <span>Published {CAPEX_METADATA.publishedOn} · {CAPEX_METADATA.indicatorYears}</span>
+        <span className="v3-capex-disclosure">{CAPEX_METADATA.disclosure}</span>
+      </div>
 
       <div className="v3-capex-how">
         <p>
