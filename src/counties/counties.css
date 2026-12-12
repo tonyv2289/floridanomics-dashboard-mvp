@@ -137,6 +137,10 @@
   cursor: default;
   color: #241306;
 }
+.cx .cx-more,
+.cx .cx-jump {
+  display: none;
+}
 .cx-examples {
   display: flex;
   flex-wrap: wrap;
@@ -201,23 +205,55 @@
   color: var(--sun);
   font-size: clamp(1rem, 1.55vw, 1.3rem);
 }
-.cx-key div {
+.cx-plot {
+  position: relative;
+}
+.cx-layers {
   display: flex;
-  align-items: center;
-  gap: 2px;
-  font-size: 0.69rem;
-  margin-top: 0.7rem;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin: 0 0 16px;
+}
+.cx-layers button {
+  flex: 1 0 auto;
+  font-size: 0.82rem;
+  background: #0c1b2b;
+  padding: 8px;
+  border-radius: 4px;
+  border: 1px solid #2b455d;
+  color: #cae0f2;
+}
+.cx-layers button[aria-pressed="true"] {
+  color: var(--sun);
+  border-color: var(--sun);
+  background: #281e1a;
+}
+.cx-scale {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 3px;
+  font-size: 0.75rem;
   color: var(--dim);
+  margin: 12px 0;
 }
-.cx-key i {
-  width: clamp(12px, 1.5vw, 24px);
-  height: 8px;
+.cx-scale i {
+  display: block;
+  height: 6px;
+  margin-bottom: 4px;
 }
-.cx-key i:first-child {
-  margin-left: 4px;
+.cx-scale span:last-child {
+  text-align: right;
 }
-.cx-key i:last-child {
-  margin-right: 4px;
+.cx-map .cx-map-note {
+  font-size: 0.86rem;
+  color: #c1d4e6;
+  text-wrap: pretty;
+}
+.cx-map-note b {
+  color: var(--text);
+}
+.cx-map-note a {
+  white-space: nowrap;
 }
 .cx-section,
 .cx footer {
@@ -403,6 +439,11 @@
   flex-wrap: wrap;
   margin-top: 28px;
 }
+.cx-profile .cx-kpis {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px 8px;
+}
 .cx-kpis span {
   font-size: 0.85rem;
   color: #b8ccdd;
@@ -484,6 +525,16 @@
   .cx form button {
     padding: 10px 12px;
   }
+  .cx .cx-more,
+  .cx .cx-jump {
+    display: inline-block;
+    color: var(--sun);
+    font-size: 0.85rem;
+    white-space: nowrap;
+  }
+  .cx-examples[data-expanded="false"] button:nth-child(n + 3) {
+    display: none;
+  }
   .cx-examples {
     gap: 6px;
   }
@@ -540,14 +591,30 @@
   .cx-key a {
     font-size: 1rem;
   }
-  .cx-key div {
-    font-size: 0.62rem;
+  .cx-layers button {
+    padding: 10px 4px;
+    font-size: 0.72rem;
+  }
+  .cx-layers {
+    gap: 3px;
+  }
+  .cx-key span,
+  .cx-scale {
+    font-size: 0.69rem;
+  }
+  .cx-map .cx-map-note {
+    font-size: 0.79rem;
   }
   .cx-key {
     bottom: 12%;
   }
   .cx-answer {
     padding-left: 10px;
+  }
+}
+@media (max-width: 380px) {
+  .cx-profile .cx-kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 @media print {

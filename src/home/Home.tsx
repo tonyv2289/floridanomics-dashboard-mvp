@@ -228,9 +228,9 @@ export default function Home() {
         <DecisionTools />
       </div>
 
-      <a className="home-ask" href={to("counties/")}>
+      <a className="home-ask" href={to("counties/#county-map")}>
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7" /><path d="m15.5 15.5 6 6" /></svg>
-        <span><strong>Ask Floridanomics</strong> Compare jobs, pay, housing, and migration across all 67 counties.</span>
+        <span><strong>Ask Floridanomics</strong> Map GDP, real growth, income, and jobs across all 67 counties.</span>
         <span aria-hidden="true">→</span>
       </a>
 

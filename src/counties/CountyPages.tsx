@@ -38,11 +38,22 @@ function Sources({ metric }: { metric: Key }) {
         </>
       )}
       <p>{spec.note}</p>
+      {metric === "wageGrowth" && current.period === "Q2 2026" && (
+        <p>
+          Brevard’s weekly wage rose 12.1% in this file. The{" "}
+          <a href="https://www.bls.gov/regions/southeast/news-release/2026/countyemploymentandwages_florida_20261209.htm">
+            BLS release
+          </a>{" "}
+          reports 10.8% after adjustments for county reclassifications.
+        </p>
+      )}
     </div>
   );
 }
 function TableValue({ metric, n }: { metric: Key; n: number | null }) {
-  return <td title={metric === "value" ? format(metric, n) : undefined}>{shortValue(metric, n)}</td>;
+  return (
+    <td title={metric === "value" || metric === "gdp" ? format(metric, n) : undefined}>{shortValue(metric, n)}</td>
+  );
 }
 function MetricSelect({ metric, onChange }: { metric: Key; onChange: (metric: Key) => void }) {
   return (
@@ -74,6 +85,8 @@ function Csv({ rows }: { rows: County[] }) {
 }
 
 const examples = [
+  "Where did real GDP grow fastest?",
+  "Compare Miami-Dade and Broward GDP",
   "Who has the fastest job growth?",
   "Who added the most jobs?",
   "Compare Orange and Hillsborough wages",
@@ -82,6 +95,7 @@ const examples = [
 ];
 function Ask({ base, onMetric }: { base: string; onMetric: (k: Key, asc: boolean) => void }) {
   const [input, setInput] = React.useState("");
+  const [expanded, setExpanded] = React.useState(false);
   const [query, setQuery] = React.useState("");
   const { data, status } = useDashboardData(!!query);
   const answer = query ? ask(query, data) : null;
@@ -96,7 +110,12 @@ function Ask({ base, onMetric }: { base: string; onMetric: (k: Key, asc: boolean
     <section aria-labelledby="ask-title" className="cx-ask" id="ask">
       <p className="cx-eyebrow">Florida data • 67 counties</p>
       <h1 id="ask-title">Ask Floridanomics</h1>
-      <p>Compare two counties, rank all 67, or check a statewide number.</p>
+      <p>
+        Compare two counties, rank all 67, or check a statewide number.{" "}
+        <a className="cx-jump" href="#county-map">
+          View map ↓
+        </a>
+      </p>
       <form
         onSubmit={(e) => {
           e.preventDefault();
@@ -111,20 +130,23 @@ function Ask({ base, onMetric }: { base: string; onMetric: (k: Key, asc: boolean
           autoComplete="off"
           maxLength={180}
           aria-label="Ask a question about Florida data"
-          placeholder="Which county pays the most?"
+          placeholder="Who has the largest GDP?"
           required
         />
         <button type="submit" disabled={!input.trim()}>
           Ask ↗
         </button>
       </form>
-      <div className="cx-examples">
+      <div className="cx-examples" data-expanded={expanded}>
         {examples.map((q) => (
           <button key={q} onClick={() => submit(q)}>
             {q}
           </button>
         ))}
       </div>
+      <button className="cx-more" aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>
+        {expanded ? "Fewer examples ↑" : "More examples ↓"}
+      </button>
       {query && (
         <div className="cx-answer" aria-live="polite">
           <div className="cx-line">
@@ -146,14 +168,16 @@ function Ask({ base, onMetric }: { base: string; onMetric: (k: Key, asc: boolean
                   {places.length === 2 && (
                     <a
                       className="cx-back"
-                      href={countyUrl(base, places[0]) + "?compare=" + places[1].fips + "#compare"}
+                      href={
+                        countyUrl(base, places[0]) + "?metric=" + key + "&compare=" + places[1].fips + "#compare"
+                      }
                     >
                       Compare all measures →
                     </a>
                   )}
                   <div className="cx-list">
                     {places.map((c) => (
-                      <a key={c.fips} href={countyUrl(base, c)}>
+                      <a key={c.fips} href={countyUrl(base, c) + "?metric=" + key}>
                         {c.name} ↗
                       </a>
                     ))}
@@ -178,8 +202,8 @@ function Ask({ base, onMetric }: { base: string; onMetric: (k: Key, asc: boolean
               {status === "error"
                 ? "The statewide dataset is unavailable. "
                 : "I can’t verify that from these tables. "}
-              Try a county’s payroll jobs, wages, migration, housing, permits, or bridges. For other questions,{" "}
-              <a href={base + "?view=dashboard&tab=evidence"}>see the source guide</a>.
+              Try county GDP, real growth, income per capita, unemployment, jobs, or weekly wages. For other
+              questions, <a href={base + "?view=dashboard&tab=evidence"}>see the source guide</a>.
             </p>
           )}
         </div>
@@ -189,7 +213,7 @@ function Ask({ base, onMetric }: { base: string; onMetric: (k: Key, asc: boolean
   );
 }
 
-export function Directory({ base, initial = "growth" }: { base: string; initial?: Key }) {
+export function Directory({ base, initial = "gdp" }: { base: string; initial?: Key }) {
   const [metric, setMetric] = React.useState<Key>(initial);
   const [ascending, setAscending] = React.useState(false);
   const [filter, setFilter] = React.useState("");
@@ -209,7 +233,15 @@ export function Directory({ base, initial = "growth" }: { base: string; initial?
             setFilter("");
           }}
         />
-        <CountyMap metric={metric} base={base} />
+        <CountyMap
+          metric={metric}
+          base={base}
+          onChange={(key) => {
+            setMetric(key);
+            setFilter("");
+            setAscending(false);
+          }}
+        />
       </div>
       <section aria-labelledby="cx-title" className="cx-section">
         <div className="cx-line">
@@ -240,7 +272,7 @@ export function Directory({ base, initial = "growth" }: { base: string; initial?
               <th scope="col">Rank</th>
               <th scope="col">County</th>
               <th scope="col">{metrics[metric].label}</th>
-              <th scope="col">Year earlier</th>
+              <th scope="col">{metric === "unemployment" ? "Prior month" : "Year earlier"}</th>
             </tr>
           </thead>
           <tbody>
@@ -248,7 +280,7 @@ export function Directory({ base, initial = "growth" }: { base: string; initial?
               <tr key={c.fips}>
                 <td>{rank(c, metric) ?? "N/A"}</td>
                 <th scope="row">
-                  <a href={countyUrl(base, c)}>{c.name} ↗</a>
+                  <a href={countyUrl(base, c) + (metric === "gdp" ? "" : "?metric=" + metric)}>{c.name} ↗</a>
                 </th>
                 <TableValue metric={metric} n={value(c, metric)} />
                 <TableValue metric={metric} n={value(c, metric, quarterly(metric) ? 4 : 1)} />
@@ -264,8 +296,9 @@ export function Directory({ base, initial = "growth" }: { base: string; initial?
       </section>
       <footer>
         County boundaries from the U.S. Census Bureau via{" "}
-        <a href="https://github.com/topojson/us-atlas">US Atlas</a>. Map colors divide ranked observations into
-        five groups. <a href={base + "?view=dashboard&tab=evidence"}>Sources and corrections →</a>
+        <a href="https://github.com/topojson/us-atlas">US Atlas</a>. GDP and real growth use fixed thresholds.
+        Other map layers group counties by rank. Orange outlines the selected county.{" "}
+        <a href={base + "?view=dashboard&tab=evidence"}>Sources and corrections →</a>
       </footer>
     </main>
   );
@@ -293,8 +326,18 @@ function ProfileRead({ c }: { c: County }) {
   );
 }
 
-export function Profile({ c, base, compare }: { c: County; base: string; compare?: County }) {
-  const [metric, setMetric] = React.useState<Key>("jobs");
+export function Profile({
+  c,
+  base,
+  compare,
+  initial = "gdp",
+}: {
+  c: County;
+  base: string;
+  compare?: County;
+  initial?: Key;
+}) {
+  const [metric, setMetric] = React.useState<Key>(initial);
   const [peer, setPeer] = React.useState(compare?.fips ?? "");
   const project = projects[c.name];
   const other = counties.find((r) => r.fips === peer);
@@ -307,16 +350,16 @@ export function Profile({ c, base, compare }: { c: County; base: string; compare
     <main id="county-main" className="cx home-wrap">
       <div className="cx-hero cx-profile">
         <section>
-          <a className="cx-back" href={countyUrl(base)}>
+          <a className="cx-back" href={countyUrl(base) + (metric === "gdp" ? "" : "?metric=" + metric)}>
             ← All 67 counties
           </a>
           <h1>{c.name} County</h1>
           <ProfileRead c={c} />
           <div className="cx-kpis">
-            {(["population", "migration", "units"] as Key[]).map((k) => (
+            {(["gdp", "realGrowth", "income", "population", "migration", "unemployment"] as Key[]).map((k) => (
               <div key={k}>
                 <span>{metrics[k].label}</span>
-                <strong>{format(k, value(c, k))}</strong>
+                <strong title={format(k, value(c, k))}>{shortValue(k, value(c, k))}</strong>
                 <small>{k === "migration" ? "Year to July 2025" : metrics[k].period}</small>
               </div>
             ))}
@@ -327,7 +370,7 @@ export function Profile({ c, base, compare }: { c: County; base: string; compare
             <Csv rows={[c]} />
           </div>
         </section>
-        <CountyMap base={base} selected={c} metric={metric} />
+        <CountyMap base={base} selected={c} metric={metric} onChange={setMetric} />
       </div>
       <section className="cx-section" id="compare">
         <div className="cx-line">
@@ -403,8 +446,18 @@ export function Profile({ c, base, compare }: { c: County; base: string; compare
             <div className="cx-kpis">
               {[0, ...(quarterlyData ? [1] : []), prior].map((i) => (
                 <div key={i}>
-                  <span>{i === 0 ? "Latest" : i === prior ? "Year earlier" : "Prior quarter"}</span>
-                  <strong>{format(metric, value(c, metric, i))}</strong>
+                  <span>
+                    {i === 0
+                      ? "Latest"
+                      : metric === "unemployment"
+                        ? "Prior month"
+                        : i === prior
+                          ? "Year earlier"
+                          : "Prior quarter"}
+                  </span>
+                  <strong title={format(metric, value(c, metric, i))}>
+                    {shortValue(metric, value(c, metric, i))}
+                  </strong>
                   <small>{dates[i]}</small>
                 </div>
               ))}
@@ -412,8 +465,9 @@ export function Profile({ c, base, compare }: { c: County; base: string; compare
             <Sources metric={metric} />
             {quarterlyData && (
               <p className="cx-caption">
-                County jobs and pay are unadjusted. Compare the same quarter across years to account for
-                seasonality.
+                County jobs and pay are unadjusted. Compare the same quarter across years to reduce seasonal
+                effects. Changes in employer reporting can also move these numbers.{" "}
+                <a href="https://www.bls.gov/cew/questions-and-answers.htm">BLS methods ↗</a>
               </p>
             )}
             <a className="cx-back" href={countyUrl(base) + "?metric=" + metric}>
@@ -448,10 +502,15 @@ export function Profile({ c, base, compare }: { c: County; base: string; compare
       <footer>
         <h2>Data and methods</h2>
         <p>
-          Jobs count covered positions by place of work. Wage and permit indices use Florida as 100. Permit values
-          measure authorized private residential construction. County totals do not establish investment delivered.
+          GDP measures production where it occurs. Real growth accounts for inflation. Personal income and
+          unemployment describe residents. County and state unemployment here are unadjusted. Jobs count covered
+          positions by place of work. Wage and permit indices use Florida as 100. Permit values measure authorized
+          private residential construction. County totals do not establish investment delivered.
         </p>
         <div className="cx-list">
+          <a href={metrics.gdp.url}>BEA county GDP ↗</a>
+          <a href={metrics.income.url}>BEA income ↗</a>
+          <a href={metrics.unemployment.url}>FloridaCommerce unemployment ↗</a>
           <a href={current.sourceUrl}>BLS jobs and wages ↗</a>
           <a href={annual.sources.population}>Population and migration ↗</a>
           <a href={annual.sources.housing}>Housing ↗</a>

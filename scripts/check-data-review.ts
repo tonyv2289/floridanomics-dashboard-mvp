@@ -12,6 +12,10 @@ const baseline = <T,>(file: string): T => JSON.parse(execFileSync("git", ["show"
 const data = await load<DashboardDataset>("public/data/florida-economy.json");
 const regions = await load<RegionalEconomy>("public/data/regional-economy.json");
 const calendar = await load<ReleaseCalendar>("public/data/release-calendar.json");
+const countyFile = "public/data/county-economy.json";
+const projectionFile = "public/data/florida-projections.json";
+const county = await load<{ labor: { date: string }[]; annual: { year: string }[] }>(countyFile);
+const projections = await load<{ baseYear: number }>(projectionFile);
 const now = new Date();
 
 // Observation dates and content remain significant. Only retrieval/build stamps are ignored.
@@ -21,6 +25,8 @@ function semantic(value: unknown): string {
 
 const changes: string[] = [];
 const committed = baseline<DashboardDataset>("public/data/florida-economy.json");
+const localChanged = semantic(baseline(countyFile)) !== semantic(county) || semantic(baseline(projectionFile)) !== semantic(projections);
+if (localChanged) changes.push("County output, income, unemployment, or state projections changed. Check the source periods and notes.");
 const economicChanged = semantic(committed) !== semantic(data);
 if (economicChanged) changes.push("The economic dataset has new observations, revisions or source changes awaiting review.");
 let committedRegions = regions;
@@ -35,8 +41,16 @@ let committedCalendar = calendar;
 try { committedCalendar = baseline<ReleaseCalendar>("public/data/release-calendar.json"); } catch { /* First implementation. */ }
 const calendarChanged = semantic(committedCalendar) !== semantic(calendar);
 if (calendarChanged) changes.push("The official release schedule changed; review the new dates before publishing the calendar.");
-if (process.env.GITHUB_OUTPUT) await appendFile(process.env.GITHUB_OUTPUT, `has_updates=${economicChanged || regionalChanged || calendarChanged}\n`);
+if (process.env.GITHUB_OUTPUT) await appendFile(process.env.GITHUB_OUTPUT, `has_updates=${economicChanged || regionalChanged || calendarChanged || localChanged}\n`);
 const findings = assessFreshness(committed, committedRegions, calendar, now);
+const countyMonth = county.labor[0].date.slice(0, 7);
+if (countyMonth < data.metrics.unemploymentRate.latest.date.slice(0, 7) || findings.some((item) => item.id === "state-labor")) {
+  changes.push(`County unemployment is through ${countyMonth}. Review FloridaCommerce LAUS with the new state release before publishing.`);
+}
+// Annual review reminders, not assumed publication dates.
+const annualReview = now.getUTCMonth() === 11 ? now.getUTCFullYear() : now.getUTCFullYear() - 1;
+if (Number(county.annual[0].year) < annualReview - 1) changes.push("Check BEA for the new county GDP and personal income vintage.");
+if (projections.baseYear < annualReview) changes.push("Check FloridaCommerce for a new statewide occupational projection workbook.");
 const errors = (process.env.REFRESH_FAILURES ?? "").split(",").filter(Boolean);
 for (const error of errors) changes.push(`The ${error} check failed. The retained file is not a newly verified observation.`);
 if ((now.getTime() - new Date(TJ_READ.publishedAt).getTime()) / 86400000 > 45) changes.push("TJ’s Read is more than 45 days old. Review the column separately; do not automatically rewrite or redate it.");

@@ -22,7 +22,9 @@ export default function CountyRoute() {
       (selected ? selected.name + " County" : path ? "County not found" : "Ask Floridanomics") +
       " | Floridanomics";
   }, [selected, path]);
-  if (selected) return <Profile key={peer} base={base} c={selected} compare={compare} />;
+  const initial = keys.find((k) => k === params.get("metric"));
+  if (selected)
+    return <Profile key={peer + "/" + initial} initial={initial} base={base} c={selected} compare={compare} />;
   if (path)
     return (
       <main id="county-main" className="cx home-wrap">
@@ -30,6 +32,5 @@ export default function CountyRoute() {
         <a href={countyUrl(base)}>Browse all counties</a>
       </main>
     );
-  const measure = params.get("metric");
-  return <Directory key={measure} base={base} initial={keys.find((k) => k === measure)} />;
+  return <Directory key={initial} base={base} initial={initial} />;
 }

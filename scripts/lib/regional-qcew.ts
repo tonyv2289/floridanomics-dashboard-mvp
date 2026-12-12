@@ -30,7 +30,10 @@ export function buildCountyBenchmarks(csv: string, year: number, quarter: number
     const change = row.oty_disclosure_code?.trim() || !row.oty_month3_emplvl_pct_chg?.trim() ? null : Number(row.oty_month3_emplvl_pct_chg);
     const rawCount = row.oty_month3_emplvl_chg?.trim();
     const count = !row.oty_disclosure_code?.trim() && rawCount ? Number(rawCount) : null;
-    return { ...county, ...(roster ? { annualJobChange: Number.isInteger(count) ? count : null } : {}), jobs, weeklyWage, employmentChangePercent: change !== null && Number.isFinite(change) ? change : null };
+    const wageChange = row.oty_disclosure_code?.trim() || !row.oty_avg_wkly_wage_pct_chg?.trim()
+      ? null : Number(row.oty_avg_wkly_wage_pct_chg);
+    if (wageChange !== null && !Number.isFinite(wageChange)) throw Error("Invalid QCEW wage change");
+    return { ...county, ...(roster ? { wageChangePercent: wageChange, annualJobChange: Number.isInteger(count) ? count : null } : {}), jobs, weeklyWage, employmentChangePercent: change !== null && Number.isFinite(change) ? change : null };
   });
   return {
     period: `Q${quarter} ${year}`,

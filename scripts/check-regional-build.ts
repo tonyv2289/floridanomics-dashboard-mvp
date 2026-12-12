@@ -21,7 +21,7 @@ for (const profile of REGIONAL_PROFILES) {
   assert((html.match(/aria-current="page"/g) ?? []).length === 1, `${profile.id}: navigation selection`);
   pages.push(html);
 }
-const { counties, countyUrl, current, slug } = await import("../src/counties/facts");
+const { counties, countyUrl, current, metrics, shortValue, value, slug } = await import("../src/counties/facts");
 const sitemap = await readFile("dist/sitemap.xml","utf8");
 assert.equal(new Set(counties.map(slug)).size,67);
 for(const county of [undefined,...counties]) {
@@ -29,7 +29,13 @@ for(const county of [undefined,...counties]) {
   const url="https://www.floridanomics.com"+countyUrl("/",county);
   assert(html.includes('rel="canonical" href="'+url+'"') && sitemap.includes("<loc>"+url+"</loc>"), url);
   assert(html.includes('id="county-main"') && html.includes(county?county.name+" County":"Ask Floridanomics"), url);
-  if(county) assert(html.includes(current.period) && html.includes(current.sourceUrl), url);
+  assert(html.includes('id="county-map"') && html.includes(metrics.gdp.url), url);
+  if(county) {
+    assert(html.includes(current.period) && html.includes(current.sourceUrl), url);
+    for(const k of ["gdp", "realGrowth", "income", "unemployment"] as const) {
+      assert(html.includes(shortValue(k,value(county,k))) && html.includes(metrics[k].period) && html.includes(metrics[k].url), url+" "+k);
+    }
+  }
   pages.push(html);
 }
 const assets = new Set<string>();

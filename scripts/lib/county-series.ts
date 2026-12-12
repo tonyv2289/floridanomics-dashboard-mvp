@@ -9,9 +9,9 @@ export function payrollQuarter(csv: string, year: number, quarter: number, retri
   return {
     ...meta,
     rows: Object.fromEntries(
-      counties.map(({ fips, jobs, weeklyWage, employmentChangePercent, annualJobChange }) => [
+      counties.map(({ fips, jobs, weeklyWage, employmentChangePercent, wageChangePercent, annualJobChange }) => [
         fips,
-        { jobs, wage: weeklyWage, growth: employmentChangePercent, added: annualJobChange ?? null },
+        { jobs, wage: weeklyWage, wageGrowth: wageChangePercent ?? null, growth: employmentChangePercent, added: annualJobChange ?? null },
       ]),
     ),
   };

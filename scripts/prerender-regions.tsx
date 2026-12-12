@@ -28,7 +28,7 @@ for (const profile of REGIONAL_PROFILES) {
 console.log(`Pre-rendered ${REGIONAL_PROFILES.length} shareable regional pages with individual metadata and source-linked content.`);
 
 const { Directory, Profile } = await import("../src/counties/CountyPages");
-const { counties, countyUrl, current, jobMonth, slug } = await import("../src/counties/facts");
+const { counties, countyUrl, current, jobMonth, metrics, slug } = await import("../src/counties/facts");
 const countyStyles = manifest["src/counties/CountyRoute.tsx"]?.css;
 if(!countyStyles?.length) throw Error("Missing county page stylesheet");
 const sitemap = await readFile("dist/sitemap.xml","utf8");
@@ -37,8 +37,8 @@ for(const county of [undefined, ...counties]){
   const url = origin + countyUrl("/",county);
   const title = county ? county.name+" County" : "Florida county explorer";
   const description = county
-    ? [title+" payroll jobs for "+jobMonth,"weekly wages for "+current.period,"population, migration, housing, permits, and bridges."].join(", ")
-    : "Ask Floridanomics about Florida and compare all 67 counties with dated figures and sources.";
+    ? [title+" GDP and real growth for "+metrics.gdp.period,"income per capita","payroll jobs for "+jobMonth,"weekly wages for "+current.period,"population, migration, housing, permits, and bridges."].join(", ")
+    : "Map GDP, real growth, income per capita, unemployment, and wages across all 67 Florida counties. Compare counties and download the data.";
   const html = withRegionMetadata(template,{title,description,url});
   const content = renderToString(<div className="compare-frame"><a href="#county-main" className="v3-skip-link">Skip to content</a><SiteNav active="counties" base={base}/><Suspense fallback={null}>{county?<Profile c={county} base={base}/>:<Directory base={base}/>}</Suspense></div>);
   const page=withRegionContent(html,content,countyStyles.map(s=>base+s));

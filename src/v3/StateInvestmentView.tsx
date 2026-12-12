@@ -19,13 +19,6 @@ import type { DashboardDataset, StateFacilityHistory, StateInvestmentMeasure, St
 
 const CSV_PATH = "data/megaprojects-1b-2022-2026.csv";
 
-function formatCutoff(date: string): string {
-  const parsed = new Date(`${date}T12:00:00Z`);
-  return Number.isNaN(parsed.getTime())
-    ? date
-    : parsed.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
-}
-
 function MeasureCard({ dataset, measure }: { dataset: DashboardDataset; measure: StateInvestmentMeasure }) {
   const { bars, zeroPercent } = stateBars(measure);
   const florida = measure.florida;
@@ -341,7 +334,7 @@ export function StateInvestmentView({ dataset }: { dataset: DashboardDataset }) 
             <h2>{invest.headline}</h2>
             <p>{invest.summary}</p>
             <p className="v3-state-invest-meta">
-              Florida compared with {invest.peerStates.join(", ")}. Evidence cutoff {formatCutoff(invest.evidenceCutoff)}.
+              Florida compared with {invest.peerStates.join(", ")}. Each measure shows its own reporting period.
             </p>
           </div>
           <div className="v3-panel-number">

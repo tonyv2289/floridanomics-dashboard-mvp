@@ -1,9 +1,16 @@
 import annual from "../../public/data/county-annual.json";
+import economy from "../../public/data/county-economy.json";
 import payrolls from "../../public/data/county-payrolls.json";
 
 export const counties = annual.counties;
 export type County = (typeof counties)[number];
-export type Pay = { jobs: number; wage: number; added: number | null; growth: number | null };
+export type Pay = {
+  jobs: number;
+  wage: number;
+  added: number | null;
+  growth: number | null;
+  wageGrowth: number | null;
+};
 export const history: Array<Omit<(typeof payrolls)[number], "rows"> & { rows: Record<string, Pay> }> = payrolls;
 export const current = history[history.length - 1];
 const month = (iso: string) =>
@@ -16,18 +23,46 @@ const qcew = { source: "BLS · QCEW", url: current.sourceUrl };
 const permit = { source: "Census · Building Permits Survey", url: sources.permits, period: "2025" };
 const census = { source: "Census · Population Estimates", url: sources.population, period: "July 2025" };
 const wageNote = "Average weekly pay across covered jobs in all industries. Individual occupations can differ.";
+type Account = (typeof economy.annual)[number]["rows"]["12000"];
+const accounts: { year: string; rows: Record<string, Account> }[] = economy.annual;
+const labor: { date: string; rows: Record<string, number> }[] = economy.labor;
+const bea = { period: accounts[0].year, source: "BEA · County GDP", url: economy.sources.gdp };
 export const metrics = {
+  gdp: {
+    label: "GDP",
+    ...bea,
+    note: "Value of goods and services produced in the county, in current dollars. Use real GDP growth to compare changes after inflation.",
+  },
+  realGrowth: {
+    label: "Real GDP growth",
+    ...bea,
+    note: "Year-over-year change in output after inflation. Calculated from the same BEA release using chained 2017 dollars. Smaller economies can have large percentage swings.",
+  },
+  income: {
+    label: "Income per capita",
+    period: bea.period,
+    source: "BEA · Personal income",
+    url: economy.sources.income,
+    note: "Personal income per resident in current dollars. Includes wages, investment income, and transfers. This is an average across all residents.",
+  },
+  unemployment: {
+    label: "Unemployment rate",
+    period: month(labor[0].date),
+    source: "FloridaCommerce · LAUS",
+    url: economy.sources.labor,
+    note: "Unemployed residents as a share of the labor force. Both county and Florida rates here are unadjusted for seasonality. The statewide headline uses a seasonally adjusted rate.",
+  },
   growth: {
     label: "Job growth",
     period: jobMonth,
     ...qcew,
-    note: "Change in covered jobs from a year earlier. BLS adjusts for changes in reporting and county boundaries.",
+    note: "Change in covered jobs from a year earlier. The BLS county files include changes in how employers report locations.",
   },
   added: {
     label: "Net jobs added",
     period: jobMonth,
     ...qcew,
-    note: "BLS year-over-year change in the number of covered jobs. Negative numbers mean net job losses.",
+    note: "BLS year-over-year change in the number of covered jobs. The file includes county reclassifications.",
   },
   jobs: {
     label: "Payroll jobs",
@@ -36,6 +71,12 @@ export const metrics = {
     note: "Covered jobs by workplace in the quarter’s final month. State totals include jobs without a county assignment.",
   },
   wage: { label: "Weekly wage", period: current.period, ...qcew, note: wageNote },
+  wageGrowth: {
+    label: "Weekly wage growth",
+    period: current.period,
+    ...qcew,
+    note: "Change in average weekly pay from the same quarter a year earlier. The public BLS files include reclassifications that BLS adjusts for in its large-county news release.",
+  },
   population: {
     label: "Population",
     ...census,
@@ -96,11 +137,18 @@ const years = [0, 1].map((i) => {
     bridges: sum("bridges"),
   };
 });
-export const quarterly = (key: Key) => ["growth", "added", "jobs", "wage", "wageIndex"].includes(key);
+export const quarterly = (key: Key) =>
+  ["growth", "added", "jobs", "wage", "wageIndex", "wageGrowth"].includes(key);
 export function value(c: County | null, key: Key, lag = 0): number | null {
+  const fips = c?.fips ?? "12000";
+  if (key === "unemployment") return labor[lag].rows[fips];
+  if (key === "gdp" || key === "income" || key === "realGrowth") {
+    const row = accounts[lag].rows[fips];
+    return key === "realGrowth" ? (row.realGDP / row.priorRealGDP - 1) * 100 : row[key];
+  }
   if (quarterly(key)) {
     const quarter = history[history.length - 1 - lag];
-    const row = quarter.rows[c?.fips ?? "12000"];
+    const row = quarter.rows[fips];
     if (key === "wageIndex") return (row.wage / quarter.rows["12000"].wage) * 100;
     return row[key as keyof Pay];
   }
@@ -111,13 +159,16 @@ export function value(c: County | null, key: Key, lag = 0): number | null {
 }
 export function format(key: Key, n: number | null) {
   if (n == null) return "Unavailable";
-  if (key === "growth") return (n > 0 ? "+" : "") + n.toFixed(1) + "%";
-  if (key === "value" || key === "wage") return "$" + int(n);
+  if (key === "unemployment") return n.toFixed(1) + "%";
+  if (key === "realGrowth") return (n > 0 ? "+" : "") + n.toFixed(2) + "%";
+  if (key === "growth" || key === "wageGrowth") return (n > 0 ? "+" : "") + n.toFixed(1) + "%";
+  if (["gdp", "income", "value", "wage"].includes(key)) return "$" + int(n);
   if (key.endsWith("Index")) return n.toFixed(1);
   return ((key === "migration" || key === "added") && n > 0 ? "+" : "") + int(n);
 }
 export function shortValue(key: Key, n: number | null) {
-  if (key !== "value" || n === null || n < 1e6) return format(key, n);
+  if ((key !== "value" && key !== "gdp") || n === null || n < 1e6) return format(key, n);
+  if (n >= 1e12) return "$" + (n / 1e12).toFixed(3) + "T";
   return "$" + (n >= 1e9 ? (n / 1e9).toFixed(2) + "B" : (n / 1e6).toFixed(2) + "M");
 }
 export function order(key: Key, ascending = false) {
@@ -134,10 +185,14 @@ export function rank(c: County, key: Key) {
   return n == null ? null : 1 + counties.filter((other) => (value(other, key) ?? -Infinity) > n).length;
 }
 export function periods(key: Key) {
+  if (key === "unemployment") return labor.map((q) => month(q.date));
+  if (key === "gdp" || key === "realGrowth" || key === "income") return accounts.map((q) => q.year);
   if (!quarterly(key)) return ["2025", "2024"];
   return [...history]
     .reverse()
-    .map((q) => (key === "wage" || key === "wageIndex" ? q.period : month(q.employmentMonth)));
+    .map((q) =>
+      key === "wage" || key === "wageIndex" || key === "wageGrowth" ? q.period : month(q.employmentMonth),
+    );
 }
 export function countyCsv(rows: County[]) {
   const result = [["County", "FIPS", "Metric", "Period", "Value", "Source", "Additional source"]];
@@ -153,7 +208,14 @@ export function countyCsv(rows: County[]) {
         result.push([
           c.name,
           c.fips,
-          spec.label + (key === "growth" ? " (%)" : key === "value" || key === "wage" ? " (USD)" : ""),
+          spec.label +
+            (key === "unemployment"
+              ? " (%, unadjusted)"
+              : ["growth", "realGrowth", "wageGrowth"].includes(key)
+                ? " (% YoY)"
+                : ["value", "wage", "income", "gdp"].includes(key)
+                  ? " (USD)"
+                  : ""),
           date,
           n === null ? "" : String(+n.toFixed(3)),
           url,

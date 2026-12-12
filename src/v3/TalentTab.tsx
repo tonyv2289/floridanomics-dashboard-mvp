@@ -1,3 +1,4 @@
+import projections from "../../public/data/florida-projections.json";
 import { useMemo, type CSSProperties } from "react";
 import clsx from "clsx";
 import type { DashboardDataset, TalentCluster, TerminalProject } from "../types/dashboard";
@@ -167,6 +168,8 @@ function SelectedPathway({ dataset, cluster }: { dataset: DashboardDataset; clus
     const source = sourceById.get(sourceId);
     return source ? [{ label: source.label, url: source.url }] : [];
   });
+  const forecast = projections.rows.find((r) => r.soc === cluster.demand.soc);
+  const years = projections.projectedYear - projections.baseYear;
   const projects = dataset.terminal.projectLedger.projects
     .filter((project) => cluster.projectIds.includes(project.id))
     .sort((a, b) => b.announcedDate.localeCompare(a.announcedDate));
@@ -188,7 +191,7 @@ function SelectedPathway({ dataset, cluster }: { dataset: DashboardDataset; clus
 
       <div className="v3-talent-signal-grid">
         <section>
-          <span>Demand signal</span>
+          <span>O*NET · {cluster.demand.baseYear}–{cluster.demand.projectedYear}</span>
           <h3>{cluster.demand.occupation}</h3>
           <dl>
             <div>
@@ -235,6 +238,24 @@ function SelectedPathway({ dataset, cluster }: { dataset: DashboardDataset; clus
           <small>CIP {cluster.pipeline.cip} | {cluster.pipeline.academicYear}</small>
         </section>
       </div>
+
+      {forecast && (
+        <section className="v3-talent-institutions v3-forecast">
+          <div className="v3-talent-section-head">
+            <div>
+              <span>FloridaCommerce · {projections.baseYear}–{projections.projectedYear}</span>
+              <h3>{formatNumber(forecast.total)} projected openings for {forecast.occupation.toLowerCase()}</h3>
+            </div>
+            <a href={projections.url}>State workbook ↗</a>
+          </div>
+          <p>
+            That works out to about <strong>{formatNumber(Math.round(forecast.total / years))} openings a year</strong> over {years} years.
+            FloridaCommerce includes job growth, exits from the workforce, and occupational transfers.
+            The coverage calculation uses O*NET’s {cluster.demand.baseYear}–{cluster.demand.projectedYear} estimate of {formatNumber(cluster.demand.annualOpenings)} per year.
+            The two forecasts overlap.
+          </p>
+        </section>
+      )}
 
       <section className="v3-talent-institutions">
         <div className="v3-talent-section-head">
