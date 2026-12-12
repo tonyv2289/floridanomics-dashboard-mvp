@@ -11,6 +11,8 @@ type WhatChangedItem = {
   scope: string;
   tone: "good" | "warn" | "flat";
   headline: string;
+  prevDate?: string;
+  nextDate?: string;
 };
 
 type WhatChangedPayload = {
@@ -47,18 +49,17 @@ export function WhatChanged() {
     };
   }, []);
 
-  // Freshness integrity guard: if the latest period equals the previous period, the
-  // what-changed memo is out of sync with the dataset (the stale/contradictory state).
-  // Render nothing rather than show a freshness panel that undercuts trust.
-  if (!payload || payload.period === payload.prevPeriod) {
-    return null;
-  }
+  if (!payload) return null;
+  // A new metro or applications release can arrive between two state labor releases.
+  const sameLaborPeriod = payload.period === payload.prevPeriod;
+  const changes = sameLaborPeriod ? payload.items.filter(item => item.prevDate && item.nextDate && item.prevDate < item.nextDate && item.kind === "new_period") : payload.items;
+  if (!changes.length) return null;
 
   return (
     <Frame label="What changed">
       <div className="v3-panel-head">
         <div>
-          <h2>{payload.period} versus {payload.prevPeriod}.</h2>
+          <h2>{sameLaborPeriod ? "New observations since the last update" : `${payload.period} versus ${payload.prevPeriod}.`}</h2>
         </div>
       </div>
       <HowToRead>
@@ -69,10 +70,10 @@ export function WhatChanged() {
       </HowToRead>
 
       <ul className="v3-change-list">
-        {payload.items.map((item) => (
+        {changes.map((item) => (
           <li key={item.id}>
             <span className={clsx("v3-change-dot", `tone-${item.tone}`)} aria-hidden="true" />
-            <span>{withoutPanelMonths(item.headline, payload.period, payload.prevPeriod)}</span>
+            <span>{sameLaborPeriod ? item.headline : withoutPanelMonths(item.headline, payload.period, payload.prevPeriod)}</span>
           </li>
         ))}
       </ul>

@@ -4,6 +4,7 @@ import regionalEconomy from "../../public/data/regional-economy.json";
 import { SignupForm } from "../components/SignupForm";
 import { ordinal } from "../v3/state-investment";
 import { buildHomeModel, formatCountyChange, type HomeModel, type HomeFigure } from "./home-model";
+import { countyUrl } from "../counties/paths";
 import florida from "./florida.svg";
 import "./home.css";
 
@@ -98,7 +99,7 @@ function CountyTable({ model }: { model: HomeModel }) {
         ))}</tr></thead>
         <tbody>{rows.map((row) => (
           <tr key={row.fips}>
-            <th scope="row">{row.name}<a href={row.href}>{row.short}</a></th>
+            <th scope="row"><a className="county-profile-link" href={countyUrl(import.meta.env.BASE_URL, row)}>{row.name}</a><a href={row.href}>{row.short}</a></th>
             <td>{row.jobs.toLocaleString("en-US")}</td>
             <td className={row.change ? row.change > 0 ? "is-up" : "is-down" : ""}>{formatCountyChange(row.change)}</td>
             <td>${row.weeklyWage.toLocaleString("en-US")}</td>
@@ -226,6 +227,12 @@ export default function Home() {
         <RegionMap regions={model.regions} />
         <DecisionTools />
       </div>
+
+      <a className="home-ask" href={to("counties/#county-map")}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7" /><path d="m15.5 15.5 6 6" /></svg>
+        <span><strong>Ask Floridanomics</strong> Map GDP, real growth, income, and jobs across all 67 counties.</span>
+        <span aria-hidden="true">→</span>
+      </a>
 
       <section className="home-stats" aria-labelledby="state-title">
         <h2 id="state-title">Florida at a glance</h2>

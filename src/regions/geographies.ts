@@ -10,7 +10,7 @@ export const REGION_COUNTIES: Record<string, Array<{ fips: string; name: string 
   southwest: [{ fips: "12071", name: "Lee" }, { fips: "12021", name: "Collier" }, { fips: "12015", name: "Charlotte" }],
 };
 
-export type CountyBenchmark = { fips: string; name: string; jobs: number; weeklyWage: number; employmentChangePercent: number | null };
+export type CountyBenchmark = { fips: string; name: string; jobs: number; annualJobChange?: number | null; wageChangePercent?: number | null; weeklyWage: number; employmentChangePercent: number | null };
 export type RegionalEconomy = {
   period: string;
   employmentMonth: string;

@@ -1,142 +1,142 @@
 {
-  "period": "Q1 2026",
-  "employmentMonth": "2026-03-01",
-  "quarterEnd": "2026-03-31",
-  "retrievedAt": "2026-11-21",
-  "sourceUrl": "https://data.bls.gov/cew/data/api/2026/1/industry/10.csv",
+  "period": "Q2 2026",
+  "employmentMonth": "2026-06-01",
+  "quarterEnd": "2026-06-30",
+  "retrievedAt": "2026-12-12",
+  "sourceUrl": "https://data.bls.gov/cew/data/api/2026/2/industry/10.csv",
   "counties": [
     {
       "fips": "12009",
       "name": "Brevard",
-      "jobs": 245550,
-      "weeklyWage": 1502,
-      "employmentChangePercent": 0.6
+      "jobs": 244912,
+      "weeklyWage": 1455,
+      "employmentChangePercent": 0.7
     },
     {
       "fips": "12095",
       "name": "Orange",
-      "jobs": 961014,
-      "weeklyWage": 1432,
-      "employmentChangePercent": 1.2
+      "jobs": 947009,
+      "weeklyWage": 1334,
+      "employmentChangePercent": 0.7
     },
     {
       "fips": "12097",
       "name": "Osceola",
-      "jobs": 119278,
-      "weeklyWage": 1087,
-      "employmentChangePercent": 0.7
+      "jobs": 117128,
+      "weeklyWage": 1058,
+      "employmentChangePercent": 1.2
     },
     {
       "fips": "12057",
       "name": "Hillsborough",
-      "jobs": 788882,
-      "weeklyWage": 1658,
-      "employmentChangePercent": -1.2
+      "jobs": 781982,
+      "weeklyWage": 1524,
+      "employmentChangePercent": -0.6
     },
     {
       "fips": "12103",
       "name": "Pinellas",
-      "jobs": 439747,
-      "weeklyWage": 1452,
-      "employmentChangePercent": -1.2
+      "jobs": 438459,
+      "weeklyWage": 1342,
+      "employmentChangePercent": -0.4
     },
     {
       "fips": "12101",
       "name": "Pasco",
-      "jobs": 151896,
-      "weeklyWage": 1141,
-      "employmentChangePercent": 1
+      "jobs": 146921,
+      "weeklyWage": 1144,
+      "employmentChangePercent": 1.3
     },
     {
       "fips": "12086",
       "name": "Miami-Dade",
-      "jobs": 1277549,
-      "weeklyWage": 1797,
-      "employmentChangePercent": -0.6
+      "jobs": 1259037,
+      "weeklyWage": 1532,
+      "employmentChangePercent": -0.4
     },
     {
       "fips": "12011",
       "name": "Broward",
-      "jobs": 855401,
-      "weeklyWage": 1543,
-      "employmentChangePercent": -1.4
+      "jobs": 847484,
+      "weeklyWage": 1415,
+      "employmentChangePercent": -0.9
     },
     {
       "fips": "12099",
       "name": "Palm Beach",
-      "jobs": 672223,
-      "weeklyWage": 1784,
-      "employmentChangePercent": -0.4
+      "jobs": 666461,
+      "weeklyWage": 1515,
+      "employmentChangePercent": 0.3
     },
     {
       "fips": "12031",
       "name": "Duval",
-      "jobs": 553196,
-      "weeklyWage": 1583,
-      "employmentChangePercent": -1.4
+      "jobs": 552544,
+      "weeklyWage": 1412,
+      "employmentChangePercent": -1
     },
     {
       "fips": "12109",
       "name": "St. Johns",
-      "jobs": 103192,
-      "weeklyWage": 1274,
-      "employmentChangePercent": 2.1
+      "jobs": 101517,
+      "weeklyWage": 1206,
+      "employmentChangePercent": 2.5
     },
     {
       "fips": "12001",
       "name": "Alachua",
-      "jobs": 139683,
-      "weeklyWage": 1281,
-      "employmentChangePercent": -1.5
+      "jobs": 137207,
+      "weeklyWage": 1294,
+      "employmentChangePercent": -1.1
     },
     {
       "fips": "12073",
       "name": "Leon",
-      "jobs": 165713,
-      "weeklyWage": 1253,
-      "employmentChangePercent": 0.7
+      "jobs": 166157,
+      "weeklyWage": 1248,
+      "employmentChangePercent": 1.6
     },
     {
       "fips": "12033",
       "name": "Escambia",
-      "jobs": 144400,
-      "weeklyWage": 1280,
-      "employmentChangePercent": -2.1
+      "jobs": 143447,
+      "weeklyWage": 1176,
+      "employmentChangePercent": -2.2
     },
     {
       "fips": "12091",
       "name": "Okaloosa",
-      "jobs": 88843,
-      "weeklyWage": 1298,
-      "employmentChangePercent": -1
+      "jobs": 89720,
+      "weeklyWage": 1244,
+      "employmentChangePercent": 0.6
     },
     {
       "fips": "12005",
       "name": "Bay",
-      "jobs": 82757,
-      "weeklyWage": 1087,
-      "employmentChangePercent": -1.4
+      "jobs": 84313,
+      "weeklyWage": 1078,
+      "employmentChangePercent": -0.2
     },
     {
       "fips": "12071",
       "name": "Lee",
-      "jobs": 306902,
-      "weeklyWage": 1241,
-      "employmentChangePercent": -0.4
+      "jobs": 296877,
+      "weeklyWage": 1227,
+      "employmentChangePercent": 0.9
     },
     {
       "fips": "12021",
       "name": "Collier",
-      "jobs": 176493,
-      "weeklyWage": 1421,
-      "employmentChangePercent": -0.7
+      "jobs": 165010,
+      "weeklyWage": 1357,
+      "employmentChangePercent": 0
     },
     {
       "fips": "12015",
       "name": "Charlotte",
-      "jobs": 58126,
-      "weeklyWage": 1084,
-      "employmentChangePercent": -0.6
+      "jobs": 56219,
+      "weeklyWage": 1088,
+      "employmentChangePercent": 0.9
     }
   ]
 }

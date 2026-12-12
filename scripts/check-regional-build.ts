@@ -21,6 +21,23 @@ for (const profile of REGIONAL_PROFILES) {
   assert((html.match(/aria-current="page"/g) ?? []).length === 1, `${profile.id}: navigation selection`);
   pages.push(html);
 }
+const { counties, countyUrl, current, metrics, shortValue, value, slug } = await import("../src/counties/facts");
+const sitemap = await readFile("dist/sitemap.xml","utf8");
+assert.equal(new Set(counties.map(slug)).size,67);
+for(const county of [undefined,...counties]) {
+  const html=await readFile("dist/counties/"+(county?slug(county)+"/":"")+"index.html","utf8");
+  const url="https://www.floridanomics.com"+countyUrl("/",county);
+  assert(html.includes('rel="canonical" href="'+url+'"') && sitemap.includes("<loc>"+url+"</loc>"), url);
+  assert(html.includes('id="county-main"') && html.includes(county?county.name+" County":"Ask Floridanomics"), url);
+  assert(html.includes('id="county-map"') && html.includes(metrics.gdp.url), url);
+  if(county) {
+    assert(html.includes(current.period) && html.includes(current.sourceUrl), url);
+    for(const k of ["gdp", "realGrowth", "income", "unemployment"] as const) {
+      assert(html.includes(shortValue(k,value(county,k))) && html.includes(metrics[k].period) && html.includes(metrics[k].url), url+" "+k);
+    }
+  }
+  pages.push(html);
+}
 const assets = new Set<string>();
 for (const html of pages) {
   assert(html.includes('http-equiv="Content-Security-Policy"'), "Missing document security policy");
@@ -32,4 +49,4 @@ for (const html of pages) {
   }
 }
 for (const asset of assets) assert((await stat(`dist/${asset}`)).isFile(), `Missing asset: ${asset}`);
-console.log(`Verified homepage sharing metadata, ${REGIONAL_PROFILES.length} regional pages, security policies and ${assets.size} referenced assets.`);
+console.log(`Verified homepage sharing metadata, ${REGIONAL_PROFILES.length} regional pages, the directory, all 67 county pages, security policies and ${assets.size} referenced assets.`);

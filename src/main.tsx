@@ -1,5 +1,5 @@
 import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
+import { createRoot, hydrateRoot } from 'react-dom/client'
 import './index.css'
 import App from './App.tsx'
 
@@ -26,11 +26,14 @@ window.addEventListener('load', () => {
   }, 10000)
 })
 
-createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    <App />
-  </StrictMode>,
-)
+const root = document.getElementById('root')!
+const app = <StrictMode><App /></StrictMode>
+// Preserve the readable county tables while the interactive module loads.
+if (root.querySelector('#county-main')) {
+  hydrateRoot(root, app)
+} else {
+  createRoot(root).render(app)
+}
 
 // Register the service worker (cache-first for immutable assets) to beat the Pages cache ceiling.
 if ('serviceWorker' in navigator) {

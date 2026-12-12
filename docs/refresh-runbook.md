@@ -126,3 +126,25 @@ npm run data:validate
 - GitHub Actions must pass these secrets into refresh steps explicitly; repository secrets are not automatically available to shell commands
 - Direct API calls belong in refresh scripts, not browser components
 - The validator now checks the full v3 product contract, not just the older MVP metric shell
+
+## County profiles and Ask Floridanomics
+
+The 19 regional benchmarks and all 67 county profiles share the same QCEW release. Running `npm run data:regions` updates both files, including same-quarter revisions. Keep the Florida row supplied by BLS. County sums exclude unassigned jobs. Gaps, backdating, duplicate rows, and missing employment or wages fail validation. A suppressed annual change stays unavailable.
+
+To reconstruct the series, run `npx tsx scripts/backfill-counties.ts /path/to/cache`. The script reads the quarter roster in `county-payrolls.json`, accepts prior extracts named like `q226.csv`, and fetches missing files directly from BLS. Use a new directory for current revisions. Compare the candidate with the checked-in version, confirm retrieval dates for cached files, and reconcile the 19 benchmarks before updating either file.
+
+Annual data uses Census estimates, the Building Permits Survey, and the FHWA bridge inventory. Run `python3 scripts/county-annual.py /path/to/cache` with Python 3.9+ and openpyxl to rebuild 2024 and 2025. The next annual vintage requires an explicit review of source URLs, field definitions, periods, and state checks. Round permit valuations only for display. They measure authorized private residential construction. The two indices use Florida as 100 and compare weekly wages and permitted homes per resident. Dated capital project examples stay separate.
+
+### County output, income, unemployment, and Florida projections
+
+Save these four source files in a fresh working directory outside the repository. The public files do not need an API key.
+
+- [BEA county GDP](https://apps.bea.gov/regional/zip/CAGDP1.zip) as `CAGDP1.zip` and [personal income](https://apps.bea.gov/regional/zip/CAINC1.zip) as `CAINC1.zip`. Use the same December 2, 2026 vintage for the entire 2021–25 series and the prior year for each growth rate. Check the release stamp, year range, units, and tests when the next vintage arrives.
+- [FloridaCommerce county LAUS](https://lmsresources.labormarketinfo.com/library/press/laus.xlsx) as `la.xlsx` each month. Both periods use the unadjusted Florida row. The statewide headline is adjusted. Keep unavailable year-ago figures missing.
+- [FloridaCommerce occupational projections](https://floridajobs.org/economic-data/employment-projections) as `stw34.xlsx` from the statewide 2026–34 workbook. Recheck the horizon, SOC matches, and worksheet headers when replaced. Sum growth, exits, and transfers to check the total. Dividing by eight gives an annual average. Keep O*NET on its own horizon for degree coverage.
+
+Run `python3 scripts/county-economy.py /path/to/cache` with Python 3.9+ and openpyxl. Review both candidate files against the originals, then copy to `public/data/county-economy.json` and `public/data/florida-projections.json`. The script checks all 67 FIPS codes plus Florida, reconciles nominal totals, and matches the LAUS month against the statewide dataset. Current-dollar GDP uses line 3 in thousands multiplied by 1,000. Real growth uses line 1 in chained 2017 dollars divided by the same line one year earlier, less one, times 100. Use the state line directly. Per capita personal income is CAINC1 line 3 in dollars.
+
+The [QCEW files](https://www.bls.gov/cew/questions-and-answers.htm) include county reclassifications. Use `oty_avg_wkly_wage_pct_chg` for the all-county wage comparison. The adjusted large-county news release can differ. Keep source periods visible and check the example in the wage growth note. Run the data validation, tests, and build before publication. The review script flags a lag in LAUS and reminds reviewers to check annual releases in December. It does not fetch workbooks or publish changes.
+
+Ask runs in the browser. It answers supported questions from these tables, with periods and agency links. Review the examples and unsupported questions in `src/counties/counties.test.ts` when changing matching rules. Test directory, comparison links, CSV, charts, and all profiles on both static and interactive builds.

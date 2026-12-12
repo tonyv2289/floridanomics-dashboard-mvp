@@ -1,10 +1,11 @@
 import * as React from "react";
 
-export type SiteSection = "briefing" | "regions" | "industry" | "policy" | "sources";
+export type SiteSection = "briefing" | "regions" | "industry" | "policy" | "sources" | "counties";
 
 const SITE_SECTIONS: Array<{ id: SiteSection; label: string; query: string }> = [
   { id: "briefing", label: "Briefing", query: "?view=briefing" },
   { id: "regions", label: "Regions", query: "?view=atlas" },
+  { id: "counties", label: "Counties", query: "counties/" },
   { id: "industry", label: "Industry & Investment", query: "?view=dashboard&tab=competition" },
   { id: "policy", label: "Policy", query: "?view=dashboard&tab=policy" },
   { id: "sources", label: "Sources", query: "?view=dashboard&tab=evidence" },

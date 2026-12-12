@@ -256,7 +256,7 @@ Talent Match source stack:
 
 - Florida Education & Training Placement Information Program (FETPIP) for 2023-24 public-university program completions, Florida employment matches, full-time outcomes, and first-year wages
 - Florida Department of Education program resources for CIP-to-SOC crosswalk context
-- O*NET OnLine / Projections Central for Florida 2022-32 occupation growth and annual openings
+- O*NET OnLine / Projections Central for Florida employment, projected growth, and annual openings for 2024–34. All seven occupations were checked December 12, 2026. Verify each occupation when changing vintages, since the combined total can remain unchanged.
 - Floridanomics project capex ledger for named project-pressure links
 
 Talent Match is intentionally a directional coverage proxy. It compares one representative occupation with one closely related public-university bachelor's program in each pathway; it is not a labor-shortage or surplus forecast.

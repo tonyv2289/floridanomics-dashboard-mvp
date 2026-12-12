@@ -201,3 +201,14 @@
   .home-actions a { font-size: .8rem; gap: 6px; }
   .home .home-cta { padding-inline: 10px; }
 }
+
+.home .home-ask { display:flex; align-items:center; gap:18px; text-decoration:none; background:#0a1726; padding:18px 24px; margin-top:24px; border:1px solid #243c52; border-radius:6px; color:#bccee1; font-size:.95rem; }
+.home-ask svg { flex:none; width:23px; fill:none; stroke:var(--home-sun); stroke-width:1.8; }
+.home-ask strong { color:#edf4ff; font:600 1.1rem Sora,sans-serif; margin-right:14px; }
+.home-ask span:last-child { color:var(--home-sun); margin-left:auto; font-size:1.3rem; }
+.home .home-ask:hover { border-color:var(--home-sun); }
+.home th a.county-profile-link { color:inherit; font-size:inherit; font-weight:700; margin:0; }
+@media(max-width:900px) {
+  .home .home-ask { gap:12px; font-size:.86rem; padding:14px; }
+  .home-ask strong { display:block; font-size:1rem; margin:0 0 4px; }
+}
