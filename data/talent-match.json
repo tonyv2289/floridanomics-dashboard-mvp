@@ -1,9 +1,9 @@
 {
   "headline": "Florida's education and workforce pathways.",
-  "summary": "Selected bachelor's programs at public universities, what happened to their graduates, and long-term job projections. The reports describe past years, not hiring today.",
+  "summary": "Florida projects annual job openings for 2024–34. Compare them with outcomes for 2023–24 graduates of selected public university bachelor’s programs. The projections do not measure current vacancies.",
   "coverageNote": "The selected programs leave out state colleges, private schools, certificates, graduate degrees, workers moving in, and people from related occupations. The ratio of graduates to openings shows how much we can count, not a shortage or a surplus. Florida's employment match misses some jobs outside its records, so it cannot give total employment or retention.",
   "methodology": [
-    "Demand uses Florida 2022-32 long-term occupational projections published through O*NET OnLine from Projections Central; openings include growth and replacement.",
+    "Florida projections for 2024–34 come from Projections Central through O*NET OnLine, checked December 12, 2026. Projected annual openings include growth and replacement needs.",
     "FETPIP's 2023-24 university graduate report remained the latest posted on September 10, 2026. Employment percentages refer to matches in covered Florida records, not all employment.",
     "The coverage proxy divides covered bachelor's graduates by projected annual openings. It shows how many graduates we can count. It does not show a shortage or a surplus.",
     "Institution leaders are the three schools with the most disclosed graduates in the selected FETPIP program. Suppressed values are not available.",
@@ -26,43 +26,43 @@
       "id": "onet_software_developers_fl",
       "label": "O*NET Florida trends: Software Developers",
       "url": "https://www.onetonline.org/link/localtrends/15-1252.00?st=FL",
-      "note": "Florida 2022-32 employment projection and annual openings for Software Developers."
+      "note": "Florida 2024–34 employment projection and annual openings for Software Developers."
     },
     {
       "id": "onet_aerospace_engineers_fl",
       "label": "O*NET Florida trends: Aerospace Engineers",
       "url": "https://www.onetonline.org/link/localtrends/17-2011.00?st=FL",
-      "note": "Florida 2022-32 employment projection and annual openings for Aerospace Engineers."
+      "note": "Florida 2024–34 employment projection and annual openings for Aerospace Engineers."
     },
     {
       "id": "onet_electrical_engineers_fl",
       "label": "O*NET Florida trends: Electrical Engineers",
       "url": "https://www.onetonline.org/link/localtrends/17-2071.00?st=FL",
-      "note": "Florida 2022-32 employment projection and annual openings for Electrical Engineers."
+      "note": "Florida 2024–34 employment projection and annual openings for Electrical Engineers."
     },
     {
       "id": "onet_registered_nurses_fl",
       "label": "O*NET Florida trends: Registered Nurses",
       "url": "https://www.onetonline.org/link/localtrends/29-1141.00?st=FL",
-      "note": "Florida 2022-32 employment projection and annual openings for Registered Nurses."
+      "note": "Florida 2024–34 employment projection and annual openings for Registered Nurses."
     },
     {
       "id": "onet_logisticians_fl",
       "label": "O*NET Florida trends: Logisticians",
       "url": "https://www.onetonline.org/link/localtrends/13-1081.00?st=FL",
-      "note": "Florida 2022-32 employment projection and annual openings for Logisticians."
+      "note": "Florida 2024–34 employment projection and annual openings for Logisticians."
     },
     {
       "id": "onet_financial_analysts_fl",
       "label": "O*NET Florida trends: Financial and Investment Analysts",
       "url": "https://www.onetonline.org/link/localtrends/13-2051.00?st=FL",
-      "note": "Florida 2022-32 employment projection and annual openings for Financial Analysts."
+      "note": "Florida 2024–34 employment projection and annual openings for Financial Analysts."
     },
     {
       "id": "onet_biomedical_engineers_fl",
       "label": "O*NET Florida trends: Bioengineers and Biomedical Engineers",
       "url": "https://www.onetonline.org/link/localtrends/17-2031.00?st=FL",
-      "note": "Florida 2022-32 employment projection and annual openings for Biomedical Engineers."
+      "note": "Florida 2024–34 employment projection and annual openings for Biomedical Engineers."
     },
     {
       "id": "fetpip_current_report_index",
@@ -77,16 +77,16 @@
       "label": "AI & Software",
       "shortLabel": "AI / software",
       "question": "How do graduates in the AI and software pathway compare with projected job openings?",
-      "read": "The 2023-24 cohort includes 2,262 graduates in the selected program. FETPIP matches 40% to full-time Florida employment in its follow-up records. The occupation's 7,330 projected annual openings cover 2022-32 and include growth and replacement needs. These are different populations and periods.",
+      "read": "The 2023-24 cohort includes 2,262 graduates in the selected program. FETPIP matches 40% to full-time Florida employment in its follow-up records. The occupation's 6,530 projected annual openings cover 2024–34 and include growth and replacement needs. These are different populations and periods.",
       "demand": {
         "occupation": "Software Developers",
         "soc": "15-1252",
-        "baseYear": 2022,
-        "projectedYear": 2032,
-        "baseEmployment": 75620,
-        "projectedEmployment": 101940,
-        "growthPercent": 35,
-        "annualOpenings": 7330
+        "baseYear": 2024,
+        "projectedYear": 2034,
+        "baseEmployment": 83090,
+        "projectedEmployment": 103280,
+        "growthPercent": 24,
+        "annualOpenings": 6530
       },
       "pipeline": {
         "program": "Computer and Information Sciences, General",
@@ -140,16 +140,16 @@
       "label": "Aerospace & Space",
       "shortLabel": "Aerospace",
       "question": "How do graduates in the aerospace and space pathway compare with projected job openings?",
-      "read": "The 2023-24 cohort includes 367 graduates in the selected program. FETPIP matches 41% to full-time Florida employment in its follow-up records. The occupation's 360 projected annual openings cover 2022-32 and include growth and replacement needs. These are different populations and periods.",
+      "read": "The 2023-24 cohort includes 367 graduates in the selected program. FETPIP matches 41% to full-time Florida employment in its follow-up records. The occupation's 240 projected annual openings cover 2024–34 and include growth and replacement needs. These are different populations and periods.",
       "demand": {
         "occupation": "Aerospace Engineers",
         "soc": "17-2011",
-        "baseYear": 2022,
-        "projectedYear": 2032,
-        "baseEmployment": 4720,
-        "projectedEmployment": 5670,
-        "growthPercent": 20,
-        "annualOpenings": 360
+        "baseYear": 2024,
+        "projectedYear": 2034,
+        "baseEmployment": 3280,
+        "projectedEmployment": 3780,
+        "growthPercent": 15,
+        "annualOpenings": 240
       },
       "pipeline": {
         "program": "Aerospace, Aeronautical and Astronautical Engineering",
@@ -204,16 +204,16 @@
       "label": "Semiconductors & Electronics",
       "shortLabel": "Electronics",
       "question": "How do graduates in the semiconductors and electronics pathway compare with projected job openings?",
-      "read": "The 2023-24 cohort includes 552 graduates in the selected program. FETPIP matches 53% to full-time Florida employment in its follow-up records. The occupation's 490 projected annual openings cover 2022-32 and include growth and replacement needs. These are different populations and periods.",
+      "read": "The 2023-24 cohort includes 552 graduates in the selected program. FETPIP matches 53% to full-time Florida employment in its follow-up records. The occupation's 520 projected annual openings cover 2024–34 and include growth and replacement needs. These are different populations and periods.",
       "demand": {
         "occupation": "Electrical Engineers",
         "soc": "17-2071",
-        "baseYear": 2022,
-        "projectedYear": 2032,
-        "baseEmployment": 7260,
-        "projectedEmployment": 8130,
-        "growthPercent": 12,
-        "annualOpenings": 490
+        "baseYear": 2024,
+        "projectedYear": 2034,
+        "baseEmployment": 7430,
+        "projectedEmployment": 8470,
+        "growthPercent": 14,
+        "annualOpenings": 520
       },
       "pipeline": {
         "program": "Electrical and Electronics Engineering",
@@ -267,16 +267,16 @@
       "label": "Healthcare",
       "shortLabel": "Healthcare",
       "question": "How do graduates in the health care pathway compare with projected job openings?",
-      "read": "The 2023-24 cohort includes 2,815 graduates in the selected program. FETPIP matches 78% to full-time Florida employment in its follow-up records. The occupation's 14,110 projected annual openings cover 2022-32 and include growth and replacement needs. These are different populations and periods.",
+      "read": "The 2023-24 cohort includes 2,815 graduates in the selected program. FETPIP matches 78% to full-time Florida employment in its follow-up records. The occupation's 14,390 projected annual openings cover 2024–34 and include growth and replacement needs. These are different populations and periods.",
       "demand": {
         "occupation": "Registered Nurses",
         "soc": "29-1141",
-        "baseYear": 2022,
-        "projectedYear": 2032,
-        "baseEmployment": 202780,
-        "projectedEmployment": 228070,
+        "baseYear": 2024,
+        "projectedYear": 2034,
+        "baseEmployment": 220290,
+        "projectedEmployment": 248000,
         "growthPercent": 13,
-        "annualOpenings": 14110
+        "annualOpenings": 14390
       },
       "pipeline": {
         "program": "Registered Nursing/Registered Nurse",
@@ -330,16 +330,16 @@
       "label": "Logistics & Supply Chain",
       "shortLabel": "Logistics",
       "question": "How do graduates in the logistics and supply chain pathway compare with projected job openings?",
-      "read": "The 2023-24 cohort includes 152 graduates in the selected program. FETPIP matches 56% to full-time Florida employment in its follow-up records. The occupation's 1,540 projected annual openings cover 2022-32 and include growth and replacement needs. These are different populations and periods.",
+      "read": "The 2023-24 cohort includes 152 graduates in the selected program. FETPIP matches 56% to full-time Florida employment in its follow-up records. The occupation's 1,680 projected annual openings cover 2024–34 and include growth and replacement needs. These are different populations and periods.",
       "demand": {
         "occupation": "Logisticians",
         "soc": "13-1081",
-        "baseYear": 2022,
-        "projectedYear": 2032,
-        "baseEmployment": 12590,
-        "projectedEmployment": 16520,
-        "growthPercent": 31,
-        "annualOpenings": 1540
+        "baseYear": 2024,
+        "projectedYear": 2034,
+        "baseEmployment": 13540,
+        "projectedEmployment": 17140,
+        "growthPercent": 27,
+        "annualOpenings": 1680
       },
       "pipeline": {
         "program": "Logistics, Materials and Supply Chain Management",
@@ -393,16 +393,16 @@
       "label": "Fintech & Finance",
       "shortLabel": "Fintech",
       "question": "How do graduates in the fintech and finance pathway compare with projected job openings?",
-      "read": "The 2023-24 cohort includes 2,622 graduates in the selected program. FETPIP matches 53% to full-time Florida employment in its follow-up records. The occupation's 1,310 projected annual openings cover 2022-32 and include growth and replacement needs. These are different populations and periods.",
+      "read": "The 2023-24 cohort includes 2,622 graduates in the selected program. FETPIP matches 53% to full-time Florida employment in its follow-up records. The occupation's 1,810 projected annual openings cover 2024–34 and include growth and replacement needs. These are different populations and periods.",
       "demand": {
         "occupation": "Financial and Investment Analysts",
         "soc": "13-2051",
-        "baseYear": 2022,
-        "projectedYear": 2032,
-        "baseEmployment": 15980,
-        "projectedEmployment": 18310,
+        "baseYear": 2024,
+        "projectedYear": 2034,
+        "baseEmployment": 22720,
+        "projectedEmployment": 26040,
         "growthPercent": 15,
-        "annualOpenings": 1310
+        "annualOpenings": 1810
       },
       "pipeline": {
         "program": "Finance, General",
@@ -456,16 +456,16 @@
       "label": "Life Sciences",
       "shortLabel": "Life sciences",
       "question": "How do graduates in the life sciences pathway compare with projected job openings?",
-      "read": "The 2023-24 cohort includes 258 graduates in the selected program. FETPIP matches 34% to full-time Florida employment in its follow-up records. The occupation's 70 projected annual openings cover 2022-32 and include growth and replacement needs. These are different populations and periods.",
+      "read": "The 2023-24 cohort includes 258 graduates in the selected program. FETPIP matches 34% to full-time Florida employment in its follow-up records. The occupation's 40 projected annual openings cover 2024–34 and include growth and replacement needs. These are different populations and periods.",
       "demand": {
         "occupation": "Bioengineers and Biomedical Engineers",
         "soc": "17-2031",
-        "baseYear": 2022,
-        "projectedYear": 2032,
-        "baseEmployment": 930,
-        "projectedEmployment": 1050,
-        "growthPercent": 13,
-        "annualOpenings": 70
+        "baseYear": 2024,
+        "projectedYear": 2034,
+        "baseEmployment": 660,
+        "projectedEmployment": 720,
+        "growthPercent": 10,
+        "annualOpenings": 40
       },
       "pipeline": {
         "program": "Bioengineering and Biomedical Engineering",

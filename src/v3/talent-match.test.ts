@@ -23,20 +23,39 @@ describe("Talent Match", () => {
     expect(isTalentClusterId("tourism", layer)).toBe(false);
   });
 
+  // Both vintages total 25,210 openings. Check the rows, including both employment levels.
+  it("matches each Florida O*NET projection for 2024–34 and the published data", () => {
+    const dashboard = JSON.parse(readFileSync(join(process.cwd(), "public/data/florida-economy.json"), "utf8"));
+    expect(dashboard.talent).toEqual(layer);
+    const observations = Object.fromEntries(layer.clusters.map(({ demand, read }) => {
+      expect([demand.baseYear, demand.projectedYear]).toEqual([2024, 2034]);
+      expect(read).toContain(demand.annualOpenings.toLocaleString("en-US") + " projected annual openings cover 2024–34");
+      return [demand.soc, [demand.baseEmployment, demand.projectedEmployment, demand.growthPercent, demand.annualOpenings]];
+    }));
+    expect(observations).toEqual({
+      "15-1252": [83090, 103280, 24, 6530],
+      "17-2011": [3280, 3780, 15, 240],
+      "17-2071": [7430, 8470, 14, 520],
+      "29-1141": [220290, 248000, 13, 14390],
+      "13-1081": [13540, 17140, 27, 1680],
+      "13-2051": [22720, 26040, 15, 1810],
+      "17-2031": [660, 720, 10, 40],
+    });
+  });
+
   it("calculates the directional coverage proxy", () => {
     const logistics = layer.clusters.find((cluster) => cluster.id === "logistics")!;
     const aerospace = layer.clusters.find((cluster) => cluster.id === "aerospace-space")!;
 
-    expect(getTalentCoverage(logistics)).toBeCloseTo(152 / 1540);
+    expect(getTalentCoverage(logistics)).toBeCloseTo(152 / 1680);
     expect(getTalentCoverageBand(logistics)).toBe("thin");
     expect(getTalentCoverageBand(aerospace)).toBe("broad");
   });
 
   it("filters fast-growth and project-linked pathways", () => {
     expect(filterTalentClusters(layer.clusters, "fast-growth", "growth").map((cluster) => cluster.id)).toEqual([
-      "ai-software",
       "logistics",
-      "aerospace-space",
+      "ai-software",
     ]);
     expect(
       filterTalentClusters(layer.clusters, "project-linked", "coverage").map((cluster) => cluster.id),

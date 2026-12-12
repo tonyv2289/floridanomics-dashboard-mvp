@@ -129,7 +129,7 @@ function PathwayMatrix({
             </span>
             <span className="v3-talent-value" data-label="Annual openings">
               <strong>{formatNumber(cluster.demand.annualOpenings)}</strong>
-              <small>2022-32 projection</small>
+              <small>{cluster.demand.baseYear}–{cluster.demand.projectedYear} projection</small>
             </span>
             <span className="v3-talent-value" data-label="Covered grads">
               <strong>{formatNumber(cluster.pipeline.graduates)}</strong>
