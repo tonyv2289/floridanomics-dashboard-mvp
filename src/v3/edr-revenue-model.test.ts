@@ -4,6 +4,7 @@ import {
   EDR_PRESETS,
   EDR_REVENUE_ROWS,
   EDR_SOURCES,
+  EDR_YTD,
   EDR_TAX_HANDBOOK_2026_CARDS,
   computeModeledNetGR,
   formatBillions,
@@ -65,4 +66,13 @@ describe("EDR state revenue dataset and forecast model", () => {
       expect(card.detail).not.toContain("—");
     }
   });
+});
+
+it("keeps cumulative receipts and the October EDR source together, separate from the forecast", () => {
+  expect(EDR_SOURCES).toContain(EDR_YTD.report);
+  expect(EDR_YTD.report.url).toMatch(/nloct26\.pdf$/);
+  expect(EDR_YTD.period).toBe("July to October 2026");
+  expect(EDR_YTD.overageNetGR).toBe(875.4);
+  expect(Math.abs(EDR_YTD.actualNetGR - EDR_YTD.estimateNetGR - EDR_YTD.overageNetGR)).toBeLessThan(0.11);
+  expect(100 * EDR_YTD.overageNetGR / EDR_YTD.estimateNetGR).toBeCloseTo(EDR_YTD.overagePct, 1);
 });

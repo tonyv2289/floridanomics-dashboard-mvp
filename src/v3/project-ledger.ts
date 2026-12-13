@@ -105,6 +105,7 @@ export function formatCapexMillions(value: number | null, qualifier: TerminalPro
 export function formatProjectJobs(project: TerminalProject) {
   if (project.jobsAnnounced === null) return "Undisclosed";
   const jobs = project.jobsAnnounced.toLocaleString("en-US");
+  if (project.jobsQualifier === "maximum") return `Up to ${jobs}`;
   if (project.jobsQualifier === "supports") return `Supports ${jobs}`;
   return project.jobsQualifier === "minimum" ? `${jobs}+` : jobs;
 }

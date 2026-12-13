@@ -331,8 +331,11 @@ export function StateInvestmentView({ dataset }: { dataset: DashboardDataset }) 
       <Frame label="State comparison">
         <div className="v3-panel-head">
           <div>
-            <h2>{invest.headline}</h2>
-            <p>{invest.summary}</p>
+            <h2>Project volume and investment per resident</h2>
+            <details className="v3-method">
+              <summary>How Florida compares</summary>
+              <p>{invest.summary}</p>
+            </details>
             <p className="v3-state-invest-meta">
               Florida compared with {invest.peerStates.join(", ")}. Each measure shows its own reporting period.
             </p>

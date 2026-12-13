@@ -4,7 +4,7 @@
   "coverageNote": "The selected programs leave out state colleges, private schools, certificates, graduate degrees, workers moving in, and people from related occupations. The ratio of graduates to openings shows how much we can count, not a shortage or a surplus. Florida's employment match misses some jobs outside its records, so it cannot give total employment or retention.",
   "methodology": [
     "Florida projections for 2024–34 come from Projections Central through O*NET OnLine, checked December 12, 2026. Projected annual openings include growth and replacement needs.",
-    "FETPIP's 2023-24 university graduate report remained the latest posted on September 10, 2026. Employment percentages refer to matches in covered Florida records, not all employment.",
+    "FETPIP's 2023-24 university graduate report remained the latest posted on December 12, 2026. Employment percentages refer to matches in covered Florida records, not all employment.",
     "The coverage proxy divides covered bachelor's graduates by projected annual openings. It shows how many graduates we can count. It does not show a shortage or a surplus.",
     "Institution leaders are the three schools with the most disclosed graduates in the selected FETPIP program. Suppressed values are not available.",
     "Project pressure counts only named projects in the Floridanomics project list. It is not a complete hiring forecast."
@@ -68,7 +68,7 @@
       "id": "fetpip_current_report_index",
       "label": "FETPIP State University Reports index",
       "url": "https://www.fldoe.org/accountability/fl-edu-training-placement-info-program/state-university-reports.stml",
-      "note": "Latest posted reporting cohort checked September 10, 2026: 2023-24."
+      "note": "Latest posted reporting cohort checked December 12, 2026: 2023-24."
     }
   ],
   "clusters": [

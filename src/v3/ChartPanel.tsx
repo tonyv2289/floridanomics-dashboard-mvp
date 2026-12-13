@@ -10,6 +10,7 @@ import {
 } from "recharts";
 import {
   type AnyMetric,
+  formatDateLabel,
   chartSeries,
   deltaTone,
   formatDelta,
@@ -38,6 +39,8 @@ export function ChartPanel({
   accent?: "sun" | "teal";
 }) {
   const lineColor = accent === "sun" ? "#ff8f3f" : "#56c2ff";
+  const annual = metric.id === "realGsp" || metric.id === "population";
+  const period = formatDateLabel(metric.latest.date, annual ? {year: "numeric"} : {month: "long", year: "numeric"});
   const series = chartSeries(metric);
   const sinceMonth = yearAgoMonth(metric.latest.date, metric.deltas.oneYear);
   const ariaLabel = `${title}: ${metric.label}. Latest ${formatMetricValue(
@@ -46,11 +49,11 @@ export function ChartPanel({
   )}, ${sinceMonth ? `change since ${sinceMonth}` : "one year change"} ${formatDelta(metric, metric.deltas.oneYear)}.`;
 
   return (
-    <Frame label="Trend">
+    <Frame label={title}>
       <div className="v3-panel-head">
         <div>
-          <h2>{title}</h2>
-          <p>{metric.label}</p>
+          <h1 className="v3-trend-name">{metric.label}</h1>
+          <p>{period} · {metric.source === "Census_via_FRED" ? "Census via FRED" : metric.source}</p>
         </div>
         <div className="v3-panel-number">
           <strong>{formatMetricValue(metric, metric.latest.value)}</strong>

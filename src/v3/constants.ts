@@ -24,7 +24,7 @@ export function sectionForTab(tab: V3TabId): "briefing" | "industry" | "policy" 
 export const SECTION_TABS: Record<ReturnType<typeof sectionForTab>, Array<{ id: V3TabId; label: string }>> = {
   briefing: [{ id: "brief", label: "Economic detail" }, { id: "scorecard", label: "Labor & population" }],
   industry: [{ id: "competition", label: "Projects & comparisons" }, { id: "capex", label: "CapEx readiness" }, { id: "ecosystem", label: "Ecosystem & assets" }, { id: "lens", label: "Industries" }, { id: "talent", label: "Talent & wages" }, { id: "trade", label: "Trade" }, { id: "innovation", label: "Innovation" }, { id: "strategy", label: "Strategy" }, { id: "terminal", label: "Analysis" }],
-  policy: [{ id: "policy", label: "Legislation & implications" }],
+  policy: [{ id: "policy", label: "State revenue & policy" }],
   sources: [{ id: "evidence", label: "Sources, dates & methods" }],
 };
 
@@ -49,9 +49,9 @@ export const DEEP_TAB_OPTIONS: Array<{ id: V3TabId; label: string; line: string 
 
 export const COMPETITION_VIEW_OPTIONS: Array<{ id: CompetitionViewId; label: string; line: string }> = [
   { id: "states", label: "State Comparison", line: "Florida vs competitor states" },
-  { id: "projects", label: "Project Capex", line: "announced, building, operating" },
+  { id: "projects", label: "Project CapEx", line: "announced, building, operating" },
   { id: "grants", label: "Government Awards", line: "funding, matching funds, delivery" },
-  { id: "metro", label: "US Metros", line: "Florida, Austin, Seattle, Boston" },
+  { id: "metro", label: "U.S. Metros", line: "Florida, Austin, Seattle, Boston" },
   { id: "international", label: "International Metros", line: "Miami, Dubai, Riyadh, Taipei, Singapore" },
   { id: "fdi", label: "FDI", line: "investment flows, employment, sources" },
 ];

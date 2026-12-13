@@ -1,3 +1,4 @@
+import { SectionLead } from "./SectionLead";
 import clsx from "clsx";
 import {
   formatPeerLaborForceDelta,
@@ -29,7 +30,7 @@ function HighWageJobsMonitor({ dataset }: { dataset: DashboardDataset }) {
       <div className="v3-panel-head">
         <div>
           <h2>Where the high-wage base is heading.</h2>
-          <p>Sector-level view of Florida&apos;s technology and professional services jobs. Occupation-level detail is not yet included.</p>
+          <p>See how information and professional services jobs are changing. <a href="?view=dashboard&tab=talent">Explore occupations and pay ↗</a></p>
         </div>
       </div>
       <div className="v3-table">
@@ -50,23 +51,35 @@ function HighWageJobsMonitor({ dataset }: { dataset: DashboardDataset }) {
 function StrategyHero({ dataset }: { dataset: DashboardDataset }) {
   const peerStates = dataset.strategy.peerStates;
   const topPayroll = [...peerStates].sort(
-    (a, b) => (b.nonfarmPayrolls.deltas.oneYear?.percent ?? -Infinity) - (a.nonfarmPayrolls.deltas.oneYear?.percent ?? -Infinity),
+    (a, b) =>
+      (b.nonfarmPayrolls.deltas.oneYear?.percent ?? -Infinity) -
+      (a.nonfarmPayrolls.deltas.oneYear?.percent ?? -Infinity),
   )[0];
-  const tightestLabor = [...peerStates].sort((a, b) => a.unemploymentRate.latest.value - b.unemploymentRate.latest.value)[0];
+  const tightestLabor = [...peerStates].sort(
+    (a, b) => a.unemploymentRate.latest.value - b.unemploymentRate.latest.value,
+  )[0];
   const florida = peerStates.find((state) => state.id === "FL");
 
   return (
-    <Frame label="Economic strategy">
-      <div className="v3-strategy-hero">
-        <div>
-          <h2>{dataset.strategy.headline}</h2>
-          <p>{dataset.strategy.summary}</p>
-        </div>
+    <>
+      <SectionLead
+        section="Strategy"
+        period={`Labor · ${dataset.asOfLaborMarket}`}
+        title={
+          <>
+            Florida and its <em>peer states</em>
+          </>
+        }
+        landmark="space-coast"
+      >
+        {dataset.strategy.summary}
+      </SectionLead>
+      <Frame label="Labor market comparison">
         <div className="v3-strategy-hero-stats">
           <article>
             <span>Peer states</span>
             <strong>{peerStates.length}</strong>
-            <p>FL, TX, GA, NC, TN, AZ, UT, CA</p>
+            <p>{peerStates.map((state) => state.id).join(", ")}</p>
           </article>
           <article>
             <span>Fastest payroll growth</span>
@@ -76,16 +89,22 @@ function StrategyHero({ dataset }: { dataset: DashboardDataset }) {
           <article>
             <span>Tightest labor market</span>
             <strong>{tightestLabor?.shortName ?? "n/a"}</strong>
-            <p>{tightestLabor ? `${tightestLabor.unemploymentRate.latest.value.toFixed(1)}% unemployment` : "n/a"}</p>
+            <p>
+              {tightestLabor ? `${tightestLabor.unemploymentRate.latest.value.toFixed(1)}% unemployment` : "n/a"}
+            </p>
           </article>
           <article>
             <span>Florida read</span>
             <strong>{florida ? `${florida.unemploymentRate.latest.value.toFixed(1)}%` : "n/a"}</strong>
-            <p>{florida ? `${formatPeerUnemploymentDelta(florida)} ${yoyLabel(florida.unemploymentRate)}` : "BLS peer benchmark"}</p>
+            <p>
+              {florida
+                ? `${formatPeerUnemploymentDelta(florida)} ${yoyLabel(florida.unemploymentRate)}`
+                : "BLS peer benchmark"}
+            </p>
           </article>
         </div>
-      </div>
-    </Frame>
+      </Frame>
+    </>
   );
 }
 

@@ -169,7 +169,7 @@ export function MetricTable({
     <Frame label="Scorecard">
       <div className="v3-panel-head">
         <div>
-          <h2>Five numbers on Florida's labor market.</h2>
+          <h2>Employment, labor force, and population</h2>
           <p>Select a row to chart it above.</p>
         </div>
       </div>
@@ -181,6 +181,7 @@ export function MetricTable({
             <button
               key={metric.id}
               type="button"
+              aria-pressed={selectedMetricId === metricId}
               className={clsx("v3-table-row", selectedMetricId === metricId && "is-active")}
               onClick={() => startTransition(() => onSelect(metricId))}
             >

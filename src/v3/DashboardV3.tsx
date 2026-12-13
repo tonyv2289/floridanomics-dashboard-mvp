@@ -10,14 +10,14 @@ import {
   isInnovationMetricId,
 } from "../lib/dashboard";
 import { trackDashboardView } from "../lib/analytics";
-import { sectionForTab, SECTION_TABS, type CompetitionViewId, type V3TabId } from "./constants";
+import { sectionForTab, SECTION_TABS, COMPETITION_VIEW_OPTIONS, type CompetitionViewId, type V3TabId } from "./constants";
 import { SiteNav } from "../components/SiteNav";
 import { isCompetitionViewId, isV3TabId, readSearchParam } from "./url";
 import { SourceFooter, TabNav } from "./primitives";
 import { SignupForm } from "../components/SignupForm";
 import { BriefTab } from "./BriefTab";
 import { LensTab } from "./LensTab";
-import { isLensId, type LensId } from "./lenses";
+import { getLens, isLensId, type LensId } from "./lenses";
 import {
   DEFAULT_TALENT_CLUSTER_ID,
   filterTalentClusters,
@@ -41,6 +41,7 @@ const InnovationTab = lazy(() => import("./InnovationTab").then((m) => ({ defaul
 const TradeTab = lazy(() => import("./TradeTab").then((m) => ({ default: m.TradeTab })));
 import type { InnovationMetricId } from "../types/dashboard";
 import "./dashboard-v3.css";
+import "./sections.css";
 
 function DashboardV3() {
   const { data, error, status } = useDashboardData();
@@ -86,6 +87,14 @@ function DashboardV3() {
     visibleTalentClusters.some((cluster) => cluster.id === selectedTalentClusterId)
       ? selectedTalentClusterId
       : (visibleTalentClusters[0]?.id ?? DEFAULT_TALENT_CLUSTER_ID);
+
+  useEffect(() => {
+    const section = SECTION_TABS[sectionForTab(activeTab)].find((tab) => tab.id === activeTab);
+    const detail = activeTab === "competition"
+      ? COMPETITION_VIEW_OPTIONS.find((view) => view.id === activeCompetitionView)?.label
+      : activeTab === "lens" ? getLens(activeLens).label : null;
+    document.title = [detail, section?.label, "Floridanomics"].filter(Boolean).join(" | ");
+  }, [activeTab, activeCompetitionView, activeLens]);
 
   // A link such as ?tab=evidence#corrections arrives before the tab's content has loaded, and the URL
   // sync below used to drop the hash. Keep the hash on the first sync, then scroll once the section exists.
@@ -217,9 +226,6 @@ function DashboardV3() {
     <><SiteNav active={sectionForTab(activeTab)} /><main className="v3-root" id="v3-main">
       <div className="v3-shell">
         <TabNav activeTab={activeTab} onChange={setActiveTab} />
-        {!(["brief", "policy", "evidence", "capex", "ecosystem"].includes(activeTab)) && (
-          <h1 className="v3-visually-hidden">{SECTION_TABS[sectionForTab(activeTab)].find((tab) => tab.id === activeTab)?.label}</h1>
-        )}
         {(activeTab === "brief" || activeTab === "scorecard") && (
           <div className="v3-dates">
             <span>Labor · {data.asOfLaborMarket} &nbsp; / &nbsp; Population · {data.asOfPopulation}</span>

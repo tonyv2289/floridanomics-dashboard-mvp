@@ -17,13 +17,13 @@
     <style>
       :root {
         --navy: #02060d;
-        --panel: #0a1024;
-        --panel-2: #111934;
+        --panel: #091320;
+        --panel-2: #101e2d;
         --text: #e8eef9;
         --muted: #94a3b8;
         --line: rgba(148, 163, 184, 0.2);
         --sun: #ff8f3f;
-        --good: #3ee8b0;
+        --good: #6ed6ac;
       }
 
       * {
@@ -251,8 +251,18 @@
         }
       }
     </style>
+    <link rel="stylesheet" href="/reader.css" />
   </head>
   <body>
+    <nav class="reader-nav" aria-label="Floridanomics">
+      <div>
+        <a href="/" class="reader-home" aria-label="Floridanomics home"><img src="/favicon.svg" width="38" height="38" alt="" />FLORIDA<span>NOMICS</span></a>
+        <a href="/?view=briefing">Briefing</a>
+        <a class="reader-wide" href="/?view=atlas">Regions</a>
+        <a class="reader-wide" href="/counties/">Counties</a>
+        <a class="reader-wide" href="/?view=dashboard&amp;tab=evidence">Sources</a>
+      </div>
+    </nav>
     <main class="shell">
       <header class="masthead">
         <div>

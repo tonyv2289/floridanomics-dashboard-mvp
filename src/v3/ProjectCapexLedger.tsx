@@ -67,14 +67,14 @@ function ProjectRows({ dataset, projectIds }: { dataset: DashboardDataset; proje
           </div>
           <div className="v3-capex-cell v3-capex-stage-cell" data-label="Stage">
             <b className={clsx("v3-capex-stage", `is-${project.stage}`)}>{formatProjectStage(project.stage)}</b>
-            <small>{new Date(`${project.announcedDate}T00:00:00Z`).toLocaleDateString("en-US", {
+            <small>Announced {new Date(`${project.announcedDate}T00:00:00Z`).toLocaleDateString("en-US", {
               month: "short",
               year: "numeric",
               timeZone: "UTC",
             })}</small>
           </div>
           <details className="v3-capex-detail">
-            <summary>Our read</summary>
+            <summary>Details & sources · Checked {project.lastVerifiedDate}</summary>
             <div>
               <p>{project.strategicRead}</p>
               <dl>
@@ -86,7 +86,7 @@ function ProjectRows({ dataset, projectIds }: { dataset: DashboardDataset; proje
                   <dt>Expected operation</dt>
                   <dd>
                     {project.expectedOperationalDate === null
-                      ? "Not disclosed"
+                      ? (project.expectedOperationalWindow ?? "Not disclosed")
                       : new Date(`${project.expectedOperationalDate}T00:00:00Z`).toLocaleDateString("en-US", {
                           month: "short",
                           year: "numeric",
@@ -138,17 +138,10 @@ export function ProjectCapexLedger({ dataset, compact = false }: { dataset: Dash
 
   return (
     <Frame label="Project capex ledger">
-      <div className="v3-panel-head v3-capex-head">
-        <div>
-          <h2>{ledger.headline}</h2>
-          <p>{ledger.summary}</p>
-        </div>
-        <div className="v3-panel-number">
-          <strong>{ledger.projects.length}</strong>
-          <span>verified projects</span>
-        </div>
-      </div>
-
+      <details className="v3-method">
+        <summary>What the totals include</summary>
+        <p>{ledger.summary}</p>
+      </details>
       <div className="v3-capex-scoreboard">
         <LedgerMetric
           label="Florida disclosed"
@@ -156,9 +149,9 @@ export function ProjectCapexLedger({ dataset, compact = false }: { dataset: Dash
           note={`${ledger.projects.filter((project) => project.isFlorida).length} named projects`}
         />
         <LedgerMetric
-          label="Florida converted"
+          label="Building or operating"
           value={`${Math.round(summary.floridaConvertedShare * 100)}%`}
-          note={`${formatCapexMillions(summary.floridaConvertedCapex)} building or operating`}
+          note={`${formatCapexMillions(summary.floridaConvertedCapex)} of disclosed Florida capital`}
         />
         <LedgerMetric
           label="Largest peer project"
@@ -173,7 +166,7 @@ export function ProjectCapexLedger({ dataset, compact = false }: { dataset: Dash
           }
         />
         <LedgerMetric
-          label="Florida direct jobs"
+          label="Florida jobs announced"
           value={summary.floridaAnnouncedJobs.toLocaleString("en-US")}
           note={`Wages disclosed for ${summary.floridaWageDisclosureCount} Florida ${summary.floridaWageDisclosureCount === 1 ? "project" : "projects"}`}
         />

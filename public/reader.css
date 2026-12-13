@@ -1,0 +1,35 @@
+/* Shared navigation for the standalone pages and published research. */
+.reader-nav {
+  background: #02060d;
+  border-bottom: 1px solid #263748;
+  font: 600 0.9rem/1.45 "Manrope", "Avenir Next", system-ui, sans-serif;
+}
+.reader-nav > div {
+  width: min(90%, 1240px);
+  margin: 0 auto;
+  min-height: 72px;
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 3vw, 38px);
+}
+.reader-nav a { color: #bfccda; text-decoration: none; padding: 12px 0; }
+.reader-nav a:hover, .reader-nav .reader-home span { color: #ff8f3f; }
+.reader-nav a:focus-visible { outline: 2px solid #ff8f3f; outline-offset: 2px; }
+.reader-nav .reader-home {
+  color: #e8eef9;
+  margin-right: auto;
+  display: flex;
+  align-items: center;
+  font: 800 clamp(15px, 2vw, 20px)/1 "Sora", "Avenir Next", system-ui, sans-serif;
+  letter-spacing: .01em;
+}
+.reader-home img { margin-right: 7px; }
+.reader-nav + main:not(.shell) { padding-top: clamp(32px, 5vw, 68px); }
+.reader-nav + main:not(.shell) .kicker { margin: 0; color: #ff8f3f; }
+.reader-nav + main h1 { text-wrap: balance; overflow-wrap: anywhere; }
+@media (max-width: 640px) {
+  .reader-nav > div { min-height: 60px; gap: 10px; }
+  .reader-nav .reader-wide { display: none; }
+  .reader-home img { width: 26px; height: 26px; }
+}
+@media print { .reader-nav { display: none; } }

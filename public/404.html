@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://plausible.io; script-src-attr 'none'; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'; connect-src 'self' https://plausible.io; object-src 'none'; frame-src 'none'; upgrade-insecure-requests" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://plausible.io; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'; connect-src 'self' https://plausible.io; object-src 'none'; frame-src 'none'; upgrade-insecure-requests" />
     <meta name="referrer" content="no-referrer" />
     <meta name="robots" content="noindex" />
     <title>Page not found | Floridanomics</title>
@@ -20,8 +20,6 @@
         -webkit-font-smoothing: antialiased;
       }
       main { box-sizing: border-box; max-width: 720px; margin: 0 auto; padding: 72px clamp(16px, 5vw, 48px); }
-      .brand { font: 800 15px/1 "Sora", "Avenir Next", "Segoe UI", system-ui, sans-serif; letter-spacing: 0.16em; color: #e8eef9; text-decoration: none; }
-      .brand span { color: #ff8f3f; }
       .kicker { margin: 56px 0 0; font: 600 11px/1.4 inherit; letter-spacing: 0.12em; text-transform: uppercase; color: #94a3b8; }
       h1 { margin: 12px 0 0; font: 800 clamp(36px, 7vw, 56px)/1.05 "Sora", "Avenir Next", "Segoe UI", system-ui, sans-serif; letter-spacing: -0.03em; }
       p { max-width: 52ch; margin: 18px 0 0; }
@@ -32,10 +30,19 @@
       a.row:hover { color: #ff8f3f; }
       a:focus-visible { outline: 2px solid #ff8f3f; outline-offset: 3px; border-radius: 4px; }
     </style>
+    <link rel="stylesheet" href="/reader.css" />
   </head>
   <body>
+    <nav class="reader-nav" aria-label="Floridanomics">
+      <div>
+        <a href="/" class="reader-home" aria-label="Floridanomics home"><img src="/favicon.svg" width="38" height="38" alt="" />FLORIDA<span>NOMICS</span></a>
+        <a href="/?view=briefing">Briefing</a>
+        <a class="reader-wide" href="/?view=atlas">Regions</a>
+        <a class="reader-wide" href="/counties/">Counties</a>
+        <a class="reader-wide" href="/?view=dashboard&amp;tab=evidence">Sources</a>
+      </div>
+    </nav>
     <main>
-      <a class="brand" href="/">FLORIDA<span>NOMICS</span></a>
       <p class="kicker">404</p>
       <h1>This page isn't here.</h1>
       <p>The link may be old or mistyped. Florida's economy is one click away.</p>

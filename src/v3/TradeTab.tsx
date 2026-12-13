@@ -1,3 +1,4 @@
+import { SectionLead } from "./SectionLead";
 import {
   Bar,
   BarChart,
@@ -7,23 +8,34 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
-import { formatTradeHero, formatUsdMillions } from "../lib/dashboard";
+import { formatDateLabel, formatTradeHero, formatUsdMillions } from "../lib/dashboard";
 import { TOOLTIP_ITEM_STYLE, TOOLTIP_LABEL_STYLE, TOOLTIP_STYLE } from "./constants";
 import { Frame, InsightBlock } from "./primitives";
 import type { DashboardDataset } from "../types/dashboard";
 
 export function TradeTab({ dataset }: { dataset: DashboardDataset }) {
+  const exports = dataset.trade.heroMetrics.find((metric) => metric.id === "totalExports");
   return (
     <>
-      <Frame label="Trade read">
-        <div className="v3-panel-head">
-          <div>
-            <h2>{dataset.trade.headline}</h2>
-<p>{dataset.trade.narrative.headline}</p>
-            <p>Annual figures for 2025, from the state's April 1, 2026 release. They are not current monthly exports.</p>
-          </div>
-        </div>
-
+      <SectionLead
+        section="Trade"
+        period={`Annual release · ${formatDateLabel(dataset.trade.releaseDate)}`}
+        title={
+          exports ? (
+            <>
+              Florida exported <em>{formatTradeHero(exports.value, exports.unit)}</em> in goods in{" "}
+              {dataset.trade.asOf.split(";")[0].replace("Calendar year ", "")}
+            </>
+          ) : (
+            dataset.trade.headline
+          )
+        }
+        landmark="tampa-bay"
+      >
+        The export figure counts goods shipped from Florida. The larger port and airport total includes imports
+        and goods produced elsewhere. <a href={dataset.trade.releaseUrl}>FloridaCommerce ↗</a>
+      </SectionLead>
+      <Frame label="Exports and trade programs">
         <div className="v3-stat-grid">
           {dataset.trade.heroMetrics.map((metric) => (
             <article key={metric.id} className="v3-stat-card">
@@ -42,7 +54,9 @@ export function TradeTab({ dataset }: { dataset: DashboardDataset }) {
           <div className="v3-table">
             {dataset.trade.topMarkets.map((market) => (
               <div key={market.country} className="v3-table-row is-static">
-                <span>{market.rank}. {market.country}</span>
+                <span>
+                  {market.rank}. {market.country}
+                </span>
                 <strong>{market.region}</strong>
                 <small>gateway market</small>
               </div>
@@ -69,7 +83,10 @@ export function TradeTab({ dataset }: { dataset: DashboardDataset }) {
                   height={82}
                   tick={{ fill: "#94a3b8", fontSize: 11 }}
                 />
-                <YAxis tick={{ fill: "#94a3b8", fontSize: 11 }} tickFormatter={(value) => `$${Number(value).toFixed(0)}B`} />
+                <YAxis
+                  tick={{ fill: "#94a3b8", fontSize: 11 }}
+                  tickFormatter={(value) => `$${Number(value).toFixed(0)}B`}
+                />
                 <Tooltip
                   contentStyle={TOOLTIP_STYLE}
                   labelStyle={TOOLTIP_LABEL_STYLE}
@@ -93,7 +110,10 @@ export function TradeTab({ dataset }: { dataset: DashboardDataset }) {
           <article className="v3-stat-card">
             <span>Sales generated</span>
             <strong>{formatUsdMillions(dataset.trade.selectFlorida.salesGeneratedUsdMillions)}+</strong>
-<p>Export sales reported by participating firms for the period shown, tracked separately from statutory EDR return-on-investment scoring.</p>
+            <p>
+              Export sales reported by participating firms for the period shown, tracked separately from statutory
+              EDR return-on-investment scoring.
+            </p>
           </article>
           {dataset.trade.selectFlorida.showResults.map((show) => (
             <article key={show.id} className="v3-stat-card">

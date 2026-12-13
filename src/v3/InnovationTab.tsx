@@ -25,8 +25,8 @@ export function InnovationTab({
     <>
       <ChartPanel
         metric={selectedMetric}
-        title="Start with new business applications."
-        note="Business applications and jobs by sector measure different things. Neither one is a full count of innovation."
+        title="Innovation in Florida"
+        note="Choose an indicator below to compare business formation, employment, and economic output over time."
         accent="teal"
       />
 
@@ -38,6 +38,7 @@ export function InnovationTab({
               <button
                 key={metricId}
                 type="button"
+                aria-pressed={selectedMetricId === metricId}
                 className={clsx("v3-toggle-card", selectedMetricId === metricId && "is-active")}
                 onClick={() => startTransition(() => onSelectMetric(metricId))}
               >
