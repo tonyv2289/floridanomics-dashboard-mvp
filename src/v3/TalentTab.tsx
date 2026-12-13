@@ -1,3 +1,4 @@
+import { SectionLead } from "./SectionLead";
 import projections from "../../public/data/florida-projections.json";
 import { useMemo, type CSSProperties } from "react";
 import clsx from "clsx";
@@ -60,14 +61,26 @@ function coverageLabel(cluster: TalentCluster): string {
 
 function TalentHero({ dataset }: { dataset: DashboardDataset }) {
   const summary = summarizeTalentMatch(dataset.talent);
+  const [first] = dataset.talent.clusters;
+  const outlook = first ? `${first.demand.baseYear}–${first.demand.projectedYear}` : "";
 
   return (
-    <Frame label="Talent Match">
-      <div className="v3-talent-hero">
-        <div>
-          <h2>{dataset.talent.headline}</h2>
-          <p>{dataset.talent.summary}</p>
-        </div>
+    <>
+      <SectionLead
+        section="Talent & wages"
+        period="Occupational projections"
+        title={
+          <>
+            Florida’s <em>workforce pipeline</em>
+          </>
+        }
+        landmark="north-central"
+      >
+        Compare O*NET’s {outlook} opening estimates with outcomes for selected Florida public university
+        graduates. Choose a pathway to see FloridaCommerce’s separate {projections.baseYear}–
+        {projections.projectedYear} forecast.
+      </SectionLead>
+      <Frame label="Selected occupations and degree programs">
         <dl className="v3-talent-scoreboard">
           <div>
             <dt>Pathways</dt>
@@ -78,7 +91,7 @@ function TalentHero({ dataset }: { dataset: DashboardDataset }) {
             <dd>{formatNumber(summary.totalAnnualOpenings)}</dd>
           </div>
           <div>
-            <dt>Covered graduates</dt>
+            <dt>Graduates · {first?.pipeline.academicYear}</dt>
             <dd>{formatNumber(summary.coveredGraduates)}</dd>
           </div>
           <div>
@@ -86,11 +99,11 @@ function TalentHero({ dataset }: { dataset: DashboardDataset }) {
             <dd>{formatCurrency(summary.weightedAverageWage)}</dd>
           </div>
         </dl>
-      </div>
-      <p className="v3-talent-caveat">
-        <strong>Read this as a partial count.</strong> {dataset.talent.coverageNote}
-      </p>
-    </Frame>
+        <p className="v3-talent-caveat">
+          <strong>Read this as a partial count.</strong> {dataset.talent.coverageNote}
+        </p>
+      </Frame>
+    </>
   );
 }
 

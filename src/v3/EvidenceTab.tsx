@@ -1,5 +1,9 @@
 import { formatDateLabel } from "../lib/dashboard";
 import type { DashboardDataset, SourceClassification } from "../types/dashboard";
+import { EDR_YTD } from "./edr-revenue-model";
+import { SectionLead } from "./SectionLead";
+import projections from "../../public/data/florida-projections.json";
+import countyEconomy from "../../public/data/county-economy.json";
 import { EvidenceExport } from "./EvidenceExport";
 import { Frame } from "./primitives";
 import { FreshnessNotice } from "../components/FreshnessNotice";
@@ -19,6 +23,28 @@ function nextOrUnscheduled(value: string | null): string {
 }
 
 export function EvidenceTab({ dataset }: { dataset: DashboardDataset }) {
+  const reports = [
+    ["State jobs and unemployment", dataset.asOfLaborMarket, "BLS calendar", releaseCalendar.sourceUrl],
+    [
+      "Business applications",
+      formatDateLabel(dataset.innovation.metrics.businessApplications.latest.date, {
+        month: "long",
+        year: "numeric",
+      }),
+      "Census via FRED",
+      "https://fred.stlouisfed.org/series/BABATOTALSAFL",
+    ],
+    ["County jobs and wages", regionalEconomy.period, "BLS · CSV", regionalEconomy.sourceUrl],
+    ["County GDP", countyEconomy.annual[0].year, "BEA · ZIP", countyEconomy.sources.gdp],
+    ["Net general revenue", EDR_YTD.period, "Florida EDR · PDF", EDR_YTD.report.url],
+    ["Merchandise exports", dataset.trade.asOf.split(";")[0], "FloridaCommerce", dataset.trade.releaseUrl],
+    [
+      "Occupational projections",
+      `${projections.baseYear}–${projections.projectedYear}`,
+      "FloridaCommerce · XLSX",
+      projections.url,
+    ],
+  ];
   const sourceCounts = dataset.sources.reduce<Record<SourceClassification, number>>(
     (counts, source) => {
       if (source.classification) {
@@ -31,36 +57,26 @@ export function EvidenceTab({ dataset }: { dataset: DashboardDataset }) {
 
   return (
     <>
-      <header className="v3-section-hero v3-trust-hero">
-        <div>
-          <p className="v3-kicker">Evidence</p>
-          <h1>Each number shows its date, its source, and whether it can still be revised.</h1>
-          <p>
-            Floridanomics shows the period each number describes and the day it was released. Official data,
-            outside analysis, and our own reading are labeled separately.
-          </p>
-        </div>
-        <dl>
-          <div>
-            <dt>Data updated</dt>
-            <dd>{formatDateLabel(dataset.generatedAt, SHORT_DATE)}</dd>
+      <SectionLead section="Sources" period={`Data compiled ${formatDateLabel(dataset.generatedAt, SHORT_DATE)}`}
+        title={<>What period does each <em>number cover?</em></>} landmark="southwest">
+        Florida’s monthly jobs report, quarterly wage records, and annual county GDP arrive on different schedules.{" "}
+        <a href="#freshness">Check release dates ↓</a>
+      </SectionLead>
+      <section aria-label="Reporting periods" className="v3-report-index">
+        {reports.map(([name, period, source, url]) => (
+          <div key={name}>
+            <strong>{name}</strong><span>{period}</span>
+            <a href={url}>{source} ↗</a>
           </div>
-          <div>
-            <dt>Latest labor period</dt>
-            <dd>{dataset.asOfLaborMarket}</dd>
-          </div>
-          <div>
-            <dt>Methodology</dt>
-            <dd>{formatDateLabel(dataset.trust.methodologyVersion, SHORT_DATE)}</dd>
-          </div>
-        </dl>
-      </header>
+        ))}
+      </section>
+      <p className="v3-method-date">Methodology updated {formatDateLabel(dataset.trust.methodologyVersion, SHORT_DATE)}</p>
 
       {dataset.trust.review ? (
         <Frame label="Editorial and data review">
           <h2>Reviewed {formatDateLabel(dataset.trust.review.reviewedAt)}</h2>
           <p>{dataset.trust.review.summary}</p>
-          <dl>{dataset.trust.review.sections.map((section) => <div key={section.label}><dt>{section.label}</dt><dd>{section.note}</dd></div>)}</dl>
+          <dl className="v3-review-notes">{dataset.trust.review.sections.map((section) => <div key={section.label}><dt>{section.label}</dt><dd>{section.note}</dd></div>)}</dl>
         </Frame>
       ) : null}
 
@@ -77,7 +93,7 @@ export function EvidenceTab({ dataset }: { dataset: DashboardDataset }) {
       <Frame label="Release calendar">
         <div className="v3-panel-head">
           <div>
-            <h2>A source with no new data is different from a refresh that failed.</h2>
+            <h2>When is the next release?</h2>
             <p>The calendar identifies the latest official period and the next expected publication window.</p>
           </div>
         </div>

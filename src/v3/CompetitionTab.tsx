@@ -1,4 +1,5 @@
-import { startTransition } from "react";
+import { SectionLead, ViewChooser } from "./SectionLead";
+import { formatDateLabel } from "../lib/dashboard";
 import clsx from "clsx";
 import {
   formatNullablePercent,
@@ -18,58 +19,120 @@ import { GovernmentGrantsLedger } from "./GovernmentGrantsLedger";
 import { StateInvestmentView } from "./StateInvestmentView";
 import type { DashboardDataset } from "../types/dashboard";
 
-function CompetitionHero({ dataset }: { dataset: DashboardDataset }) {
-  const competition = dataset.competition;
-  const floridaFdi = competition.fdiScoreboard.observatory.deltas.find((state) => state.id === "FL");
-
-  return (
-    <Frame label="State competition terminal">
-      <div className="v3-competition-hero">
-        <div className="v3-competition-hero-main">
-          <h2>{competition.headline}</h2>
-          <p>{competition.summary}</p>
-          <p className="v3-competition-caveat">{competition.publicationNote}</p>
-        </div>
-
-        <aside className="v3-competition-scorecard">
-          <span>Florida new FDI, 2025</span>
-          <strong>{formatNullableUsdBillions(floridaFdi?.latestExpendituresUsdBillions ?? null)}</strong>
-          <p>{competition.fdiScoreboard.summary}</p>
-          {floridaFdi ? <CompetitionSourceList dataset={dataset} sourceIds={floridaFdi.sourceIds} /> : null}
-        </aside>
-      </div>
-    </Frame>
-  );
+function reviewPeriod(entries: { lastVerifiedDate: string }[]) {
+  const dates = entries.map((entry) => entry.lastVerifiedDate).sort();
+  if (!dates.length) return "Selected records";
+  return dates[0] === dates[dates.length - 1]
+    ? `Reviewed ${formatDateLabel(dates[0])}`
+    : "Review dates vary by record";
 }
 
-function CompetitionViewMenu({
-  activeView,
-  onChange,
-}: {
-  activeView: CompetitionViewId;
-  onChange: (view: CompetitionViewId) => void;
-}) {
-  return (
-    <nav className="v3-competition-menu" aria-label="Competition views">
-      <div>
-        <span>Competition menu</span>
-        <strong>Choose a Comparison</strong>
-      </div>
-      <div>
-        {COMPETITION_VIEW_OPTIONS.map((view) => (
-          <button
-            key={view.id}
-            type="button"
-            className={clsx("v3-competition-menu-button", activeView === view.id && "is-active")}
-            onClick={() => startTransition(() => onChange(view.id))}
-          >
-            <span>{view.label}</span>
-            <small>{view.line}</small>
-          </button>
-        ))}
-      </div>
-    </nav>
-  );
+function CompetitionHero({ dataset, view }: { dataset: DashboardDataset; view: CompetitionViewId }) {
+  const { stateInvestment, metroComparison, internationalMetroComparison, fdiScoreboard } = dataset.competition;
+  const { projects } = dataset.terminal.projectLedger;
+  const { awards } = dataset.terminal.governmentGrantsLedger;
+  const florida = fdiScoreboard.observatory.deltas.find((state) => state.id === "FL");
+  switch (view) {
+    case "states":
+      return (
+        <SectionLead
+          section="State comparison"
+          period={
+            stateInvestment ? `Through ${formatDateLabel(stateInvestment.evidenceCutoff)}` : "Selected states"
+          }
+          title={
+            <>
+              How does Florida compete for <em>investment?</em>
+            </>
+          }
+          landmark="panhandle"
+        >
+          Compare Florida with {stateInvestment?.peerStates.length ?? "other"} competing states on project size,
+          jobs, and the industries behind each deal.
+        </SectionLead>
+      );
+    case "projects":
+      return (
+        <SectionLead
+          section="Capital investment"
+          period={reviewPeriod(projects)}
+          title={
+            <>
+              <em>{projects.filter((project) => project.isFlorida).length} Florida projects</em> in focus
+            </>
+          }
+          landmark="space-coast"
+        >
+          Follow {projects.length} selected projects in Florida and competing states from announcement to
+          operation. Compare disclosed investment, jobs promised, and progress at each site.
+        </SectionLead>
+      );
+    case "grants":
+      return (
+        <SectionLead
+          section="Government awards"
+          period={reviewPeriod(awards)}
+          title={
+            <>
+              What did <em>public funding</em> deliver?
+            </>
+          }
+          landmark="northeast"
+        >
+          Trace {awards.length} selected awards in Florida and competing states. Compare the public contribution
+          with documented investment and jobs.
+        </SectionLead>
+      );
+    case "metro":
+      return (
+        <SectionLead
+          section="U.S. metros"
+          period={metroComparison.asOf.split(";")[0]}
+          title={
+            <>
+              <em>{metroComparison.regions.length} labor markets</em> side by side
+            </>
+          }
+          landmark="south-florida"
+        >
+          Compare local hiring conditions using the same federal survey for each metro. These figures retain
+          seasonal changes.
+        </SectionLead>
+      );
+    case "international":
+      return (
+        <SectionLead
+          section="International metros"
+          period={internationalMetroComparison.asOf.split("; ").at(-1) ?? "Selected case studies"}
+          title={
+            <>
+              What can Florida learn from <em>other cities?</em>
+            </>
+          }
+          landmark="tampa-bay"
+        >
+          Explore how {internationalMetroComparison.regions.length} cities attract investment through ports,
+          talent, technology, and public policy. Each profile includes its own sources.
+        </SectionLead>
+      );
+    case "fdi":
+      return (
+        <SectionLead
+          section="Foreign direct investment"
+          period="BEA · 2025"
+          title={
+            <>
+              Florida drew <em>{formatNullableUsdBillions(florida?.latestExpendituresUsdBillions ?? null)}</em> in
+              new FDI
+            </>
+          }
+          landmark="south-florida"
+        >
+          {fdiScoreboard.summary}
+          {florida && <CompetitionSourceList dataset={dataset} sourceIds={florida.sourceIds} />}
+        </SectionLead>
+      );
+  }
 }
 
 function MetroCompetitionView({
@@ -85,18 +148,11 @@ function MetroCompetitionView({
 }) {
   return (
     <Frame label={label}>
-      <div className="v3-panel-head">
-        <div>
-          <h2>{comparison.headline}</h2>
-          <p>{comparison.summary}</p>
-          <p>{comparison.asOf}</p>
-        </div>
-        <div className="v3-panel-number">
-          <strong>{comparison.regions.length}</strong>
-          <span>regions compared</span>
-        </div>
-      </div>
-
+      <details className="v3-method">
+        <summary>How to compare these metros</summary>
+        <p>{comparison.summary}</p>
+        <p>{comparison.asOf}</p>
+      </details>
       <div className="v3-metro-competition-grid">
         {comparison.regions.map((region) => (
           <article key={region.id} className={clsx("v3-metro-competition-card", `momentum-${region.momentum}`)}>
@@ -198,13 +254,6 @@ function FdiScoreboard({ dataset }: { dataset: DashboardDataset }) {
 
   return (
     <Frame label="FDI scoreboard">
-      <div className="v3-panel-head">
-        <div>
-          <h2>{dataset.competition.fdiScoreboard.headline}</h2>
-          <p>{dataset.competition.fdiScoreboard.summary}</p>
-        </div>
-      </div>
-
       <div className="v3-fdi-observatory">
         <div className="v3-fdi-observatory-head">
           <div>
@@ -286,8 +335,8 @@ export function CompetitionTab({
 }) {
   return (
     <>
-      <CompetitionHero dataset={dataset} />
-      <CompetitionViewMenu activeView={activeView} onChange={onSelectView} />
+      <ViewChooser label="Comparison" options={COMPETITION_VIEW_OPTIONS} active={activeView} onChange={onSelectView} />
+      <CompetitionHero dataset={dataset} view={activeView} />
       {activeView === "states" ? <StateInvestmentView dataset={dataset} /> : null}
       {activeView === "projects" ? <ProjectCapexLedger dataset={dataset} /> : null}
       {activeView === "grants" ? <GovernmentGrantsLedger dataset={dataset} /> : null}
@@ -303,8 +352,8 @@ export function CompetitionTab({
       ) : null}
       {activeView === "fdi" ? (
         <>
-          <FederalDataSpine dataset={dataset} />
           <FdiScoreboard dataset={dataset} />
+          <FederalDataSpine dataset={dataset} />
         </>
       ) : null}
     </>

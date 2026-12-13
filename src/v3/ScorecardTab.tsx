@@ -25,8 +25,8 @@ export function ScorecardTab({
     <>
       <ChartPanel
         metric={selectedMetric}
-        title="Start with the latest labor numbers."
-        note="The chart shows the measure you select. The table and sources below give the context."
+        title="Florida labor & population"
+        note="Choose a measure below to see its history. Labor figures are monthly and population estimates are annual."
       />
       <MetricTable dataset={dataset} selectedMetricId={selectedMetricId} onSelect={onSelectMetric} />
       <InsightBlock section={dataset.scorecard2030} />

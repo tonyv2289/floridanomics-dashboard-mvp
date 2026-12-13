@@ -38,16 +38,24 @@ export const EDR_FCST_START_INDEX = 20; // FY 2026-27
 export const EDR_FY2930_INDEX = 23;     // FY 2029-30 (LRO Year 3)
 export const EDR_LRO_FY2930_BASE_BALANCE_M = -1000; // Fall 2026 LRO projects just over $1.0B deficit in FY 2029-30
 
-export const EDR_YTD_SEP_2026 = {
-  period: "Jul-Sep 2026 (FY 2026-27 YTD)",
-  actualNetGR: 12186.7,
-  estimateNetGR: 11751.1,
-  overageNetGR: 435.7,
-  overagePct: 3.7,
-  citOverage: 488.5,
-  citYoYPct: 57.7,
-  salesOverage: -51.7,
-  docStampYoYPct: -35.6,
+// EDR Monthly Revenue Report, p. 2. Amounts in millions. The published
+// variance is independently rounded from the displayed receipts and estimate.
+export const EDR_YTD = {
+  period: "July to October 2026",
+  report: {
+    id: "monthly-oct-2026",
+    label: "Monthly Revenue Report (October 2026)",
+    url: "https://edr.state.fl.us/Content/revenues/reports/monthly-revenue-report/newsletters/nloct26.pdf",
+    dateNote: "Posted Dec. 3, 2026 · FY 2026–27 receipts through October",
+  },
+  actualNetGR: 16261.4,
+  estimateNetGR: 15385.9,
+  overageNetGR: 875.4,
+  overagePct: 5.7,
+  citOverage: 512.9,
+  citYoYPct: 52.7,
+  salesOverage: 122.5,
+  docStampYoYPct: -23.2,
 };
 
 export const EDR_TAX_HANDBOOK_2026_CARDS = [
@@ -90,12 +98,7 @@ export const EDR_SOURCES: EdrSourceLink[] = [
     url: "https://edr.state.fl.us/Content/revenues/reports/tax-handbook/taxhandbook.pdf",
     dateNote: "Posted Nov. 17, 2026; FY 26-27 All Funds ($130.54B) & Ad Valorem",
   },
-  {
-    id: "monthly-sep-2026",
-    label: "Monthly Revenue Report (Sep. 2026)",
-    url: "https://edr.state.fl.us/Content/revenues/reports/monthly-revenue-report/newsletters/nlsep26.pdf",
-    dateNote: "Posted Nov. 2, 2026; FY 26-27 YTD actual receipts (+$435.7M)",
-  },
+  EDR_YTD.report,
   {
     id: "lro-fall-2026",
     label: "Fall 2026 Long-Range Financial Outlook",

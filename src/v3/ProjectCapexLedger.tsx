@@ -138,17 +138,10 @@ export function ProjectCapexLedger({ dataset, compact = false }: { dataset: Dash
 
   return (
     <Frame label="Project capex ledger">
-      <div className="v3-panel-head v3-capex-head">
-        <div>
-          <h2>{ledger.headline}</h2>
-          <p>{ledger.summary}</p>
-        </div>
-        <div className="v3-panel-number">
-          <strong>{ledger.projects.length}</strong>
-          <span>verified projects</span>
-        </div>
-      </div>
-
+      <details className="v3-method">
+        <summary>What the totals include</summary>
+        <p>{ledger.summary}</p>
+      </details>
       <div className="v3-capex-scoreboard">
         <LedgerMetric
           label="Florida disclosed"
@@ -173,7 +166,7 @@ export function ProjectCapexLedger({ dataset, compact = false }: { dataset: Dash
           }
         />
         <LedgerMetric
-          label="Florida direct jobs"
+          label="Florida jobs announced"
           value={summary.floridaAnnouncedJobs.toLocaleString("en-US")}
           note={`Wages disclosed for ${summary.floridaWageDisclosureCount} Florida ${summary.floridaWageDisclosureCount === 1 ? "project" : "projects"}`}
         />

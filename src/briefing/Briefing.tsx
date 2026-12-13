@@ -46,6 +46,10 @@ function useWhatChanged(): WhatChangedPayload | null {
 }
 
 function Briefing() {
+  useEffect(() => {
+    document.title = "Florida economic briefing | Floridanomics";
+  }, []);
+
   const { data, error, status } = useDashboardData();
   const whatChanged = useWhatChanged();
 

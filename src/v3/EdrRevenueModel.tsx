@@ -7,7 +7,7 @@ import {
   EDR_REVENUE_ROWS,
   EDR_SOURCES,
   EDR_TAX_HANDBOOK_2026_CARDS,
-  EDR_YTD_SEP_2026,
+  EDR_YTD,
   computeModeledNetGR,
   formatBillions,
   formatSignedBillions,
@@ -140,13 +140,10 @@ export function EdrRevenueModel() {
               Adjust sales tax, corporate income tax, and other revenue growth to see how the outlook changes.
             </p>
           </div>
-          <div className="v3-edr-ytd-badge" title="Florida EDR September 2026 Monthly Revenue Report">
-            <span>FY 26-27 YTD Cash Pace (Jul-Sep)</span>
-            <strong>{formatSignedBillions(EDR_YTD_SEP_2026.overageNetGR)} vs. Aug. forecast</strong>
-            <small>
-              CIT +{formatBillions(EDR_YTD_SEP_2026.citOverage)} (+{EDR_YTD_SEP_2026.citYoYPct}% YoY) · Sales{" "}
-              {formatSignedBillions(EDR_YTD_SEP_2026.salesOverage)}
-            </small>
+          <div className="v3-edr-ytd-badge">
+            <span>Net general revenue · {EDR_YTD.period}</span>
+            <strong>{formatBillions(EDR_YTD.actualNetGR)} collected</strong>
+            <small>August forecast · {formatBillions(EDR_YTD.estimateNetGR)}</small>
           </div>
         </div>
 

@@ -33,7 +33,7 @@ export function AttentionStrip({ dataset, region }: { dataset: DashboardDataset;
       flags.push({
         label: metric.label,
         detail: `${formatMetricValue(metric, metric.latest.value)}, ${formatDelta(metric, metric.deltas.oneYear)} ${changeSpan(metric.latest.date, metric.deltas.oneYear)}`,
-        threshold: id === "unemploymentRate" ? "Triggered at +0.5 percentage points YoY" : "Triggered below 0 YoY",
+        threshold: id === "unemploymentRate" ? "Triggered by a rise of at least 0.5 percentage points" : "Triggered by a decline over the comparison period",
       });
     }
   }
@@ -46,39 +46,46 @@ export function AttentionStrip({ dataset, region }: { dataset: DashboardDataset;
         flags.push({
           label: `${metro.name} unemployment`,
           detail: `${metro.unemploymentRate.latest.value.toFixed(1)}%, up ${unemploymentDelta.toFixed(1)} points ${changeSpan(metro.unemploymentRate.latest.date, metro.unemploymentRate.deltas.oneYear)}`,
-          threshold: "Triggered at any YoY deterioration for the selected metro",
+          threshold: "Triggered by an increase in metro unemployment",
         });
       }
     }
   }
 
-  const regionLabel = region === "statewide" ? "Florida" : (dataset.metros.find((m) => m.id === region)?.name ?? "Florida");
+  const regionLabel =
+    region === "statewide" ? "Florida" : (dataset.metros.find((m) => m.id === region)?.name ?? "Florida");
+
+  if (!flags.length) {
+    return (
+      <p className="v3-alert-clear">
+        {regionLabel} · No labor alerts for {dataset.asOfLaborMarket}
+      </p>
+    );
+  }
 
   return (
     <Frame label="What needs your attention">
       <div className="v3-panel-head">
         <div>
-          <h2>{flags.length > 0 ? `${flags.length} threshold alert${flags.length > 1 ? "s" : ""}` : "No alerts this month"}</h2>
+          <h2>
+            {flags.length} threshold alert{flags.length > 1 ? "s" : ""}
+          </h2>
           <p>
-            {flags.length > 0
-              ? `For ${regionLabel}, these measures moved the wrong way in the latest data.`
-              : `For ${regionLabel}, no core labor measure crossed an alert threshold in the latest data.`}
+            {regionLabel} · {dataset.asOfLaborMarket}
           </p>
         </div>
       </div>
-      {flags.length > 0 ? (
-        <ul className="v3-attention-list">
-          {flags.map((flag) => (
-            <li key={flag.label}>
-              <span className="v3-attention-dot tone-warn" aria-hidden="true" />
-              <span>
-                  <strong>{flag.label}:</strong> {flag.detail}
-                  <small>{flag.threshold}</small>
-                </span>
-            </li>
-          ))}
-        </ul>
-      ) : null}
+      <ul className="v3-attention-list">
+        {flags.map((flag) => (
+          <li key={flag.label}>
+            <span className="v3-attention-dot tone-warn" aria-hidden="true" />
+            <span>
+              <strong>{flag.label}:</strong> {flag.detail}
+              <small>{flag.threshold}</small>
+            </span>
+          </li>
+        ))}
+      </ul>
     </Frame>
   );
 }

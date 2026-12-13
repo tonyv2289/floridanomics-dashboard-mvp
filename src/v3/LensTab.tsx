@@ -1,4 +1,4 @@
-import { startTransition } from "react";
+import { SectionLead, ViewChooser } from "./SectionLead";
 import clsx from "clsx";
 import {
   deltaTone,
@@ -14,29 +14,13 @@ import { LENSES, getLens, type LensId } from "./lenses";
 import { formatCapexMillions, formatProjectJobs, formatProjectStage } from "./project-ledger";
 import type { DashboardDataset } from "../types/dashboard";
 
-function LensMenu({ activeLens, onChange }: { activeLens: LensId; onChange: (lens: LensId) => void }) {
-  return (
-    <nav className="v3-competition-menu" aria-label="Industry lenses">
-      <div>
-        <span>Industry lenses</span>
-        <strong>The same data, read for your business.</strong>
-      </div>
-      <div>
-        {LENSES.map((lens) => (
-          <button
-            key={lens.id}
-            type="button"
-            className={clsx("v3-competition-menu-button", activeLens === lens.id && "is-active")}
-            onClick={() => startTransition(() => onChange(lens.id))}
-          >
-            <span>{lens.label}</span>
-            <small>{lens.line}</small>
-          </button>
-        ))}
-      </div>
-    </nav>
-  );
-}
+const landmarks = {
+  logistics: "tampa-bay",
+  construction: "northeast",
+  finance: "south-florida",
+  health: "north-central",
+  tech: "orlando-osceola",
+} as const;
 
 function sectorAsMetric(label: string): AnyMetric {
   return { label, unit: "thousands_jobs", trendDirection: "up_good" } as AnyMetric;
@@ -62,27 +46,24 @@ export function LensTab({
 
   return (
     <>
-      <LensMenu activeLens={activeLens} onChange={onSelectLens} />
-
-      <Frame label={lens.label}>
-        <div className="v3-panel-head">
-          <div>
-            <h2>{lens.headline}</h2>
-            <p>{lens.summary}</p>
-          </div>
-        </div>
-
+      <ViewChooser label="Industry" options={LENSES} active={activeLens} onChange={onSelectLens} />
+      <SectionLead
+        section={lens.label}
+        period={`Employment · ${dataset.asOfLaborMarket}`}
+        title={lens.headline}
+        landmark={landmarks[activeLens]}
+      >
+        {lens.summary}
+      </SectionLead>
+      <Frame label="Industry indicators">
         <div className="v3-stat-grid">
           {sectors.map((sector) => (
             <article key={sector.id} className="v3-stat-card">
               <span>{sector.label}</span>
               <strong>{formatCompact(sector.latest.value * 1000, 1)}</strong>
-              <p
-                className={clsx(
-                  `tone-${deltaTone(sectorAsMetric(sector.label), sector.deltas.oneYear)}`,
-                )}
-              >
-                {yearAgoLabel(sector.latest.date, sector.deltas.oneYear)} {formatDelta(sectorAsMetric(sector.label), sector.deltas.oneYear)}
+              <p className={clsx(`tone-${deltaTone(sectorAsMetric(sector.label), sector.deltas.oneYear)}`)}>
+                {yearAgoLabel(sector.latest.date, sector.deltas.oneYear)}{" "}
+                {formatDelta(sectorAsMetric(sector.label), sector.deltas.oneYear)}
               </p>
             </article>
           ))}
@@ -91,7 +72,8 @@ export function LensTab({
               <span>{metric.label}</span>
               <strong>{formatMetricValue(metric, metric.latest.value)}</strong>
               <p className={clsx(`tone-${deltaTone(metric, metric.deltas.oneYear)}`)}>
-                {yearAgoLabel(metric.latest.date, metric.deltas.oneYear)} {formatDelta(metric, metric.deltas.oneYear)}
+                {yearAgoLabel(metric.latest.date, metric.deltas.oneYear)}{" "}
+                {formatDelta(metric, metric.deltas.oneYear)}
               </p>
             </article>
           ))}

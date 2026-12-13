@@ -1,4 +1,6 @@
+import { SectionLead } from "./SectionLead";
 import type { DashboardDataset } from "../types/dashboard";
+import { EDR_YTD } from "./edr-revenue-model";
 import { EdrRevenueModel } from "./EdrRevenueModel";
 import { PolicyMemo } from "./PolicyMemo";
 import { Frame, TerminalSourceList } from "./primitives";
@@ -6,27 +8,20 @@ import { Frame, TerminalSourceList } from "./primitives";
 export function PolicyTab({ dataset }: { dataset: DashboardDataset }) {
   return (
     <>
-      <header className="v3-section-hero v3-policy-hero">
-        <div>
-          <p className="v3-kicker">Policy</p>
-          <h1>Judge policy by what gets built and what the jobs pay.</h1>
-          <p>{dataset.terminal.operatingQuestion}</p>
-        </div>
-        <dl>
-          <div>
-            <dt>EDR fiscal series</dt>
-            <dd>26 fiscal years</dd>
-          </div>
-          <div>
-            <dt>Active memos</dt>
-            <dd>{dataset.terminal.policyMemos.length}</dd>
-          </div>
-          <div>
-            <dt>Policy standard</dt>
-            <dd>Jobs + capacity</dd>
-          </div>
-        </dl>
-      </header>
+      <SectionLead
+        section="State revenue"
+        period={EDR_YTD.period}
+        title={
+          <>
+            Florida collected <em>${EDR_YTD.overageNetGR} million</em> above forecast
+          </>
+        }
+        landmark="northeast"
+      >
+        Net general revenue ran {EDR_YTD.overagePct}% ahead of the August forecast. Corporate income tax accounted
+        for ${EDR_YTD.citOverage} million of the difference and sales tax for ${EDR_YTD.salesOverage} million.{" "}
+        <a href={EDR_YTD.report.url}>Florida EDR report ↗</a>
+      </SectionLead>
 
       <EdrRevenueModel />
 

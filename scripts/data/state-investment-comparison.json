@@ -498,13 +498,13 @@
     }
   ],
   "dataCenters": {
-    "headline": "The AI data-center build-out has not reached Florida.",
+    "headline": "Florida data centers in the September 2026 review",
     "facts": [
       {
         "id": "hyperscale-campuses",
         "label": "Hyperscale data-center campuses in Florida",
         "value": "0",
-        "read": "None operating, under construction, or announced as of September 25, 2026. Florida's hyperscaler footprint is network and edge infrastructure, such as Google's Palm Coast cable hub and an AWS Local Zone in Miami.",
+        "read": "The September 25, 2026 review found no hyperscale campuses operating, under construction, or announced. Florida's hyperscaler footprint is network and edge infrastructure, such as Google's Palm Coast cable hub and an AWS Local Zone in Miami.",
         "sourceIds": [
           "si_google_sol",
           "si_aws_local_zones"

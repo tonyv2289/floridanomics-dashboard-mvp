@@ -144,17 +144,10 @@ export function GovernmentGrantsLedger({ dataset }: { dataset: DashboardDataset 
 
   return (
     <Frame label="Government awards ledger">
-      <div className="v3-panel-head v3-capex-head">
-        <div>
-          <h2>{ledger.headline}</h2>
-          <p>{ledger.summary}</p>
-        </div>
-        <div className="v3-panel-number">
-          <strong>{ledger.awards.length}</strong>
-          <span>verified awards</span>
-        </div>
-      </div>
-
+      <details className="v3-method">
+        <summary>What the totals include</summary>
+        <p>{ledger.summary}</p>
+      </details>
       <div className="v3-capex-scoreboard">
         <GrantMetric
           label="Florida named awards"

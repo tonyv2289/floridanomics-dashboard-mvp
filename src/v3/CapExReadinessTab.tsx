@@ -334,7 +334,7 @@ export function CapExReadinessTab() {
           <h3>Florida and five competitor states</h3>
           <small>Measured public indicators only &middot; Click any column header to sort</small>
         </div>
-        <div className="v3-table-scroll">
+        <div className="v3-table-scroll" tabIndex={0} role="region" aria-label="Peer comparison table">
           <table className="v3-capex-peer-table">
             <thead>
               <tr>
@@ -392,14 +392,14 @@ export function CapExReadinessTab() {
           </table>
         </div>
 
-        <div className="v3-capex-sector">
+        <div className="v3-capex-sector-mix">
           <div className="v3-capex-sector-head">
-            <h4>Why project counts alone mislead: sector mix and existing-firm expansion</h4>
+            <h4>How industry mix and expansions affect the count</h4>
             <small>
               Strict window: first announced January 2022 to September 2026 (Floridanomics inventory)
             </small>
           </div>
-          <div className="v3-table-scroll">
+          <div className="v3-table-scroll" tabIndex={0} role="region" aria-label="Sector mix table">
             <table className="v3-capex-sector-table">
               <thead>
                 <tr>

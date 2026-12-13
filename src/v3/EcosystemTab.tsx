@@ -12,6 +12,7 @@ import {
   type EcosystemAssetStatus,
   type EcosystemRegionId,
 } from "./florida-ecosystem";
+import { formatDateLabel } from "../lib/dashboard";
 import { readSearchParam } from "./url";
 
 type EcosystemSubView = "assets" | "institutions" | "corridors";
@@ -161,7 +162,7 @@ export function EcosystemTab() {
     <div className="v3-eco-root">
       <section className="v3-eco-hero" aria-label="Florida Ecosystem and Critical Infrastructure overview">
         <div className="v3-eco-hero-copy">
-          <p className="v3-eco-eyebrow">Florida infrastructure · Updated {ECOSYSTEM_META.updatedOn}</p>
+          <p className="v3-eco-eyebrow">Florida infrastructure · Updated {formatDateLabel(ECOSYSTEM_META.updatedOn, { month: "short", day: "numeric", year: "numeric" })}</p>
           <h1 className="v3-eco-h1">Where can Florida build?</h1>
           <p className="v3-eco-lead">Find sites by region, power supply, rail access, and port access.
             Check which assets are operating, under construction, or planned.</p>

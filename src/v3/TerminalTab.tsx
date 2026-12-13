@@ -1,3 +1,4 @@
+import { SectionLead } from "./SectionLead";
 import clsx from "clsx";
 import { deltaTone, formatDelta, formatMetricValue, yearAgoLabel } from "../lib/dashboard";
 import { CompetitionSourceList, Frame, TerminalSourceList } from "./primitives";
@@ -11,40 +12,39 @@ function TerminalHero({ dataset }: { dataset: DashboardDataset }) {
   const texas = dataset.strategy.peerStates.find((state) => state.id === "TX");
   const spread =
     florida && texas ? florida.unemploymentRate.latest.value - texas.unemploymentRate.latest.value : null;
-  const campuses = dataset.competition.stateInvestment?.dataCenters.facts.find((fact) => fact.id === "hyperscale-campuses");
+  const campuses = dataset.competition.stateInvestment?.dataCenters.facts.find(
+    (fact) => fact.id === "hyperscale-campuses",
+  );
 
   return (
-    <Frame label="Florida analysis">
-      <div className="v3-terminal-hero">
-        <div className="v3-terminal-hero-copy">
-          <h2>{terminal.headline}</h2>
-          <p>{terminal.thesis}</p>
-          <blockquote>{terminal.operatingQuestion}</blockquote>
+    <SectionLead
+      section="Analysis"
+      period={`Labor · ${dataset.asOfLaborMarket}`}
+      title={
+        <>
+          Where is investment <em>creating jobs?</em>
+        </>
+      }
+      landmark="orlando-osceola"
+    >
+      {terminal.thesis}
+      <div className="v3-analysis-data">
+        <div>
+          <span>Florida unemployment vs. Texas</span>
+          <strong>{spread === null ? "n/a" : `${spread >= 0 ? "+" : ""}${spread.toFixed(1)} pp`}</strong>
         </div>
-
-        <aside className="v3-terminal-score">
-          <span>AI infrastructure</span>
+        <div>
           {campuses ? (
             <>
-              <strong>{campuses.value} hyperscale campuses</strong>
-              <p>
-                {firstSentence(campuses.read)}{" "}
-                <a href="?tab=competition&competitionView=states">See the state comparison</a>
-              </p>
+              <span>{firstSentence(campuses.read)}</span>
+              <a href="?view=dashboard&tab=competition&competitionView=states">See the state comparison ↗</a>
             </>
           ) : (
-            <>
-              <strong>Research agenda</strong>
-              <p>A comparable Florida project-capacity inventory is needed before an investment gap can be measured.</p>
-            </>
+            <span>Comparable project data unavailable.</span>
           )}
-          <div className="v3-terminal-peer-read">
-            <small>FL vs TX unemployment spread</small>
-            <b>{spread === null ? "n/a" : `${spread >= 0 ? "+" : ""}${spread.toFixed(1)} pp`}</b>
-          </div>
-        </aside>
+        </div>
       </div>
-    </Frame>
+    </SectionLead>
   );
 }
 

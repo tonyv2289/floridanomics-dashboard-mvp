@@ -1458,7 +1458,7 @@ const TERMINAL_LAYER: Omit<TerminalLayer, "projectLedger" | "governmentGrantsLed
       id: "ai-capex-question",
       title: "Where Florida stands on AI infrastructure",
       briefCopy:
-        "Florida has no hyperscale campus operating, under construction, or announced. Whether it trails similar states on AI infrastructure overall still needs a complete, comparable project list.",
+        "The September 25, 2026 review found no hyperscale campuses operating, under construction, or announced. Whether it trails similar states on AI infrastructure overall still needs a complete, comparable project list.",
       exportUse:
         "Read alongside a dated, comparable inventory of capacity and project stages.",
       sourceIds: ["bls_state_april_2026", "cbre_h2_2025_data_centers", "jll_2026_global_data_center_outlook"],
