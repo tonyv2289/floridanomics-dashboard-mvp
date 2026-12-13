@@ -1,0 +1,389 @@
+/* The chart shares the county explorer's projection with a 14 × 37 inset.
+   The eight landmark miniatures are offline renders of the Atlas scenes. */
+.regional-explorer {
+  --map-sun: #ff984f;
+  --map-muted: #a7bcd0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.58fr) minmax(370px, 1fr);
+  align-items: start;
+  column-gap: clamp(1.5rem, 3.2vw, 3rem);
+  padding: 1.5rem 0;
+  border-top: 1px solid #23303f;
+}
+.regional-explorer button,
+.regional-explorer a {
+  cursor: pointer;
+  color: inherit;
+  font: inherit;
+  text-underline-offset: 0.24em;
+}
+.regional-explorer :is(a, button):focus-visible {
+  outline: 2px solid var(--map-sun);
+  outline-offset: 3px;
+}
+.regional-chart {
+  position: relative;
+  container-type: inline-size;
+  width: 100%;
+  aspect-ratio: 680 / 520;
+  isolation: isolate;
+}
+.regional-chart svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.regional-relief {
+  filter: drop-shadow(0 4px 8px #256b994d);
+  pointer-events: none;
+}
+.regional-counties,
+.regional-pin {
+  cursor: pointer;
+}
+.regional-counties {
+  fill: #45bbf53b;
+  stroke: #7ccafa;
+  stroke-opacity: 0.48;
+  stroke-width: 1;
+  transition:
+    fill 0.18s,
+    stroke 0.18s;
+}
+.regional-counties[data-active="true"] {
+  fill: #ed8c42;
+  stroke: #ffce99;
+  stroke-opacity: 1;
+  stroke-width: 1.5;
+  filter: drop-shadow(0 2px 3px #010a16b3);
+}
+.regional-pin {
+  color: #bbd7ef;
+}
+.regional-pin path {
+  fill: none;
+  stroke: currentColor;
+  stroke-opacity: 0.8;
+  stroke-width: 1.3;
+  stroke-linecap: round;
+}
+.regional-halo {
+  fill: #0218298a;
+  stroke: currentColor;
+  stroke-width: 1.3;
+}
+.regional-dot {
+  fill: #ebf9ff;
+  stroke: #061529;
+  stroke-width: 2;
+}
+.regional-pin[data-active="true"] {
+  color: var(--map-sun);
+}
+.regional-pin[data-active="true"] path {
+  stroke-width: 2.5;
+  stroke-opacity: 1;
+}
+.regional-pin[data-active="true"] .regional-dot {
+  fill: var(--map-sun);
+}
+.regional-pin[data-active="true"] .regional-halo {
+  fill: #061324;
+  stroke-width: 2;
+  r: 14px;
+}
+.regional-labels .regional-label {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0;
+  white-space: nowrap;
+  color: #e5f0fa;
+  font:
+    600 clamp(0.72rem, 2.4cqw, 1.125rem) / 1.2 Sora,
+    sans-serif;
+  letter-spacing: -0.035em;
+  background: none;
+  border: none;
+  text-shadow:
+    0 0 4px #02060d,
+    0 0 8px #02060d;
+}
+.regional-labels .regional-label[aria-pressed="true"] {
+  color: var(--map-sun);
+  font-weight: 700;
+}
+.regional-label[data-side="right"] {
+  transform: translateY(-50%);
+}
+.regional-label[data-side="left"] {
+  transform: translate(-100%, -50%);
+}
+.regional-label small {
+  display: none;
+}
+@container (min-width: 545px) {
+  .regional-label small {
+    position: absolute;
+    display: block;
+    top: calc(50% + 0.85em);
+    color: #a5bbce;
+    font:
+      600 max(0.73rem, 1.8cqw) Manrope,
+      sans-serif;
+    letter-spacing: 0;
+  }
+  .regional-label[data-side="left"] small {
+    right: 0;
+  }
+}
+.regional-chart .regional-model {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  bottom: 7%;
+  left: 0;
+  width: 27%;
+  color: #bdd9ed;
+  text-decoration: none;
+  font:
+    700 clamp(0.7rem, 1.95cqw, 0.92rem) / 1.4 Manrope,
+    sans-serif;
+}
+.regional-model img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.regional-model span {
+  border-bottom: 1px solid #47647e;
+}
+.regional-panel {
+  min-width: 0;
+  padding-top: clamp(0px, 10vw - 100px, 42px);
+}
+.regional-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: var(--map-sun);
+}
+.regional-nav > span:first-child {
+  margin-right: auto;
+}
+.regional-nav > span:nth-child(2) {
+  color: #dae4ee;
+  margin-right: 0.4rem;
+}
+.regional-nav > span {
+  font:
+    800 0.79rem Manrope,
+    sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+}
+.regional-nav span span {
+  color: var(--map-muted);
+}
+.regional-nav button {
+  display: grid;
+  place-content: center;
+  width: 44px;
+  height: 44px;
+  color: #e5eefb;
+  border: 1px solid #35495d;
+  border-radius: 50%;
+  background: #08121f;
+  font-size: 1.35rem;
+}
+.regional-panel h2 {
+  color: #f3f7ff;
+  margin: 0.9rem 0 0.7rem;
+  font:
+    700 clamp(1.85rem, 2.7vw, 2.45rem) / 1.15 Sora,
+    sans-serif;
+  letter-spacing: -0.05em;
+  text-wrap: balance;
+}
+.regional-panel .regional-dek {
+  margin: 0 0 1.45rem;
+  color: #c2d2e3;
+  font-size: 1rem;
+  line-height: 1.65;
+}
+.regional-panel table {
+  border-spacing: 0;
+  width: 100%;
+  text-align: right;
+  font-size: 0.92rem;
+}
+.regional-panel caption::before {
+  content: "";
+  display: inline-block;
+  width: 0.63rem;
+  height: 0.63rem;
+  margin-right: 0.48rem;
+  background: var(--map-sun);
+  border-radius: 2px;
+}
+.regional-panel caption {
+  text-align: left;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--map-muted);
+}
+.regional-panel :is(th, td) {
+  padding: 0.72rem 0;
+  border-bottom: 1px solid #25374a;
+  white-space: nowrap;
+}
+.regional-panel th:first-child {
+  text-align: left;
+}
+.regional-panel thead th {
+  font-size: 0.78rem;
+  line-height: 1.3;
+  color: var(--map-muted);
+  vertical-align: bottom;
+  font-weight: 600;
+}
+.regional-panel tbody a {
+  display: inline-flex;
+  align-items: center;
+  color: #aadaff;
+  text-decoration: none;
+  min-height: 32px;
+}
+.regional-panel tbody th {
+  padding-block: 0.38rem;
+}
+.regional-panel tbody td {
+  font-weight: 700;
+}
+.regional-panel .regional-source {
+  color: var(--map-muted);
+  font-size: 0.79rem;
+  line-height: 1.6;
+  margin: 0.75rem 0 1.5rem;
+}
+.regional-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.25rem;
+}
+.regional-actions a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-height: 44px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+.regional-actions a:first-child {
+  color: #05101b;
+  background: var(--map-sun);
+  padding: 0 1rem;
+  border-radius: 5px;
+}
+.regional-actions span {
+  font-size: 1.15rem;
+}
+@media (hover: hover) {
+  .regional-labels .regional-label:hover,
+  .regional-panel a:hover,
+  .regional-chart .regional-model:hover {
+    color: var(--map-sun);
+    text-decoration: underline;
+  }
+  .regional-actions a:first-child:hover {
+    background: #ffb782;
+    color: #05101b;
+    text-decoration: none;
+  }
+  .regional-counties[data-preview="true"] {
+    fill: #6ed3ff9c;
+  }
+  .regional-labels .regional-label[data-preview="true"],
+  .regional-pin[data-preview="true"] {
+    color: var(--map-sun);
+  }
+  .regional-nav button:hover {
+    border-color: var(--map-sun);
+    color: var(--map-sun);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .regional-model img {
+    animation: model-arrival 0.3s ease-out;
+  }
+  @keyframes model-arrival {
+    from {
+      opacity: 0.35;
+      transform: translateY(6px);
+    }
+  }
+}
+@media screen and (max-width: 930px) {
+  .regional-explorer {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+  .regional-chart,
+  .regional-panel {
+    max-width: 640px;
+    margin-inline: auto;
+    width: 100%;
+  }
+  .regional-panel {
+    padding-top: 1rem;
+    border-top: 1px solid #25374a;
+  }
+}
+@media screen and (max-width: 500px) {
+  .regional-explorer {
+    padding-top: 1rem;
+  }
+  .regional-labels .regional-label {
+    font-size: max(0.69rem, 3.18cqw);
+    min-height: 9cqw;
+  }
+  .regional-chart .regional-model {
+    width: 28%;
+    bottom: 5%;
+  }
+  .regional-labels .regional-label[aria-pressed="true"] {
+    text-decoration: underline;
+    text-underline-offset: 0.31em;
+  }
+  .regional-panel table {
+    font-size: clamp(0.75rem, 3.36vw, 0.91rem);
+  }
+  .regional-panel thead th {
+    font-size: 0.71rem;
+  }
+  .regional-actions {
+    gap: 0.4rem 1rem;
+  }
+  .regional-actions a {
+    font-size: 0.82rem;
+  }
+  .regional-actions a:first-child {
+    padding-inline: 0.8rem;
+  }
+  .regional-panel .regional-source {
+    font-size: 0.74rem;
+  }
+  .regional-nav > span {
+    font-size: 0.71rem;
+    letter-spacing: 0.09em;
+  }
+}
+@media print {
+  .regional-explorer {
+    display: none;
+  }
+}

@@ -13,7 +13,7 @@ import { formatSignedInteger, getMonthlyPayrollChange } from "../v3/format";
 import { changeTone, formatChange, formatSignalValue } from "../v3/signal-format";
 import { BrandMark } from "../v3/BrandMark";
 import { SignupForm } from "../components/SignupForm";
-import FloridaAtlas from "../atlas/FloridaAtlas";
+import { RegionalExplorer } from "./RegionalExplorer";
 import { REGIONAL_PROFILES, regionalPath } from "../regions/profiles";
 import { TJ_READ } from "./editorial";
 import { FreshnessNotice } from "../components/FreshnessNotice";
@@ -127,7 +127,7 @@ function Briefing() {
             </div>
           </div>
         </section>
-        {isSnapshot ? null : <FloridaAtlas embedded />}
+        {isSnapshot ? null : <RegionalExplorer />}
         </div>
 
         {isSnapshot ? null : <FreshnessNotice dataset={data} />}
