@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 
-const base = readFileSync(new URL("./atlas.css", import.meta.url), "utf8");
+const base = readFileSync(new URL("./atlas.css", import.meta.url), "utf8").replace(/\s/g, "");
 const scenes = readFileSync(new URL("./regional-scenes.css", import.meta.url), "utf8");
 
 describe("Florida Brain brand stays independent of scene art direction", () => {

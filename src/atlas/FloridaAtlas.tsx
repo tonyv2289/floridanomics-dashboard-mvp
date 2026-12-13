@@ -1,13 +1,17 @@
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { ALL_ASSETS, REGIONS, SECTORS, SOURCE_CHECKED, TOUR, nextTourRegion, readAtlasQuery, regionMatches } from "./data";
+import { REGIONS, SECTORS, SOURCE_CHECKED, readAtlasQuery, regionMatches } from "./data";
 import type { Sector } from "./data";
 import type { AtlasSceneController } from "./scene";
 import { REGIONAL_IDENTITIES } from "./regional-identity";
-import { REGION_PIECES, regionMapPath } from "./regional-geography";
+import { REGIONAL_PROFILES, regionalPath } from "../regions/profiles";
+import { REGION_COUNTIES } from "../regions/geographies";
+import { locations, art } from "../regions/chart";
+import { RegionalChart } from "../regions/RegionalChart";
+import { boundaries } from "../counties/boundaries";
 import "./atlas.css";
 import "./regional-scenes.css";
-import "./embedded.css";
 
+const base = import.meta.env.BASE_URL;
 const motionQuery = "(prefers-reduced-motion: reduce)";
 function subscribeMotion(callback: () => void) {
   const media = window.matchMedia(motionQuery);
@@ -16,198 +20,428 @@ function subscribeMotion(callback: () => void) {
 }
 const getReducedMotion = () => window.matchMedia(motionQuery).matches;
 const getServerMotion = () => true;
+const number = (n: number) => String(n).padStart(2, "0");
+const miniature = (id: string) => art[`../briefing/landmarks/${id}.webp`];
+const alphabet = "ABC";
+const icons = {
+  layers: "M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5",
+  reset: "M3 10a9 9 0 1 1 1 7M3 4v6h6",
+  plus: "M5 12h14M12 5v14",
+  minus: "M5 12h14",
+  pause: "M9 5v14M15 5v14",
+  play: "M6 4l13 8-13 8z",
+  orbit: "M6 8C-2 10 1 17 12 17s14-7 6-9M9 14l3 3-3 3M7 10a5 5 0 0 1 10 0",
+  arrow: "M4 12h16m-6-6 6 6-6 6",
+};
+function Icon({ id }: { id: keyof typeof icons }) {
+  return (
+    <svg
+      aria-hidden="true"
+      width="20"
+      height="20"
+      viewBox="0 0 24 24"
+      stroke="currentColor"
+      strokeWidth={id === "pause" ? 3 : 1.7}
+      fill="none"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d={icons[id]} />
+    </svg>
+  );
+}
 
-export default function FloridaAtlas({ embedded = false }: { embedded?: boolean }) {
-  const [regionId, setRegionId] = useState<string | null>(() => embedded ? null : readAtlasQuery(window.location.search).regionId);
-  const [assetId, setAssetId] = useState<string | null>(null);
-  const [sector, setSector] = useState<Sector>(() => embedded ? "All sectors" : readAtlasQuery(window.location.search).sector);
+function Locator({ id }: { id: string }) {
+  const [x, y] = locations[id].pin;
+  return (
+    <svg className="atlas-locator" viewBox="0 0 480 480" aria-hidden="true">
+      <image width="480" height="480" href={base + "relief/florida.webp"} />
+      {REGION_COUNTIES[id].map((c) => (
+        <path key={c.fips} d={boundaries[c.fips]} fill="#ff984f" />
+      ))}
+      <circle cx={x} cy={y} r="32" fill="#ff943644" stroke="#ffab72" strokeWidth="5" />
+      <circle cx={x} cy={y} r="16" fill="#ff8f3f" stroke="#fff0dd" strokeWidth="6" />
+    </svg>
+  );
+}
+
+export default function FloridaAtlas() {
+  const [start] = useState(() => readAtlasQuery(window.location.search));
+  const [regionId, setRegionId] = useState(start.regionId);
+  const [sector, setSector] = useState(start.sector);
+  const [assetId, setAssetId] = useState(() => new URLSearchParams(window.location.search).get("site"));
   const [paused, setPaused] = useState(false);
-  const [flatMap, setFlatMap] = useState(false);
-  const [sceneStatus, setSceneStatus] = useState<"loading" | "ready" | "unavailable">("loading");
-  const reducedMotion = useSyncExternalStore(subscribeMotion, getReducedMotion, getServerMotion);
-  const motion = !paused && !reducedMotion;
-  const hostRef = useRef<HTMLDivElement>(null);
-  const labelsRef = useRef(new Map<string, HTMLButtonElement>());
-  const controllerRef = useRef<AtlasSceneController | null>(null);
-  const selectedRegion = REGIONS.find((region) => region.id === regionId);
-  const identity = selectedRegion ? REGIONAL_IDENTITIES[selectedRegion.id] : null;
-  const visibleRegions = REGIONS.filter((region) => regionMatches(region, sector));
-  const visibleAssets = selectedRegion?.assets.filter((asset) => sector === "All sectors" || asset.sector === sector) ?? [];
-  const selectedAsset = visibleAssets.find((asset) => asset.id === assetId) ?? visibleAssets[0];
-  const isFlat = flatMap || sceneStatus === "unavailable";
-
-  const selectRegion = useCallback((id: string | null) => {
+  const [flat, setFlat] = useState(false);
+  const [status, setStatus] = useState<"loading" | "ready" | "unavailable">("loading");
+  const reduced = useSyncExternalStore(subscribeMotion, getReducedMotion, getServerMotion);
+  const motion = !paused && !reduced;
+  const host = useRef<HTMLDivElement>(null);
+  const labels = useRef(new Map<string, HTMLButtonElement>());
+  const controller = useRef<AtlasSceneController | null>(null);
+  const top = useRef<HTMLElement>(null);
+  const region = REGIONS.find((r) => r.id === regionId);
+  const profile = REGIONAL_PROFILES.find((r) => r.id === regionId);
+  const matches = REGIONS.filter((r) => regionMatches(r, sector));
+  const assets = (region ? [region] : matches)
+    .flatMap((r) => r.assets)
+    .filter((a) => sector === "All sectors" || a.sector === sector);
+  const site = region ? (assets.find((a) => a.id === assetId) ?? assets[0]) : undefined;
+  const siteId = site?.id ?? null;
+  const isFlat = flat || status === "unavailable";
+  const loaded = !isFlat && status === "ready";
+  const initial = useRef({ regionId, assetId: siteId, sector, motion });
+  const choose = useCallback((id: string | null, site: string | null = null) => {
     setRegionId(id);
+    setAssetId(site);
+  }, []);
+  const advance = (direction: number) => {
+    const i = matches.findIndex((r) => r.id === regionId);
+    choose(
+      matches[
+        i < 0 ? (direction > 0 ? 0 : matches.length - 1) : (i + direction + matches.length) % matches.length
+      ].id,
+    );
+  };
+  function visit(id: string) {
+    choose(id);
+    if (top.current && top.current.getBoundingClientRect().top < -50)
+      top.current.scrollIntoView({ block: "start", behavior: reduced ? "instant" : "smooth" });
+  }
+  const filter = (s: Sector) => {
+    setSector(s);
     setAssetId(null);
-  }, []);
-  const selectAsset = useCallback((id: string, asset: string) => {
-    setRegionId(id);
-    setAssetId(asset);
-  }, []);
-
+    if (region && !regionMatches(region, s)) choose(null);
+  };
   useEffect(() => {
-    if (embedded) return;
-    const originalTitle = document.title;
-    document.title = "Regions | Floridanomics";
-    return () => { document.title = originalTitle; };
-  }, [embedded]);
-
+    const original = document.title;
+    document.title = (region ? region.name + " | " : "") + "Regional Atlas | Floridanomics";
+    return () => {
+      document.title = original;
+    };
+  }, [region]);
   useEffect(() => {
-    if (embedded) return;
     const url = new URL(window.location.href);
+    if (url.protocol === "file:") return;
     url.searchParams.set("view", "atlas");
-    if (regionId) url.searchParams.set("region", regionId); else url.searchParams.delete("region");
-    if (sector !== "All sectors") url.searchParams.set("sector", sector); else url.searchParams.delete("sector");
-    window.history.replaceState(null, "", url);
-  }, [regionId, sector, embedded]);
-
+    for (const [key, value] of [
+      ["region", regionId],
+      ["sector", sector === "All sectors" ? null : sector],
+      ["site", siteId === assetId ? siteId : null],
+    ] as const) {
+      if (value) url.searchParams.set(key, value);
+      else url.searchParams.delete(key);
+    }
+    window.history.replaceState(window.history.state, "", url);
+  }, [regionId, sector, assetId, siteId]);
+  useEffect(() => {
+    initial.current = { regionId, assetId: siteId, sector, motion };
+    controller.current?.update(initial.current);
+  }, [regionId, siteId, sector, motion]);
   useEffect(() => {
     if (isFlat) return;
     let cancelled = false;
-    let engine: AtlasSceneController | undefined;
-    import("./scene").then(({ createAtlasScene }) => {
-      if (cancelled || !hostRef.current) return;
-      try {
-        engine = createAtlasScene({ host: hostRef.current, labels: labelsRef.current, onAsset: selectAsset, onFailure: () => setSceneStatus("unavailable") });
-        controllerRef.current = engine;
-        setSceneStatus("ready");
-      } catch {
-        setSceneStatus("unavailable");
-      }
-    }).catch(() => { if (!cancelled) setSceneStatus("unavailable"); });
-    return () => { cancelled = true; engine?.dispose(); controllerRef.current = null; };
-  }, [isFlat, selectAsset]);
-
-  useEffect(() => {
-    controllerRef.current?.update({ regionId, assetId: selectedAsset?.id ?? null, sector, motion });
-  }, [regionId, selectedAsset?.id, sector, motion, sceneStatus, flatMap]);
-
-  const changeSector = (value: Sector) => {
-    setSector(value);
-    if (selectedRegion && !regionMatches(selectedRegion, value)) selectRegion(null);
-    setAssetId(null);
+    const fail = () => {
+      if (!cancelled) setStatus("unavailable");
+    };
+    import("./scene")
+      .then(({ createAtlasScene }) => {
+        if (cancelled || !host.current) return;
+        controller.current = createAtlasScene({
+          host: host.current,
+          labels: labels.current,
+          onAsset: choose,
+          onFailure: fail,
+          initial: initial.current,
+        });
+        setStatus("ready");
+      })
+      .catch(fail);
+    return () => {
+      cancelled = true;
+      controller.current?.dispose();
+      controller.current = null;
+    };
+  }, [isFlat, choose]);
+  const bind = (id: string) => (el: HTMLButtonElement | null) => {
+    if (el) labels.current.set(id, el);
+    else labels.current.delete(id);
   };
-  const tour = (direction: 1 | -1) => {
-    setSector("All sectors");
-    selectRegion(nextTourRegion(regionId, direction));
-  };
-  const toggleMap = () => {
-    if (flatMap) setSceneStatus("loading");
-    setFlatMap((value) => !value);
-  };
-
-  const Container = embedded ? "section" : "main";
+  const back = base + "?view=briefing" + (region ? "&region=" + region.id : "") + "#home-map";
+  const turnDisabled = !!region && matches.length === 1;
   return (
-    <Container className={`atlas${embedded ? " atlas-embedded" : ""}`} id={embedded ? "home-map" : "atlas-main"} aria-label={embedded ? "Explore Florida's regions" : undefined}>
-      <div className="atlas-workspace">
-        {!embedded && <aside className="atlas-sidebar" aria-label="Atlas navigation">
-          <p className="atlas-eyebrow">FLORIDA BRAIN / THE REGIONAL ATLAS</p>
-          <h1>Florida’s eight regions<br />{" "}<em>and their economies.</em></h1>
-          <p className="atlas-intro">Choose a region for its institutions, employers, projects, and workforce data.</p>
-          <div className="atlas-region-label"><span>EXPLORE BY REGION</span><span>08</span></div>
-          <nav className="atlas-region-nav" aria-label="Regions">
-            <button type="button" className={!regionId ? "is-active" : ""} aria-pressed={!regionId} onClick={() => selectRegion(null)}><span className="atlas-nav-dot" />All of Florida<span className="atlas-nav-count">↗</span></button>
-            {REGIONS.map((region, index) => (
-              <button type="button" key={region.id} className={regionId === region.id ? "is-active" : ""} disabled={!regionMatches(region, sector)} aria-pressed={regionId === region.id} onClick={() => selectRegion(region.id)}>
-                <span className="atlas-nav-number">{String(index + 1).padStart(2, "0")}</span>{region.shortName}<span className="atlas-nav-count">{region.assets.length}</span>
-              </button>
-            ))}
-          </nav>
-          <label className="atlas-mobile-select">Choose a region
-            <select value={regionId ?? ""} onChange={(event) => selectRegion(event.target.value || null)}>
-              <option value="">All of Florida</option>
-              {visibleRegions.map((region) => <option key={region.id} value={region.id}>{region.name}</option>)}
-            </select>
-          </label>
-          <div className="atlas-sidebar-bottom"><span>28.1° N · 83.5° W</span><p>Employers, ports, and research sites in each region.</p></div>
-        </aside>}
-
-        <section className="atlas-map-section" aria-label="Interactive Florida regional map">
-          <div className="atlas-map-caption"><span><i />{selectedRegion ? selectedRegion.name.toUpperCase() : "ALL OF FLORIDA"}</span><span>{isFlat ? "2D MAP" : selectedRegion ? "REGION IN FOCUS" : "ALL EIGHT REGIONS"}</span></div>
-          <div className="atlas-map-host" ref={hostRef} style={isFlat ? { display: "none" } : undefined}>
-            {sceneStatus === "loading" ? <div className="atlas-map-loading" role="status">
-              <img src={import.meta.env.BASE_URL + "relief/florida.webp"} width="960" height="960" alt="" />
-              <span>Loading the 3D atlas…</span>
-            </div> : null}
-            {REGIONS.map((region, index) => <button type="button" key={region.id} ref={(element) => { if (element) labelsRef.current.set(region.id, element); else labelsRef.current.delete(region.id); }} className={`atlas-marker marker-${region.id}${regionId === region.id ? " is-selected" : ""}`} style={{ visibility: "hidden" }} onClick={() => selectRegion(region.id)} aria-label={`Explore ${region.name}`}><span className="atlas-marker-index">{String(index + 1).padStart(2, "0")}</span><span className="atlas-marker-text">{region.shortName}</span></button>)}
-          </div>
-          {isFlat ? <div className="atlas-flat-map">
-            <svg viewBox="0 0 450 440" role="img" aria-labelledby="flat-map-title"><title id="flat-map-title">Florida divided into eight illustrative regions. Choose a region using the buttons below or the region menu.</title>
-              {REGION_PIECES.map((piece, index) => <g key={piece.id} opacity={regionMatches(REGIONS[index], sector) ? 1 : 0.3}>
-                <path d={regionMapPath(piece)} fill={regionId === piece.id ? "#c98650" : `#${REGIONAL_IDENTITIES[piece.id].ground.toString(16)}`} stroke="#e8dbc0" strokeWidth={regionId === piece.id ? 2.4 : 1} fillRule="evenodd" />
-                <g transform={`translate(${(piece.center[0] + 6) * 40},${(piece.center[1] + 5) * 40})`}><circle r="10" fill="#0a1824" /><text textAnchor="middle" y="4" fill="#f4ddc6" fontSize="11">{index + 1}</text></g>
-              </g>)}
-            </svg>
-            <div className="atlas-flat-regions">{visibleRegions.map((region) => <button type="button" key={region.id} aria-pressed={regionId === region.id} onClick={() => selectRegion(region.id)}>{REGIONS.indexOf(region) + 1}. {region.shortName}</button>)}</div>
-          </div> : null}
-          <div className="atlas-map-tools">
-            <button type="button" aria-label="Zoom in" disabled={isFlat || sceneStatus !== "ready"} onClick={() => controllerRef.current?.zoom(1)}>+</button>
-            <button type="button" aria-label="Zoom out" disabled={isFlat || sceneStatus !== "ready"} onClick={() => controllerRef.current?.zoom(-1)}>−</button>
-            <button type="button" aria-label="Reset camera" disabled={isFlat || sceneStatus !== "ready"} onClick={() => controllerRef.current?.reset()}>↺</button>
-          </div>
-          <div className="atlas-map-bottom">
-            <div className="atlas-journey-controls" aria-label="Explore the regional chapters">
-              {selectedRegion ? <button type="button" onClick={() => selectRegion(null)}>↙ Whole Florida</button> : <span>FLORIDA · EIGHT REGIONS</span>}
-              <button type="button" onClick={() => tour(1)}>{selectedRegion ? "Next region →" : "Start the tour →"}</button>
+    <main className="atlas" ref={top} id="atlas-main">
+      <header className="atlas-toolbar">
+        <h1>
+          <Icon id="layers" /> Regional atlas
+        </h1>
+        <a className="atlas-return" href={back}>
+          ← Briefing
+        </a>
+        <div className="atlas-mode" role="group" aria-label="Map view">
+          <button
+            type="button"
+            aria-pressed={!isFlat}
+            disabled={status === "unavailable"}
+            onClick={() => {
+              if (isFlat) {
+                setStatus("loading");
+                setFlat(false);
+              }
+            }}
+          >
+            3D
+          </button>
+          <button type="button" aria-pressed={isFlat} onClick={() => setFlat(true)}>
+            2D
+          </button>
+        </div>
+        <select aria-label="Filter by sector" value={sector} onChange={(e) => filter(e.target.value as Sector)}>
+          {SECTORS.map((s) => (
+            <option key={s}>{s}</option>
+          ))}
+        </select>
+      </header>
+      <div className="atlas-layout">
+        <section className="atlas-stage" aria-label="Explore Florida">
+          {isFlat ? (
+            <div className="atlas-flat">
+              <RegionalChart
+                index={REGIONAL_PROFILES.findIndex((r) => r.id === regionId)}
+                disabled={(id) => !matches.some((r) => r.id === id)}
+                target={(i) => {
+                  const id = REGIONAL_PROFILES[i].id;
+                  return {
+                    "data-active": regionId === id,
+                    onClick: () => {
+                      if (matches.some((r) => r.id === id)) choose(id);
+                    },
+                  };
+                }}
+              >
+                {region ? (
+                  <div className="regional-model">
+                    <img width="432" height="396" src={miniature(region.id)} alt="" />
+                  </div>
+                ) : null}
+              </RegionalChart>
+              {status === "unavailable" ? (
+                <p role="status">3D is unavailable on this device. Explore all eight regions in 2D.</p>
+              ) : null}
             </div>
-            <p>{sceneStatus === "unavailable" ? "3D is unavailable on this device. All profiles work in 2D." : isFlat ? "Regional boundaries are illustrative · Choose a region to explore" : selectedRegion ? "Drag to orbit · Select a landmark for its profile" : "Select a region to lift it out · Regional boundaries are illustrative"}</p>
-            <div>
-              <button type="button" aria-pressed={!motion} disabled={reducedMotion || isFlat} onClick={() => setPaused((value) => !value)}>{reducedMotion ? "Reduced motion" : motion ? "Ⅱ Pause motion" : "▷ Resume motion"}</button>
-              <button type="button" aria-pressed={isFlat} onClick={toggleMap} disabled={sceneStatus === "unavailable"}>{sceneStatus === "unavailable" ? "2D fallback" : isFlat ? "3D view" : "2D view"}</button>
-            </div>
-          </div>
-        </section>
-
-        {!embedded && <aside className="atlas-detail" aria-label="Region and source-backed profiles">
-          <div className="atlas-detail-scroll">
-            <p className="atlas-eyebrow">{identity ? identity.title : "ALL OF FLORIDA"}</p>
-            <div aria-live="polite" aria-atomic="true" className="atlas-detail-heading">
-              <h2>{selectedRegion ? selectedRegion.headline : <>Florida’s economy<br />on one map.</>}</h2>
-              <p>{selectedRegion ? selectedRegion.description : "Explore launch facilities, research campuses, working ports, and specialized employers. Each region has a source-linked profile and county jobs and wage benchmarks."}</p>
-            </div>
-            {identity ? <div className="atlas-strengths" aria-label="Regional strengths">{identity.strengths.map((strength) => <span key={strength}>{strength}</span>)}</div> : null}
-            {selectedRegion ? <>
-              <a className="atlas-full-profile" href={`${import.meta.env.BASE_URL}regions/${selectedRegion.id}/`}>Employers, projects, jobs & wages →</a>
-              <div className="atlas-detail-label"><span>PLACES TO KNOW</span><span>{String(visibleAssets.length).padStart(2, "0")}</span></div>
-              <div className="atlas-asset-list" aria-label="Choose an anchor profile">
-                {visibleAssets.map((asset) => <button type="button" key={asset.id} aria-pressed={selectedAsset?.id === asset.id} onClick={() => setAssetId(asset.id)}><span>{asset.name}<small>{asset.kind}</small></span><span aria-hidden="true">↗</span></button>)}
+          ) : (
+            <>
+              <div className="atlas-view" data-focus={!!region} ref={host}>
+                {!loaded ? (
+                  <div className="atlas-poster" role="status">
+                    <img src={region ? miniature(region.id) : base + "relief/florida.webp"} alt="" />
+                    <span>Opening the 3D atlas…</span>
+                  </div>
+                ) : null}
+                {region
+                  ? assets.map((a) => (
+                      <button
+                        type="button"
+                        className="atlas-hotspot"
+                        ref={bind(a.id)}
+                        key={a.id}
+                        style={{ visibility: "hidden" }}
+                        aria-pressed={a.id === siteId}
+                        aria-label={"Show " + a.name}
+                        title={a.name}
+                        onClick={() => setAssetId(a.id)}
+                      >
+                        <span>{alphabet[region.assets.indexOf(a)]}</span>
+                      </button>
+                    ))
+                  : matches.map((r) => (
+                      <button
+                        type="button"
+                        className="atlas-map-label"
+                        ref={bind(r.id)}
+                        key={r.id}
+                        style={{ visibility: "hidden" }}
+                        data-id={r.id}
+                        onClick={() => choose(r.id)}
+                      >
+                        {locations[r.id].label}
+                      </button>
+                    ))}
               </div>
-              {selectedAsset ? <article className="atlas-profile" aria-live="polite">
-                <span className="atlas-sector-tag">{selectedAsset.sector}</span>
-                <h3>{selectedAsset.name}</h3>
-                <p>{selectedAsset.summary}</p>
-                <a href={selectedAsset.source} target="_blank" rel="noopener noreferrer">Read the primary source <span aria-hidden="true">↗</span></a>
-                <small>{selectedAsset.sourceName}</small>
-              </article> : <p>No matching assets in this region. Choose another sector.</p>}
-              <button className="atlas-back" type="button" onClick={() => selectRegion(null)}>← Back to the whole state</button>
-            </> : <>
-              <div className="atlas-stats"><div><strong>08</strong><span>regional views</span></div><div><strong>{ALL_ASSETS.length}</strong><span>curated anchors</span></div></div>
-              <div className="atlas-start"><span className="atlas-eyebrow">START EXPLORING</span><h3>Florida in eight regions.</h3><p>See the employers and institutions behind each region's economy.</p><button type="button" onClick={() => { setSector("All sectors"); selectRegion(TOUR[0].id); }}>Explore the eight regions <span aria-hidden="true">↗</span></button></div>
-              <p className="atlas-source-note">Regions are drawn by hand from public sources, and every site on the map links to its source.</p>
-            </>}
+              {region ? (
+                <button
+                  className="atlas-context"
+                  type="button"
+                  onClick={() => choose(null)}
+                  aria-label="See all of Florida"
+                >
+                  <Locator id={region.id} />
+                </button>
+              ) : null}
+              <div className="atlas-tools">
+                <button
+                  type="button"
+                  aria-label={reduced ? "Reduced motion" : motion ? "Pause motion" : "Resume motion"}
+                  aria-pressed={!motion}
+                  className="atlas-motion"
+                  disabled={reduced || !loaded}
+                  onClick={() => setPaused(!paused)}
+                >
+                  <Icon id={motion ? "pause" : "play"} />
+                </button>
+                <span>
+                  <Icon id="orbit" /> Drag to rotate
+                </span>
+                <button
+                  type="button"
+                  disabled={!loaded}
+                  aria-label="Zoom out"
+                  onClick={() => controller.current?.zoom(-1)}
+                >
+                  <Icon id="minus" />
+                </button>
+                <button
+                  type="button"
+                  disabled={!loaded}
+                  aria-label="Zoom in"
+                  onClick={() => controller.current?.zoom(1)}
+                >
+                  <Icon id="plus" />
+                </button>
+                <button
+                  type="button"
+                  disabled={!loaded}
+                  aria-label="Reset camera"
+                  onClick={() => controller.current?.reset()}
+                >
+                  <Icon id="reset" />
+                </button>
+              </div>
+            </>
+          )}
+        </section>
+        <section id="regional-brief" className="atlas-read" aria-label="Regional profile">
+          <div className="atlas-index">
+            {region ? (
+              <button className="atlas-home" type="button" onClick={() => choose(null)}>
+                ← All Florida
+              </button>
+            ) : (
+              <span className="atlas-caption">State overview</span>
+            )}
+            <span className="atlas-number">
+              {region
+                ? number(REGIONS.indexOf(region) + 1) + " / 08"
+                : matches.length + (matches.length === 1 ? " region" : " regions")}
+            </span>
+            <button
+              className="atlas-prev"
+              type="button"
+              aria-label="Previous region"
+              disabled={turnDisabled}
+              onClick={() => advance(-1)}
+            >
+              <Icon id="arrow" />
+            </button>
+            <button type="button" aria-label="Next region" disabled={turnDisabled} onClick={() => advance(1)}>
+              <Icon id="arrow" />
+            </button>
           </div>
-          <div className="atlas-detail-foot"><i />PUBLIC SOURCES · CURATED REGIONAL PROFILES</div>
-        </aside>}
+          {region && profile ? (
+            <>
+              <div aria-live="polite">
+                <h2>{profile.title}</h2>
+                <p>{profile.description}</p>
+              </div>
+              <h3 className="atlas-caption">Places to know</h3>
+              <div className="atlas-places">
+                {assets.map((a) => (
+                  <div key={a.id} className="atlas-place">
+                    <button
+                      type="button"
+                      aria-expanded={a.id === siteId}
+                      aria-disabled={a.id === siteId}
+                      onClick={() => setAssetId(a.id)}
+                    >
+                      <span>{alphabet[region.assets.indexOf(a)]}</span>
+                      {a.name}
+                      <Icon id="arrow" />
+                    </button>
+                    {a.id === siteId ? (
+                      <div aria-live="polite">
+                        <p>{a.summary}</p>
+                        <a href={a.source} rel="noopener noreferrer" target="_blank">
+                          {a.sourceName} ↗
+                        </a>
+                      </div>
+                    ) : null}
+                  </div>
+                ))}
+              </div>
+              <div className="atlas-links">
+                <a className="atlas-go" href={regionalPath(region.id, base)}>
+                  Regional profile <Icon id="arrow" />
+                </a>
+                <a href={back}>Jobs &amp; wages ↗</a>
+              </div>
+            </>
+          ) : (
+            <>
+              <h2>Florida’s regional economies</h2>
+              <p>
+                {matches.length === 1 ? (
+                  "One region matches this sector. Select its name to explore."
+                ) : (
+                  <>
+                    Explore {assets.length} sites across {matches.length} regions. Select a name on the map or
+                    start a guided tour.
+                  </>
+                )}
+              </p>
+              <div className="atlas-directory">
+                {matches.map((r) => (
+                  <button type="button" key={r.id} onClick={() => visit(r.id)}>
+                    <strong>{locations[r.id].label}</strong>
+                    <small>{REGIONAL_IDENTITIES[r.id].strengths[0]}</small>
+                  </button>
+                ))}
+              </div>
+              <button type="button" className="atlas-go" onClick={() => visit(matches[0].id)}>
+                {matches.length === 1 ? "Explore region" : "Start the tour"}
+                <Icon id="arrow" />
+              </button>
+            </>
+          )}
+        </section>
       </div>
-
-      {embedded ? <div className="home-map-selection" aria-live="polite">
-        <div><strong>{selectedRegion?.name ?? "Florida’s eight regions."}</strong><p>{selectedRegion?.headline ?? "Choose a region on the map, or use the region selector."}</p></div>
-        <label><span className="v3-visually-hidden">Select a region</span><select value={regionId ?? ""} onChange={(event) => selectRegion(event.target.value || null)}><option value="">Whole Florida</option>{REGIONS.map((region) => <option key={region.id} value={region.id}>{region.shortName}</option>)}</select></label>
-        <a href={selectedRegion ? `${import.meta.env.BASE_URL}regions/${selectedRegion.id}/` : `${import.meta.env.BASE_URL}?view=atlas`}>{selectedRegion ? "Read the regional profile →" : "Explore all regions →"}</a>
-      </div> : null}
-
-      {!embedded && <><section className="atlas-filter-bar" aria-label="Filter regional anchors by sector">
-        <span className="atlas-eyebrow">FOLLOW A SECTOR</span>
-        <div className="atlas-sector-filters">{SECTORS.map((value) => <button key={value} type="button" aria-pressed={sector === value} onClick={() => changeSector(value)}>{value}</button>)}</div>
-        <span className="atlas-filter-count" role="status">{visibleRegions.length} / 8 regions</span>
-      </section>
-
-      <section className="atlas-tour" aria-label="Eight-region guided tour">
-        <div className="atlas-tour-intro"><span className="atlas-eyebrow">THE EIGHT REGIONS</span><p>Choose a region.</p></div>
-        {TOUR.map((region, index) => <button type="button" className={regionId === region.id ? "is-active" : ""} key={region.id} onClick={() => { setSector("All sectors"); selectRegion(region.id); }} aria-pressed={regionId === region.id}><span className="atlas-tour-number">0{index + 1}</span><span><strong>{region.shortName}</strong><small>{REGIONAL_IDENTITIES[region.id].strengths.slice(0, 2).join(" + ")}</small></span><span className="atlas-tour-arrow" aria-hidden="true">↗</span></button>)}
-        <div className="atlas-tour-controls"><button type="button" aria-label="Previous tour region" onClick={() => tour(-1)}>←</button><button type="button" aria-label="Next tour region" onClick={() => tour(1)}>→</button></div>
-      </section>
-      <footer className="atlas-footer"><span>FLORIDA BRAIN <span className="atlas-footer-divider">/</span> FLORIDANOMICS REGIONAL ATLAS</span><details><summary>Sources & map notes</summary><p>Sources checked {SOURCE_CHECKED}. This is a curated starting set, not an exhaustive inventory or ranking. Each profile links to its public primary source. Regional pieces partition the project’s existing Florida coastline using nearest-anchor cells. These are illustrative editorial dividers, not county boundaries or official regional designations. Miniatures sit within their regional pieces and enlarge with them; their placement and scale illustrate regional strengths, not the exact locations or designs of specific buildings. Motion is illustrative, never live telemetry. No private CRM or relationship data is included.</p></details></footer></>}
-    </Container>
+      <nav className="atlas-gallery" aria-label="Browse regions">
+        {REGIONS.map((r) => (
+          <button
+            key={r.id}
+            className="atlas-pick"
+            type="button"
+            data-id={r.id}
+            aria-pressed={regionId === r.id}
+            disabled={!matches.includes(r)}
+            onClick={() => visit(r.id)}
+          >
+            <img width="432" height="396" src={miniature(r.id)} alt="" />
+            {locations[r.id].label}
+          </button>
+        ))}
+      </nav>
+      <footer className="atlas-notes">
+        <span>
+          {matches.length} of 8 regions · {sector}
+        </span>
+        <details>
+          <summary>Sources &amp; map notes</summary>
+          <p>
+            Site sources checked {SOURCE_CHECKED}. The 3D map groups sites into eight illustrative regions.
+            Locations, models, scale, and motion are illustrative. The 2D map and the small Florida locator
+            highlight benchmark counties. Each regional profile links to jobs, pay, research, and project sources.
+          </p>
+        </details>
+      </footer>
+    </main>
   );
 }
