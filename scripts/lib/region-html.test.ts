@@ -12,6 +12,9 @@ const template = [
   '<meta property="og:url" content="https://www.floridanomics.com/" />',
   '<link rel="canonical" href="https://www.floridanomics.com/" />',
   '<meta property="og:image" content="https://www.floridanomics.com/og.png" />',
+  '<meta property="og:image:alt" content="statewide" />',
+  '<meta name="twitter:image" content="https://www.floridanomics.com/og.png" />',
+  '<meta name="twitter:image:alt" content="statewide" />',
   '<meta name="twitter:card" content="summary_large_image" />',
   '</head><body><div id="root"></div></body></html>',
 ].join("\n");
@@ -30,6 +33,16 @@ describe("regional page HTML", () => {
     expect(html.match(/<meta name="description"/g)).toHaveLength(1);
     expect(html).not.toContain("og:image");
     expect(html).toContain('name="twitter:card" content="summary"');
+  });
+
+  it("replaces both images and escapes profile text for social crawlers", () => {
+    const url = "https://www.floridanomics.com/counties/lee/";
+    const image = { url: url + "share.jpg?v=abc", alt: 'GDP $1B & "growth" <1%' };
+    const html = withRegionMetadata(template, { url, image, title: "Lee", description: "County" });
+    expect(html).not.toContain("og.png");
+    expect(html.split(image.url)).toHaveLength(3);
+    expect(html.split('GDP $1B &amp; &quot;growth&quot; &lt;1%')).toHaveLength(3);
+    expect(html).toContain('name="twitter:card" content="summary_large_image"');
   });
 
   it("inserts rendered content and stylesheets literally", () => {

@@ -2,10 +2,20 @@
 .region-page a { color:#79b8ff; text-underline-offset:4px; }
 .region-page a:focus-visible, .region-page button:focus-visible { outline:2px solid #ff8f3f; outline-offset:5px; }
 .region-breadcrumb { display:flex; flex-wrap:wrap; gap:1rem; justify-content:space-between; font-size:.875rem; color:#a6b5c8; }
-.region-heading { padding:2.5rem 0; border-bottom:1px solid #23303f; }
+.region-heading { display:grid; grid-template-columns:minmax(0,1fr) clamp(240px,25vw,352px); align-items:center; gap:clamp(1rem,3vw,3rem); padding:1.5rem 0 2rem; border-bottom:1px solid #23303f; }
+.region-locator { margin:0; text-align:center; }
+.region-locator img { display:block; width:100%; height:auto; margin:auto; }
+.region-locator figcaption { color:#bfcfe0; font-size:.82rem; line-height:1.45; text-wrap:balance; }
+.region-locator figcaption::before { content:""; display:inline-block; width:.6rem; height:.6rem; border-radius:2px; background:#ff8f3f; margin-right:.5rem; }
+@media(max-width:740px) {
+  .region-heading { grid-template-columns:1fr; padding-block:1rem 1.5rem; }
+  .region-locator img { width:min(78%,260px); }
+  .region-intro .region-actions { gap:.5rem 1rem; }
+}
+@media print { .region-locator { display:none; } .region-heading { display:block; } }
 .region-kicker { color:#ff8f3f; font-size:.875rem; letter-spacing:.09em; font-weight:700; text-transform:uppercase; }
 .region-heading h1 { font-size:clamp(2rem,4.5vw,4rem); line-height:1.2; max-width:1000px; margin:1rem 0; }
-.region-heading > p:not(.region-kicker) { max-width:850px; font-size:1.15rem; color:#c6d1df; }
+.region-intro > p:not(.region-kicker) { max-width:850px; font-size:1.15rem; color:#c6d1df; }
 .region-actions { display:flex; flex-wrap:wrap; gap:1rem; align-items:center; font-size:.875rem; }
 .region-actions button { background:#112139; color:#e8eef9; border:1px solid #40546c; padding:.7rem 1rem; border-radius:4px; cursor:pointer; font:inherit; }
 .region-layout { display:grid; grid-template-columns:minmax(0,1.35fr) minmax(340px,.85fr); gap:clamp(2rem,5vw,5rem); align-items:start; }

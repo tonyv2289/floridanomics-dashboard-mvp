@@ -5,6 +5,8 @@ import { RegionProfile } from "../src/regions/RegionProfile";
 import { SiteNav } from "../src/components/SiteNav";
 import { REGIONAL_PROFILES, regionalPath } from "../src/regions/profiles";
 import type { RegionalEconomy } from "../src/regions/geographies";
+import { prepareMaps } from "./art/relief";
+import { cardWriter } from "./art/cards";
 import { withRegionContent, withRegionMetadata } from "./lib/region-html";
 
 const base = process.env.VITE_BASE_PATH || "/floridanomics-dashboard-mvp/";
@@ -16,13 +18,16 @@ const manifest = JSON.parse(await readFile("dist/.vite/manifest.json", "utf8")) 
 const style = manifest["src/regions/RegionRoute.tsx"]?.css;
 if (!style?.length) throw new Error("Missing regional stylesheet in build manifest");
 
+const render = prepareMaps("dist");
+const cards = await cardWriter();
 for (const profile of REGIONAL_PROFILES) {
   const url = `${origin}${regionalPath(profile.id)}`;
-  let html = withRegionMetadata(template, { title: profile.title, description: profile.description, url });
-  const content = renderToStaticMarkup(<div className="compare-frame"><a className="v3-skip-link" href="#region-main">Skip to content</a><SiteNav active="regions" base={base} /><RegionProfile profile={profile} economy={economy} base={base} /></div>);
-  html = withRegionContent(html, content, style.map((file) => `${base}${file}`));
   const directory = `dist/regions/${profile.id}`;
   await mkdir(directory, { recursive: true });
+  const image = await cards.region(directory, url, profile, economy);
+  let html = withRegionMetadata(template, { title: profile.title, description: profile.description, url, image });
+  const content = renderToStaticMarkup(<div className="compare-frame"><a className="v3-skip-link" href="#region-main">Skip to content</a><SiteNav active="regions" base={base} /><RegionProfile profile={profile} economy={economy} base={base} /></div>);
+  html = withRegionContent(html, content, style.map((file) => `${base}${file}`));
   await writeFile(`${directory}/index.html`, html);
 }
 console.log(`Pre-rendered ${REGIONAL_PROFILES.length} shareable regional pages with individual metadata and source-linked content.`);
@@ -39,11 +44,12 @@ for(const county of [undefined, ...counties]){
   const description = county
     ? [title+" GDP and real growth for "+metrics.gdp.period,"income per capita","payroll jobs for "+jobMonth,"weekly wages for "+current.period,"population, migration, housing, permits, and bridges."].join(", ")
     : "Map GDP, real growth, income per capita, unemployment, and wages across all 67 Florida counties. Compare counties and download the data.";
-  const html = withRegionMetadata(template,{title,description,url});
-  const content = renderToString(<div className="compare-frame"><a href="#county-main" className="v3-skip-link">Skip to content</a><SiteNav active="counties" base={base}/><Suspense fallback={null}>{county?<Profile c={county} base={base}/>:<Directory base={base}/>}</Suspense></div>);
-  const page=withRegionContent(html,content,countyStyles.map(s=>base+s));
   const folder = "dist/counties/"+(county?slug(county):"");
   await mkdir(folder,{recursive:true});
+  const image = county ? await cards.county(folder, url, county, render([county.fips])) : undefined;
+  const html = withRegionMetadata(template,{title,description,url,image});
+  const content = renderToString(<div className="compare-frame"><a href="#county-main" className="v3-skip-link">Skip to content</a><SiteNav active="counties" base={base}/><Suspense fallback={null}>{county?<Profile c={county} base={base}/>:<Directory base={base}/>}</Suspense></div>);
+  const page=withRegionContent(html,content,countyStyles.map(s=>base+s));
   await writeFile(folder+"/index.html",page);
   urls.push("  <url><loc>"+url+"</loc></url>");
 }

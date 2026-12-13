@@ -32,3 +32,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Local output of the offline map renderer for Vite development
+/public/relief/

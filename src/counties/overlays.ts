@@ -24,6 +24,20 @@ export type Sector = keyof typeof sectors;
 export const sectorKeys = Object.keys(sectors) as Sector[];
 export const isSector = (key: string): key is Sector => Object.hasOwn(sectors, key);
 export const industryRow = (key: Sector, fips: string, lag = 0) => byFips(industries[lag].sectors[key].rows, fips);
+// Keep the profile and its social preview in sync. Skip suppressed and tiny
+// counts. A 1.25 location quotient means a job share 25% above the US share.
+export function featuredIndustry(fips: string) {
+  let best: { key: Sector; jobs: number; lq: number } | undefined;
+  for (const key of sectorKeys) {
+    const row = industryRow(key, fips);
+    if (!row || !Number.isFinite(row.lq) || !Number.isInteger(row.jobs) || row.lq < 1.25 || row.jobs < 100) continue;
+    if (!best || row.lq > best.lq || (row.lq === best.lq && row.jobs > best.jobs)) {
+      best = { key, jobs: row.jobs, lq: row.lq };
+    }
+  }
+  return best;
+}
+
 const sectorMetrics = Object.fromEntries(
   sectorKeys.map((key) => [
     key,

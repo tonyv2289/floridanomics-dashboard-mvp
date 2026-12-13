@@ -102,7 +102,7 @@ export default function FloridaAtlas({ embedded = false }: { embedded?: boolean 
       <div className="atlas-workspace">
         {!embedded && <aside className="atlas-sidebar" aria-label="Atlas navigation">
           <p className="atlas-eyebrow">FLORIDA BRAIN / THE REGIONAL ATLAS</p>
-          <h1>Florida’s eight regions<br /><em>and their economies.</em></h1>
+          <h1>Florida’s eight regions<br />{" "}<em>and their economies.</em></h1>
           <p className="atlas-intro">Choose a region for its institutions, employers, projects, and workforce data.</p>
           <div className="atlas-region-label"><span>EXPLORE BY REGION</span><span>08</span></div>
           <nav className="atlas-region-nav" aria-label="Regions">
@@ -125,7 +125,10 @@ export default function FloridaAtlas({ embedded = false }: { embedded?: boolean 
         <section className="atlas-map-section" aria-label="Interactive Florida regional map">
           <div className="atlas-map-caption"><span><i />{selectedRegion ? selectedRegion.name.toUpperCase() : "ALL OF FLORIDA"}</span><span>{isFlat ? "2D MAP" : selectedRegion ? "REGION IN FOCUS" : "ALL EIGHT REGIONS"}</span></div>
           <div className="atlas-map-host" ref={hostRef} style={isFlat ? { display: "none" } : undefined}>
-            {sceneStatus === "loading" ? <div className="atlas-map-loading" role="status">Building your Florida view…</div> : null}
+            {sceneStatus === "loading" ? <div className="atlas-map-loading" role="status">
+              <img src={import.meta.env.BASE_URL + "relief/florida.webp"} width="960" height="960" alt="" />
+              <span>Loading the 3D atlas…</span>
+            </div> : null}
             {REGIONS.map((region, index) => <button type="button" key={region.id} ref={(element) => { if (element) labelsRef.current.set(region.id, element); else labelsRef.current.delete(region.id); }} className={`atlas-marker marker-${region.id}${regionId === region.id ? " is-selected" : ""}`} style={{ visibility: "hidden" }} onClick={() => selectRegion(region.id)} aria-label={`Explore ${region.name}`}><span className="atlas-marker-index">{String(index + 1).padStart(2, "0")}</span><span className="atlas-marker-text">{region.shortName}</span></button>)}
           </div>
           {isFlat ? <div className="atlas-flat-map">

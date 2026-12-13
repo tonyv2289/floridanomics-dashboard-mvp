@@ -15,6 +15,8 @@ function RegionMap({ regions }: Pick<HomeModel, "regions">) {
     <nav id="regions" aria-label="Florida regional profiles">
       <svg viewBox="0 0 640 512" aria-label="Eight regional economies in Florida">
         <image href={florida} width="640" height="512" />
+        {/* The county paths use the same projection, with a different origin. */}
+        <image href={import.meta.env.BASE_URL + "relief/florida.webp"} x="26" y="36" width="480" height="480" pointerEvents="none" />
         {regions.map(({id, href, center, short, label: [lx, ly]}) => {
           const x = 40 + (center[0] + 87.65) * 59;
           const y = 49 + (31 - center[1]) * 67;
