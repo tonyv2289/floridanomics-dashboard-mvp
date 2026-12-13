@@ -1,6 +1,6 @@
 # Florida Brain regional atlas
 
-This additive prototype lives at `?view=atlas`. The briefing remains the default route, and existing dashboard deep links retain their behavior. Optional `region` and `sector` parameters restore a selected view.
+The standalone Atlas opens at `?view=atlas`. The briefing links to it with the selected `region`. The optional `sector` and `site` parameters restore a filtered tour or an individual place. Invalid site IDs fall back to the first matching place.
 
 ## Scope and content
 
@@ -8,12 +8,12 @@ This additive prototype lives at `?view=atlas`. The briefing remains the default
 - `src/atlas/data.ts` is the public content registry. Every anchor includes an official source, an approximate geographic location and an explicitly illustrative model.
 - Sources were checked September 8, 2026. This is neither a complete business census nor an official cluster designation. Regions are editorial groupings.
 - The overview starts with an assembled Florida. Clear regional seams divide the existing coastline into eight editorial nearest-anchor cells. These are not official regions or county boundaries. `regional-geography.ts` uses [polygon-clipping](https://github.com/mfogel/polygon-clipping) to retain the exact coast and islands; shared vertices are canonicalized at 1e-9 scene-unit precision.
-- Generic platforms and rectangular water tiles have been removed. Each miniature is grounded at an interior point of its land piece. Minimum readable miniature sizes can overhang a narrow shoreline; their positions and scale do not assert surveyed building locations. Animations are not telemetry.
+- The state view grounds each model in its region. The close-up presents one model on a dial with its own terrain and water. These illustrations convey industry and geography at different scales. They do not represent surveyed facilities or live activity.
 - No CRM, private Vault dossiers, contact details or relationship intelligence are included.
 
 ## Interaction and accessibility
 
-Regional buttons, sector filters, source profiles and tour controls are ordinary HTML. The Three.js scene loads only after the atlas route opens. Selection first lifts and enlarges the geographic piece, then brings the camera closer to its strengths. Other land pieces remain visible as geographic context. Whole Florida reverses the transformation and restores the state. Rapid region changes interpolate from the current piece positions. Drag, wheel and pinch control the camera; miniature selection opens the corresponding profile. HTML controls also provide zoom and reset. Next/previous navigation reaches all eight regions. The 2D fallback uses the same partitions and stable region numbering.
+The briefing loads a 2D county map. Its Explore in 3D link opens the selected region directly. Select a letter or a model to read the corresponding site profile. Rotate, pinch, zoom, or reset the camera. The small Florida locator returns to the statewide view. The gallery and arrow controls respect the active sector. Jobs & wages returns to the selected region’s benchmark counties. The Atlas and briefing share the same 2D chart, which also serves as the WebGL fallback.
 
 Motion respects the operating system's reduced-motion preference and can be paused. The renderer stops while the page is hidden. A 2D geography/list alternative is available manually and on WebGL failure. Resizing, listeners, geometry, materials and animation loops are cleaned up on unmount.
 
@@ -21,9 +21,9 @@ Motion respects the operating system's reduced-motion preference and can be paus
 
 Use the existing `npm run dev`, `npm run build`, `npm run lint` and `npm test` workflow. For the owner-only Sites preview, build with `VITE_BASE_PATH=/ VITE_PUBLIC_URL=https://florida-brain-atlas.jose2289.chatgpt.site/ npm run build`. The default build base for existing GitHub Pages is unchanged.
 
-Unit tests cover public-source requirements, IDs, sector overlaps, eight-region guided-tour wrapping, deep-link validation, map orientation, generated geometry, asset-to-profile mappings, reversible lift/expand transforms, area conservation, pairwise non-overlap, coastline coverage, and camera framing at five viewport ratios (0.42–2.0). Both the regional breakout and strengths close-up are tested, including moving miniature bounds. Rendering uses full 2× Retina density, with a 2.5× cap, and physical-pixel-snapped labels. Build and lint cover all TypeScript. The September 9 pre-publication walkthrough verified the atlas in desktop Chromium and iPhone 15 emulation; details are below.
+Tests cover geography, profiles, deep links, sector filters, miniature geometry, camera framing, collision avoidance, and motion. For a browser check, follow a briefing link, select multiple sites, return to the full state, visit all eight regions, switch to 2D and back, and return to the corresponding briefing data.
 
-The deployed browser dependencies passed the production-only dependency audit. Six inherited development-tool advisory entries were reported in the full audit; the atlas does not depend on those tools at runtime. No broad dependency upgrade was included.
+The 3D engine is a separate lazy chunk. Check the briefing network trace to verify that opening the briefing does not fetch it.
 
 The development preview uses a separate owner-only Sites audience. TJ authorized publication to the existing Floridanomics website on September 9. The public destination is https://www.floridanomics.com/?view=atlas, added through the existing GitHub Pages deployment without replacing the briefing or dashboard. No private Vault content is included.
 
@@ -40,7 +40,7 @@ The development preview uses a separate owner-only Sites audience. TJ authorized
 - Northwest: humanoid walking platform, articulated robot arm, coastal laboratory and trees.
 - Southwest: elevated water lab, solar roof, mangrove roots, skiff, sensors and tidal ripples.
 
-The eight scenes intentionally avoid using one generic asset icon for unrelated institutions. Shared components are limited to genuine repeated infrastructure such as cargo vessels, trees and cranes.
+The exhibit lighting and materials are applied in `scene.ts`. `exhibit.ts` builds the dials and `labels.ts` places projected callouts. The eight scenes intentionally avoid using one generic asset icon for unrelated institutions. Shared components are limited to genuine repeated infrastructure such as cargo vessels, trees and cranes.
 
 ### Yamauchi No.10 direction, September 9
 
