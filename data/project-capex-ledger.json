@@ -6,7 +6,7 @@
     "Count disclosed investment only when it is tied to a named facility or expansion.",
     "Exclude contracts, purchase orders, grants, aggregate pipelines, and public-program totals from project capex.",
     "Treat announced and site-selected projects as pipeline; count only construction and operating stages as converted.",
-    "Count direct announced jobs in job totals; positions merely supported or retained remain visible but are excluded."
+    "Count direct announced jobs in job totals; upper bounds, supported positions, and retained jobs stay outside the total."
   ],
   "context": [
     {
@@ -246,14 +246,15 @@
       "jobsAnnounced": 330,
       "jobsQualifier": "minimum",
       "averageWageUsd": null,
-      "stage": "site_selected",
-      "stageDetail": "Multi-phase campus announced; first phase targeted for late 2026.",
+      "stage": "under_construction",
+      "stageDetail": "Okaloosa County confirmed construction at Shoal River. The first 250,000 square feet are due to open in early 2027.",
       "announcedDate": "2025-01-01",
-      "expectedOperationalDate": "2026-12-31",
+      "expectedOperationalDate": null,
+      "expectedOperationalWindow": "Early 2027 · first phase",
       "facilityScale": "First phase 250,000 square feet",
-      "lastVerifiedDate": "2026-07-17",
-      "strategicRead": "A billion-dollar manufacturing campus that would add to Northwest Florida's defense supply chain if the first phase is built on schedule.",
-      "sourceIds": ["space_florida"]
+      "lastVerifiedDate": "2026-12-12",
+      "strategicRead": "The first building accounts for a quarter of the planned floor space. The $1 billion commitment covers the full campus.",
+      "sourceIds": ["fl_williams_announcement", "okaloosa_shoal_river_2026", "williams_phase_one_2026"]
     },
     {
       "id": "saronic-port-alpha",
@@ -267,16 +268,16 @@
       "capexUsdMillions": 3000,
       "amountQualifier": "minimum",
       "jobsAnnounced": 10000,
-      "jobsQualifier": "minimum",
+      "jobsQualifier": "maximum",
       "averageWageUsd": null,
-      "stage": "site_selected",
-      "stageDetail": "Brownsville selected after a nationwide search; construction anticipated in 2026.",
+      "stage": "under_construction",
+      "stageDetail": "The Port of Brownsville confirmed a September 30, 2026 groundbreaking. The hiring estimate covers the next decade.",
       "announcedDate": "2026-07-16",
       "expectedOperationalDate": "2028-12-31",
       "facilityScale": "835-acre initial site, expandable to nearly 4,400 acres",
-      "lastVerifiedDate": "2026-07-17",
-      "strategicRead": "This is the scale Florida is missing in defense: a shipyard built for decades of production.",
-      "sourceIds": ["saronic_port_alpha"]
+      "lastVerifiedDate": "2026-12-12",
+      "strategicRead": "The shipyard has broken ground. The next milestones are the start of operations and the pace of direct hiring.",
+      "sourceIds": ["saronic_port_alpha", "port_alpha_groundbreaking"]
     },
     {
       "id": "jetzero-greensboro",
@@ -361,14 +362,14 @@
       "jobsAnnounced": 500,
       "jobsQualifier": "exact",
       "averageWageUsd": null,
-      "stage": "site_selected",
-      "stageDetail": "Site announced; construction expected to begin in 2026.",
+      "stage": "under_construction",
+      "stageDetail": "Macon-Bibb County reported that construction began August 3, 2026. The county expects hiring over several years.",
       "announcedDate": "2026-05-15",
       "expectedOperationalDate": null,
       "facilityScale": "Advanced machining, welding, and fabrication",
-      "lastVerifiedDate": "2026-07-17",
+      "lastVerifiedDate": "2026-12-12",
       "strategicRead": "Georgia is adding defense suppliers around its largest plants. A deeper supplier base makes the next project easier to win.",
-      "sourceIds": ["ga_unified_legacy"]
+      "sourceIds": ["ga_unified_legacy", "macon_groundbreaking"]
     },
     {
       "id": "attalon-pittsburgh",

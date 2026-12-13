@@ -961,6 +961,41 @@ const TERMINAL_LAYER: Omit<TerminalLayer, "projectLedger" | "governmentGrantsLed
     "Where can Florida build on what it already has, and what stands in the way?",
   sources: [
     {
+      id: "fl_williams_announcement",
+      label: "Florida · Williams International investment",
+      url: "https://www.flgov.com/eog/news/press/2025/state-florida-and-williams-international-announce-billion-dollar-investment",
+      tier: "official",
+      note: "State announcement for the planned investment and jobs at the Okaloosa County campus.",
+    },
+    {
+      id: "okaloosa_shoal_river_2026",
+      label: "Okaloosa County · February 2026, p. 3",
+      url: "https://myokaloosa.com/sites/default/files/Newsletter%20February%202026.pdf#page=3",
+      tier: "official",
+      note: "The county confirmed construction at the Williams International site in Shoal River Industrial Park.",
+    },
+    {
+      id: "williams_phase_one_2026",
+      label: "Crestview News Bulletin · Oct. 5, 2026",
+      url: "https://crestviewbulletin.com/first-phase-of-williams-plant-nears-completion/",
+      tier: "press",
+      note: "One Okaloosa reported an early 2027 target for the first 250,000 square feet.",
+    },
+    {
+      id: "port_alpha_groundbreaking",
+      label: "Port of Brownsville · Sept. 30, 2026",
+      url: "https://www.portofbrownsville.com/saronic-breaks-ground-on-port-alpha-a-new-model-for-american-shipbuilding/",
+      tier: "official",
+      note: "The port confirmed the groundbreaking and described up to 10,000 direct jobs over the next decade.",
+    },
+    {
+      id: "macon_groundbreaking",
+      label: "Macon-Bibb County · Aug. 6, 2026",
+      url: "https://www.maconbibb.us/unified-legacy-breaks-ground-on-125-million-manufacturing-facility/",
+      tier: "official",
+      note: "The county reported an August 3 groundbreaking for the $125 million facility.",
+    },
+    {
       id: "bls_state_april_2026",
       label: "BLS state employment release",
       url: "https://www.bls.gov/news.release/laus.nr0.htm",

@@ -47,6 +47,7 @@ function formatCoverage(cluster: TalentCluster): string {
 
 function formatProjectTiming(project: TerminalProject): string {
   if (project.stage === "operational") return project.stageDetail;
+  if (project.expectedOperationalWindow) return project.expectedOperationalWindow;
   if (project.expectedOperationalDate) return `Expected ${project.expectedOperationalDate.slice(0, 4)}`;
   return project.stageDetail;
 }

@@ -339,7 +339,7 @@ export type TerminalSource = {
   id: string;
   label: string;
   url: string;
-  tier: "official" | "industry" | "policy" | "benchmark" | "internal";
+  tier: "official" | "industry" | "policy" | "benchmark" | "press" | "internal";
   note: string;
 };
 
@@ -365,7 +365,7 @@ export type ProjectStage = "announced" | "site_selected" | "under_construction" 
 
 export type ProjectAmountQualifier = "exact" | "minimum" | "undisclosed";
 
-export type ProjectJobsQualifier = "exact" | "minimum" | "supports" | "undisclosed";
+export type ProjectJobsQualifier = "exact" | "minimum" | "maximum" | "supports" | "undisclosed";
 
 export type TerminalProject = {
   id: string;
@@ -385,6 +385,7 @@ export type TerminalProject = {
   stageDetail: string;
   announcedDate: string;
   expectedOperationalDate: string | null;
+  expectedOperationalWindow?: string;
   facilityScale: string | null;
   lastVerifiedDate: string;
   strategicRead: string;

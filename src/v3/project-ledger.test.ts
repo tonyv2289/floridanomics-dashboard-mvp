@@ -82,6 +82,12 @@ describe("project capex ledger", () => {
     expect(formatProjectJobs(supportedProject)).toBe("Supports 10,000");
   });
 
+  it("keeps an upper bound visible without counting it as promised jobs", () => {
+    const capped = { ...peerProject, jobsQualifier: "maximum" as const };
+    expect(formatProjectJobs(capped)).toBe("Up to 10,000");
+    expect(summarizeCapexProjects([capped]).announcedJobs).toBe(0);
+  });
+
   it("formats minimum disclosed capital without hiding the qualifier", () => {
     expect(formatCapexMillions(3000, "minimum")).toBe("$3B+");
     expect(formatCapexMillions(null, "undisclosed")).toBe("Undisclosed");

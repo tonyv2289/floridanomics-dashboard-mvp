@@ -616,7 +616,7 @@ function validateTerminalProject(project: TerminalProject, sourceIdSet: Set<stri
     errors,
   );
   ensure(
-    ["exact", "minimum", "supports", "undisclosed"].includes(project.jobsQualifier),
+    ["exact", "minimum", "maximum", "supports", "undisclosed"].includes(project.jobsQualifier),
     `${label} has invalid jobsQualifier`,
     errors,
   );
@@ -628,6 +628,12 @@ function validateTerminalProject(project: TerminalProject, sourceIdSet: Set<stri
   ensure(
     ["announced", "site_selected", "under_construction", "operational"].includes(project.stage),
     `${label} has invalid stage`,
+    errors,
+  );
+  ensure(
+    project.expectedOperationalWindow === undefined ||
+      (isNonEmptyString(project.expectedOperationalWindow) && project.expectedOperationalDate === null),
+    `${label} must use either an opening date or a reported window`,
     errors,
   );
   ensure(isNonEmptyString(project.stageDetail), `${label} missing stageDetail`, errors);

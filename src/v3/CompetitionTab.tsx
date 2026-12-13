@@ -24,7 +24,7 @@ function reviewPeriod(entries: { lastVerifiedDate: string }[]) {
   if (!dates.length) return "Selected records";
   return dates[0] === dates[dates.length - 1]
     ? `Reviewed ${formatDateLabel(dates[0])}`
-    : "Review dates vary by record";
+    : `Checked ${formatDateLabel(dates[0], { month: "short", day: "numeric" })} to ${formatDateLabel(dates[dates.length - 1])}`;
 }
 
 function CompetitionHero({ dataset, view }: { dataset: DashboardDataset; view: CompetitionViewId }) {
