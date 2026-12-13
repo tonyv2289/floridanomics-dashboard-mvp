@@ -57,6 +57,8 @@ This is not a generic state dashboard. The target register is "Florida's Bloombe
 
 ## Quick start
 
+Use Node 24 and a C++17 compiler (`c++`, or set `CXX` to the compiler path). The renderer runs locally during development and on the Ubuntu build runner.
+
 ```bash
 npm install
 npm run data:refresh
@@ -113,7 +115,11 @@ More detail: [docs/data-sources.md](docs/data-sources.md) and [docs/refresh-runb
 
 ## Regional profiles and editorial coverage
 
-The homepage (`src/home/`) is a scroll-driven tour: a dot map of Florida travels region to region beside each region's benchmark counties, then the facility-project climb, the Space Coast, ports and migration figures, and the state comparison ledger. Every figure is derived from the published datasets in `src/home/home-model.ts`, so it refreshes with the data; motion runs only where `position: sticky` works and reduced motion is off. The economic briefing moved to `?view=briefing`. Main navigation groups the existing drilldowns under Briefing, Regions, Industry & Investment, Policy and Sources; legacy query links remain supported.
+The homepage (`src/home/`) pairs the payroll release with eight interactive regional links. The map and Atlas loading view share a transparent relief. The SVG labels and links remain interactive. The regional illustrations highlight the reference counties listed in `src/regions/geographies.ts`. Map heights are decorative.
+
+`npm run dev` generates local WebPs in the ignored `public/relief/` directory. Production builds generate all artwork directly in `dist` from Census boundaries in `src/counties/boundaries.ts` and the bundled Sora and Manrope fonts. No rendering service or browser plugin is required. Each profile gets its own 1200 × 630 JPEG, revisioned sharing URL, and accessible description. The build checks image size, uniqueness, and metadata.
+
+County cards feature the highest published location quotient among the eight tracked industries with at least 100 private-sector jobs and a job share at least 25% above the national share. Ties favor more jobs. Otherwise cards show current-dollar GDP and annual real GDP growth. The industry link in the county profile uses the same selection. Regional cards show payroll jobs for each benchmark county individually.
 
 Eight permanent `/regions/<region-id>/` pages contain employers, research assets, dated project milestones and selected county jobs/wages. The build pre-renders their content and individual sharing metadata so a shared page is readable before JavaScript loads. `src/regions/profiles.ts` is curated; `public/data/regional-economy.json` is refreshed from BLS QCEW. The county benchmarks are not regional totals.
 

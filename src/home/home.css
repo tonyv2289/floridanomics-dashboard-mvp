@@ -149,8 +149,7 @@
   .home h1 { margin-block: 16px; font-size: clamp(2rem,11vw,4.2rem); }
   .home-dek { max-width: 49ch; }
   .home-actions { margin: 20px 0 12px; }
-  .home-tools { order: 1; }
-  #regions { order: 2; align-self: center; width: min(100%,620px); margin-bottom: 0; }
+  #regions { align-self: center; width: min(100%,620px); margin-block: 12px 20px; }
   .home-values { grid-template-columns: 1fr 1fr; }
   .home-values strong { font-size: clamp(1.35rem,5.5vw,2rem); }
   .home-climb, .home-flow { grid-template-columns: 1fr; gap: 24px; }

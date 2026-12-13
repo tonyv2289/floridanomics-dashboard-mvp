@@ -21,7 +21,7 @@ import {
   type County,
   type Key,
 } from "./facts";
-import { isSector, isSurvey, isOverlay, sourcePair, marginText, isTax } from "./overlays";
+import { featuredIndustry, sectors, isSector, isSurvey, isOverlay, sourcePair, marginText, isTax } from "./overlays";
 
 import { download } from "./download";
 import { Chart, CountyMap } from "./Graphics";
@@ -379,6 +379,7 @@ export function Profile({
   const [metric, setMetric] = useMeasure(initial);
   const [peer, setPeer] = React.useState(compare?.fips ?? "");
   const project = projects[c.name];
+  const highlight = featuredIndustry(c.fips);
   const other = counties.find((r) => r.fips === peer);
   const series = seriesFor(c, metric);
   const spec = metrics[metric];
@@ -394,6 +395,14 @@ export function Profile({
           </a>
           <h1>{c.name} County</h1>
           <ProfileRead c={c} />
+          {highlight && (
+            <p className="cx-highlight">
+              <a href={countyUrl(base, c) + "?metric=" + highlight.key + (peer ? "&compare=" + peer : "") + "#county-map"}>
+                {sectors[highlight.key]} · {format(highlight.key, highlight.lq)} the U.S. job share ↗
+              </a>
+              <small>{int(highlight.jobs)} private-sector jobs · {metrics[highlight.key].period} · BLS QCEW</small>
+            </p>
+          )}
           <div className="cx-kpis">
             {(["gdp", "realGrowth", "income", "population", "migration", "unemployment"] as Key[]).map((k) => (
               <div key={k}>

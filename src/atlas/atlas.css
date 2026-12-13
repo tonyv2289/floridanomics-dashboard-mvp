@@ -43,7 +43,9 @@
 .atlas-map-host{position:absolute;inset:0}
 .atlas-map-host canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
 .atlas-map-host canvas:active{cursor:grabbing}
-.atlas-map-loading{position:absolute;inset:0;display:grid;place-items:center;color:var(--atlas-muted);font-size:11px}
+.atlas-map-loading{position:absolute;inset:0;background:#071321;padding:54px 5% 90px;display:grid;grid-template-rows:minmax(0,1fr) auto;place-items:center;gap:12px;color:var(--atlas-muted);font-size:13px;pointer-events:none}
+.atlas-map-loading img{width:100%;height:100%;object-fit:contain}
+.atlas-map-loading span{color:#b7cbe1}
 .atlas-marker{position:absolute;top:0;left:0;border:0;background:transparent;padding:0;min-width:24px;min-height:24px;text-align:left;z-index:3;will-change:transform}
 .atlas-marker-pin{display:block;background:var(--atlas-sun);border:3px solid #121f2c;border-radius:50%;width:9px;height:9px;position:absolute;top:-5px;left:-5px;box-shadow:0 0 0 1px #ff8f3f6b}
 .atlas-marker-text{position:absolute;left:12px;top:-11px;color:#c6d6e4;background:#07111be8;border:1px solid #314254;border-radius:2px;white-space:nowrap;padding:5px 7px;font-size:9px;line-height:1.1}

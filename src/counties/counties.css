@@ -479,6 +479,9 @@
   flex-wrap: wrap;
   margin-top: 28px;
 }
+.cx .cx-highlight { margin: 1rem 0; line-height: 1.55; }
+.cx-highlight a { color: #a3d4fa; font-weight: 700; text-underline-offset: .2em; }
+.cx-highlight small { display: block; margin-top: .3rem; color: #b7cbe1; }
 .cx-profile .cx-kpis {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
