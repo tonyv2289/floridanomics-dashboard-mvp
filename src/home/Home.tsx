@@ -2,7 +2,10 @@ import { useMemo, useState, type CSSProperties } from "react";
 import { useDashboardData } from "../hooks/useDashboardData";
 import regionalEconomy from "../../public/data/regional-economy.json";
 import { SignupForm } from "../components/SignupForm";
-import { ordinal } from "../v3/state-investment";
+import { boundaries } from "../counties/boundaries";
+import type { DashboardDataset, StateFacilityHistory } from "../types/dashboard";
+import { useScrollParallax } from "./parallax";
+import { ordinal, sortFacilityRows } from "../v3/state-investment";
 import { buildHomeModel, formatCountyChange, type HomeModel, type HomeFigure } from "./home-model";
 import { countyUrl } from "../counties/paths";
 import florida from "./florida.svg";
@@ -10,29 +13,40 @@ import "./home.css";
 
 const to = (query: string) => import.meta.env.BASE_URL + query;
 
+// The Census county paths and relief share the coastline projection, offset by (26, 36).
+function MapLayers({ layered = false }: { layered?: boolean }) {
+  return (
+    <>
+      <image href={florida} width="640" height="512" data-depth={layered ? 18 : undefined} />
+      <image href={to("relief/florida.webp")} x="26" y="36" width="480" height="480"
+        data-depth={layered ? 12 : undefined} pointerEvents="none" />
+    </>
+  );
+}
+
 function RegionMap({ regions }: Pick<HomeModel, "regions">) {
   return (
     <nav id="regions" aria-label="Florida regional profiles">
       <svg viewBox="0 0 640 512" aria-label="Eight regional economies in Florida">
-        <image href={florida} width="640" height="512" />
-        {/* The county paths use the same projection, with a different origin. */}
-        <image href={import.meta.env.BASE_URL + "relief/florida.webp"} x="26" y="36" width="480" height="480" pointerEvents="none" />
-        {regions.map(({id, href, center, short, label: [lx, ly]}) => {
-          const x = 40 + (center[0] + 87.65) * 59;
-          const y = 49 + (31 - center[1]) * 67;
-          const right = lx > x;
-          const end = lx + (right ? -7 : 7);
-          return (
-            <a key={id} href={href} aria-label={short + " regional profile"}>
-              <path d={`M${x} ${y} L${(x + end) / 2} ${ly} H${end}`} />
-              <circle cx={x} cy={y} r="12" className="map-ring" />
-              <circle cx={x} cy={y} r="5" className="map-pin" />
-              <circle cx={x} cy={y} r="22" fill="transparent" />
-              <rect x={right ? lx - 6 : lx - 154} y={ly - 23} width="160" height="46" fill="transparent" />
-              <text x={lx} y={ly} textAnchor={right ? "start" : "end"} dominantBaseline="central">{short}</text>
-            </a>
-          );
-        })}
+        <MapLayers layered />
+        <g data-depth="8">
+          {regions.map(({id, href, center, short, label: [lx, ly]}) => {
+            const x = 40 + (center[0] + 87.65) * 59;
+            const y = 49 + (31 - center[1]) * 67;
+            const right = lx > x;
+            const end = lx + (right ? -7 : 7);
+            return (
+              <a key={id} href={href} tabIndex={0} aria-label={short + " regional profile"}>
+                <path d={`M${x} ${y} L${(x + end) / 2} ${ly} H${end}`} />
+                <circle cx={x} cy={y} r="12" className="map-ring" />
+                <circle cx={x} cy={y} r="5" className="map-pin" />
+                <circle cx={x} cy={y} r="22" fill="transparent" />
+                <rect x={right ? lx - 6 : lx - 154} y={ly - 23} width="160" height="46" fill="transparent" />
+                <text x={lx} y={ly} textAnchor={right ? "start" : "end"} dominantBaseline="central">{short}</text>
+              </a>
+            );
+          })}
+        </g>
       </svg>
       <div className="map-caption">
         <span className="home-kicker">Regional profiles</span>
@@ -43,25 +57,81 @@ function RegionMap({ regions }: Pick<HomeModel, "regions">) {
 }
 
 const tools = [
-  { title: "CapEx readiness", action: "Compare sites, power, and taxes", tab: "capex",
-    icon: "M3 26V13l9-6v7l9-6v6h3V3h4v23H3Zm5-6h2m5 0h2m5 0h2" },
-  { title: "State revenue model", action: "Model state tax revenue over 26 years", tab: "policy#edr-revenues",
-    icon: "M2 27h28M5 24h22M7 13v8m6-8v8m6-8v8m6-8v8M3 10h26L16 3 3 10Z" },
-  { title: "Ecosystem & assets", action: "Map ports, utilities, and sites", tab: "ecosystem",
-    icon: "M3 7l8-3 10 3 8-3v20l-8 3-10-3-8 3V7Zm8-3v20M21 7v20" },
+  { label: "Briefing", query: "?view=briefing" },
+  { label: "Dashboard", query: "?view=dashboard&tab=brief" },
+  { label: "3D regional atlas", query: "?view=atlas" },
+  { label: "67-county intelligence", query: "counties/#county-map" },
 ];
 
-function DecisionTools() {
+const desks = [
+  { title: "CapEx readiness", action: "Compare sites, power, and taxes.", tab: "capex" },
+  { title: "State revenue model", action: "Model Florida’s tax revenue.", tab: "policy#edr-revenues" },
+  { title: "Ecosystem & assets", action: "Map ports, utilities, and sites.", tab: "ecosystem" },
+  { title: "Competition", action: "Compare Florida with other states.", tab: "competition" },
+  { title: "Evidence", action: "Check release dates and sources.", tab: "evidence" },
+];
+
+function DecisionTools({ climb, flows }: { climb: boolean; flows: boolean }) {
   return (
-    <nav className="home-tools" aria-label="Investment and policy tools">
-      {tools.map(({ title, action, tab, icon }) => (
-        <a key={tab} href={to("?view=dashboard&tab=" + tab)}>
-          <svg aria-hidden="true" viewBox="0 0 32 32"><path d={icon} /></svg>
-          <span><strong>{title}</strong><small>{action}</small></span>
-          <span aria-hidden="true">↗</span>
-        </a>
-      ))}
-    </nav>
+    <>
+      <nav className="home-rail" aria-label="Homepage chapters">
+        <a data-jump href="#desk">Decision desk</a>
+        <a data-jump href="#labor">Labor</a>
+        {climb && <a data-jump href="#climb">Climb</a>}
+        {flows && <a data-jump href="#flows">Flows</a>}
+        <span className="home-shortcuts">
+          {tools.map(({ label, query }) => <a key={query} href={to(query)}>{label}</a>)}
+        </span>
+        <a href="#home-main" aria-label="Back to the headline">↑</a>
+      </nav>
+      <nav id="desk" data-chapter className="home-desk" aria-label="Executive decision desk">
+        <div className="home-directory">
+          <h2>Decision desk</h2>
+          {tools.map(({ label, query }) => (
+            <a key={query} href={to(query)}>{label} <span aria-hidden="true">↗</span></a>
+          ))}
+        </div>
+        <div className="home-tools">
+          {desks.map(({ title, action, tab }) => (
+            <a key={tab} href={to("?view=dashboard&tab=" + tab)}>
+              <strong>{title}</strong><small>{action}</small><span aria-hidden="true">→</span>
+            </a>
+          ))}
+        </div>
+      </nav>
+    </>
+  );
+}
+
+const corridors = [
+  { id: "space-coast", counties: ["12009"], label: "Brevard", x: 265, y: 180, line: "M275 173H355L448 221" },
+  { id: "south-florida", counties: ["12011", "12086"], label: "Broward & Miami-Dade", x: 366, y: 439, line: "M376 432H408L466 385" },
+  { id: "southwest", counties: ["12021"], label: "Collier", x: 254, y: 354, line: "M264 347H327L410 375" },
+];
+
+function CorridorMap({ model }: { model: HomeModel }) {
+  const available = corridors.filter(({ id }) => {
+    if (id === "space-coast") return model.launches;
+    if (id === "south-florida") return model.ports;
+    return model.migration;
+  });
+  return (
+    <div className="home-stage" aria-hidden="true" data-active={available[0]?.id}>
+      <svg viewBox="0 0 640 512">
+        <g className="home-camera">
+          <MapLayers />
+          {available.map(({ id, counties, label, x, y, line }) => (
+            <g className={"map-" + id} key={id}>
+              <path d={line} stroke="var(--home-sun)" strokeWidth="2" fill="none" />
+              <text x={x} y={y} textAnchor="end">{label}</text>
+              <g transform="translate(26 36)">
+                {counties.map(fips => <path key={fips} d={boundaries[fips]} />)}
+              </g>
+            </g>
+          ))}
+        </g>
+      </svg>
+    </div>
   );
 }
 
@@ -165,13 +235,39 @@ function ClimbChart({ climb }: { climb: NonNullable<HomeModel["climb"]> }) {
   );
 }
 
+function StateRankings({ history }: { history: StateFacilityHistory }) {
+  const last = history.years.length - 1;
+  const rows = sortFacilityRows(history.states, "perMillion", last, "desc");
+  return (
+    <details className="home-rankings">
+      <summary>Facility rankings across all {rows.length} states <span aria-hidden="true">+</span></summary>
+      <table>
+        <caption>Facility projects per million residents, {history.years[last]}. Ties share a rank.</caption>
+        <thead><tr>
+          <th scope="col">State</th><th scope="col">Projects</th><th scope="col">Per million</th><th scope="col">Rank</th>
+        </tr></thead>
+        <tbody>
+          {rows.map(row => (
+            <tr key={row.state} className={row.state === "Florida" ? "home-highlight" : undefined}>
+              <th scope="row">{row.state}</th>
+              <td>{row.projects[last].toLocaleString("en-US")}</td>
+              <td>{row.perMillion[last].toFixed(1)}</td>
+              <td>{ordinal(row.rankPerMillion[last])}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </details>
+  );
+}
+
 function Figures({ items }: { items: HomeFigure[] }) {
   if (!items.length) return null;
   return (
     <ul className="home-figures">
       {items.map((item) => (
         <li key={item.label}>
-          <strong>{item.value}</strong> {item.label}
+          <strong>{item.value}</strong> <SourceLink source={item.source}>{item.label}</SourceLink>
           {item.context ? <span>{item.context}</span> : null}
         </li>
       ))}
@@ -198,18 +294,28 @@ function Bars({ bars }: { bars: Array<{ label: string; value: string; share: num
 export default function Home() {
   const { data, status } = useDashboardData();
   const model = useMemo(() => data && buildHomeModel(data, regionalEconomy), [data]);
-  if (!model) return (
+  if (!model || !data) return (
     <main className="home home-wrap" id="home-main" role="status">
       {status === "error" ? <p>Florida data could not load. <a href={to("")}>Try again</a></p> : <p>Loading Florida data…</p>}
     </main>
   );
 
+  return <HomeEdition model={model} data={data} />;
+}
+
+function HomeEdition({ model, data }: { model: HomeModel; data: DashboardDataset }) {
+  const page = useScrollParallax();
   const { lead, climb, launches, ports, migration } = model;
+  const history = data.competition.stateInvestment?.facilityHistory;
+  const census = data.competition.sources.find(source => source.id === "si_census_popest_v2025");
+  const countySource = data.distinctives?.snowbirdIndex?.stats?.find(stat => /^Collier net income migration$/i.test(stat.label))?.source;
+  const measures = data.competition.stateInvestment?.measures ?? [];
+  const hasFlows = Boolean(launches || ports || migration);
   return (
-    <main className="home home-wrap" id="home-main">
+    <main ref={page} className="home home-wrap" id="home-main">
       <div className="home-cover">
         <div className="home-scale">
-          <strong>Florida’s $1.9 trillion economy</strong>
+          <strong>Florida’s <b>$1.9 trillion</b> economy</strong>
           <span>World’s 14th largest</span>
           <a href="https://thefloridascorecard.org/" target="_blank" rel="noreferrer">Florida Scorecard ↗</a>
         </div>
@@ -227,18 +333,12 @@ export default function Home() {
           <p className="home-source">Bureau of Labor Statistics · <SourceLink source={model.heroSources[0]}>Jobs</SourceLink> · <SourceLink source={model.heroSources[1]}>Unemployment</SourceLink></p>
         </section>
         <RegionMap regions={model.regions} />
-        <DecisionTools />
       </div>
+      <DecisionTools climb={Boolean(climb || model.ledger.length)} flows={hasFlows} />
 
-      <a className="home-ask" href={to("counties/#county-map")}>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7" /><path d="m15.5 15.5 6 6" /></svg>
-        <span><strong>Ask Floridanomics</strong> Map GDP, income flows, rent burden, industries, and startups across all 67 counties.</span>
-        <span aria-hidden="true">→</span>
-      </a>
-
-      <section className="home-stats" aria-labelledby="state-title">
-        <h2 id="state-title">Florida at a glance</h2>
-        <div className="home-values">
+      <section id="labor" data-chapter className="home-stats" aria-labelledby="state-title">
+        <h2 id="state-title">Scale &amp; labor pulse</h2>
+        <div className="home-values" data-reveal>
           {model.hero.map((stat,i) => (
             <div key={stat.label}>
               <SourceLink source={model.heroSources[i]}>{stat.label}</SourceLink>
@@ -248,46 +348,65 @@ export default function Home() {
           ))}
         </div>
         <CountyTable model={model} />
+        <a className="home-ask" href={to("counties/#county-map")}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7" /><path d="m15.5 15.5 6 6" /></svg>
+          <span><strong>Ask Floridanomics</strong> Map GDP, income flows, rent burden, industries, and startups across all 67 counties.</span>
+          <span aria-hidden="true">→</span>
+        </a>
       </section>
 
-      {climb && (
-        <section className="home-climb" aria-labelledby="home-climb-title">
-          <div>
-            <p className="home-kicker">Corporate facility projects · {climb.years[0]} to {climb.years.at(-1)}</p>
-            <h2 id="home-climb-title">{climb.title}</h2>
-            <p className="home-body">{climb.body}</p>
-            <a className="home-more" href={to("?view=dashboard&tab=competition&competitionView=states")}>Compare all 50 states →</a>
-          </div>
-          <div>
-            <ClimbChart climb={climb} />
-            <p className="home-source"><SourceLink source={climb.source} /> · Census Vintage 2025 · Ties share a rank.</p>
-          </div>
+      {(climb || model.ledger.length > 0) && (
+        <section id="climb" data-chapter aria-labelledby="home-climb-title">
+          <h2 id="home-climb-title">The national climb</h2>
+          {climb && (
+            <div className="home-climb">
+              <div>
+                <p className="home-kicker">Facility projects · {climb.years[0]} to {climb.years.at(-1)}</p>
+                <h3>{climb.title}</h3>
+                <p className="home-body">{climb.body}</p>
+                <a className="home-more" href={to("?view=dashboard&tab=competition&competitionView=states")}>Compare all 50 states →</a>
+              </div>
+              <div className="home-plot" data-traverse>
+                <div className="home-plot-plane" data-depth="-16" />
+                <ClimbChart climb={climb} />
+                <p className="home-source"><SourceLink source={climb.source} /> · <SourceLink source={census ?? null}>Census Vintage 2025</SourceLink></p>
+              </div>
+            </div>
+          )}
+          {climb && history && <StateRankings history={history} />}
+          {model.ledger.length > 0 && (
+            <details className="home-ledger">
+              <summary>Florida’s rank on {model.ledger.length} investment measures <span aria-hidden="true">+</span></summary>
+              <ol className="home-rows">
+                {model.ledger.map((row) => (
+                  <li key={row.id}>
+                    <span className="home-row-label">{row.label}<small>{row.period}</small></span>
+                    <span className="home-rank" aria-hidden="true" style={{ "--pos": row.position } as CSSProperties}>
+                      <b /><span>1st</span><span>{ordinal(row.rankOf)}</span>
+                    </span>
+                    <span className="home-row-value"><strong>{row.value}</strong><span>{row.rank}</span></span>
+                  </li>
+                ))}
+              </ol>
+              <p className="home-source">
+                <a href={to("?view=dashboard&tab=competition&competitionView=states")}>Methods and sources</a>
+                {data.competition.sources.filter(source => measures.some(measure => measure.sourceIds.includes(source.id)))
+                  .map(source => <span key={source.id}> · <SourceLink source={source} /></span>)}
+              </p>
+            </details>
+          )}
         </section>
       )}
-      {model.ledger.length > 0 && (
-        <details className="home-ledger">
-          <summary>See all {model.ledger.length} state rankings <span aria-hidden="true">+</span></summary>
-          <ol className="home-rows">
-            {model.ledger.map((row) => (
-              <li key={row.id}>
-                <span className="home-row-label">{row.label}<small>{row.period}</small></span>
-                <span className="home-rank" aria-hidden="true" style={{ "--pos": row.position } as CSSProperties}>
-                  <b /><span>1st</span><span>{ordinal(row.rankOf)}</span>
-                </span>
-                <span className="home-row-value"><strong>{row.value}</strong><span>{row.rank}</span></span>
-              </li>
-            ))}
-          </ol>
-        </details>
-      )}
-      {launches || ports || migration ? (
-        <section className="home-flows" aria-labelledby="home-flows-title">
-          <div>
-            <h2 id="home-flows-title">What moves through Florida</h2>
+      {hasFlows ? (
+        <section id="flows" data-chapter className="home-flows" aria-labelledby="home-flows-title">
+          <h2 id="home-flows-title">What moves through Florida</h2>
+          <CorridorMap model={model} />
+          <div className="home-chapters">
             {launches ? (
-              <div className="home-flow">
+              <div className="home-flow" data-corridor="space-coast">
                 <div>
-                  <p className="home-kicker">Space Coast</p>
+                  <h3 className="home-kicker">Space Coast</h3>
+                  <p className="home-location">Brevard County</p>
                   <p className="home-big">{launches.count}</p>
                   <p className="home-what">{launches.line}</p>
                   <p className="home-source"><SourceLink source={launches.source} /></p>
@@ -301,9 +420,10 @@ export default function Home() {
               </div>
             ) : null}
             {ports ? (
-              <div className="home-flow">
+              <div className="home-flow" data-corridor="south-florida">
                 <div>
-                  <p className="home-kicker">Ports</p>
+                  <h3 className="home-kicker">Ports</h3>
+                  <p className="home-location">Broward and Miami-Dade counties</p>
                   <p className="home-big">{ports.total}</p>
                   <p className="home-what">{ports.line}</p>
                   <p className="home-source port-sources">{ports.sources.map((source) => <SourceLink key={source?.url} source={source} />)}</p>
@@ -315,16 +435,17 @@ export default function Home() {
               </div>
             ) : null}
             {migration ? (
-              <div className="home-flow">
+              <div className="home-flow" data-corridor="southwest">
                 <div>
-                  <p className="home-kicker">People and income</p>
+                  <h3 className="home-kicker">People and income</h3>
+                  <p className="home-location">Southwest Florida · Collier County</p>
                   <p className="home-big">{migration.value}</p>
                   <p className="home-what">{migration.line}</p>
                   <p className="home-source"><SourceLink source={migration.source} /> · Annual amount converted to an hourly rate.</p>
                 </div>
                 <div>
                   {migration.bars.length ? <Bars bars={migration.bars} /> : null}
-                  {migration.note ? <p className="home-aside">{migration.note}</p> : null}
+                  {migration.note ? <p className="home-aside">{migration.note} <SourceLink source={countySource ?? null} /></p> : null}
                 </div>
               </div>
             ) : null}
