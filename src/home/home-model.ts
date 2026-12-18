@@ -34,6 +34,8 @@ export type HomeModel = {
     florida: number[];
     median: number[];
     ranks: number[];
+    countRanks: number[];
+    georgia?: { projects: number; perMillion: number };
     counts: number[];
     title: string;
     body: string;
@@ -41,7 +43,15 @@ export type HomeModel = {
   } | null;
   launches: { count: number; year: string; line: string; extras: HomeFigure[]; source: HomeFigure["source"] } | null;
   ports: { total: string; line: string; bars: HomeBar[]; aside: HomeFigure | null; sources: HomeFigure["source"][] } | null;
-  migration: { value: string; line: string; bars: HomeBar[]; note: string; source: HomeFigure["source"] } | null;
+  migration: {
+    period?: string;
+    value: string;
+    line: string;
+    bars: HomeBar[];
+    note: string;
+    source: HomeFigure["source"];
+    countySource: HomeFigure["source"];
+  } | null;
   ledger: HomeLedgerRow[];
 };
 
@@ -202,6 +212,7 @@ function climbModel(data: DashboardDataset): HomeModel["climb"] {
   const florida = history?.states.find((row) => row.state === "Florida");
   if (!history || !florida || history.years.length < 2) return null;
   const last = history.years.length - 1;
+  const ga = history.states.find(row => row.state === "Georgia");
   const difference = florida.perMillion[last] - history.medianPerMillion[last];
   const sources = new Map(data.competition.sources.map((source) => [source.id, source]));
   const source = sources.get(`si_site_selection_${history.years[last]}`) ?? null;
@@ -210,6 +221,8 @@ function climbModel(data: DashboardDataset): HomeModel["climb"] {
     florida: florida.perMillion,
     median: history.medianPerMillion,
     ranks: florida.rankPerMillion,
+    countRanks: florida.rankProjects,
+    georgia: ga ? { projects: ga.projects[last], perMillion: ga.perMillion[last] } : undefined,
     counts: florida.projects,
     title: `From ${ordinal(florida.rankPerMillion[0])} to ${ordinal(florida.rankPerMillion[last])} per resident.`,
     body:
@@ -269,6 +282,7 @@ function migrationModel(data: DashboardDataset): HomeModel["migration"] {
   const max = Math.max(...values.map((value) => value ?? 0), 1);
   const year = counties[0]?.context?.match(/\b(20\d\d)\b/)?.[1];
   return {
+    period,
     value: hourly.value.replace(/\s*\/\s*hr$/i, ""),
     line: `${/\/\s*hr$/i.test(hourly.value) ? "an hour " : ""}in net income migration${period ? " in " + period : ""}. This is the income people brought to Florida less the income of those who left.`,
     bars: counties
@@ -276,6 +290,7 @@ function migrationModel(data: DashboardDataset): HomeModel["migration"] {
       .filter((bar) => bar.share > 0),
     note: year ? `County figures are net income migration in ${year}, IRS data as rounded by the Florida Chamber.` : "",
     source: hourly.source ?? null,
+    countySource: counties.find((item) => item.source)?.source ?? null,
   };
 }
 
@@ -297,9 +312,9 @@ function ledgerModel(data: DashboardDataset): HomeLedgerRow[] {
 // Only compare a monthly gain with a full year's pace when both appear in the lead.
 function payrollRead(month: string, monthly: number | null, annual: number | null): string {
   if (monthly === null || annual === null) {
-    return `Before I set an hourly rate, I’d put ${month}’s statewide numbers alongside local job openings and wages.`;
+    return `I’d take ${month}’s statewide numbers to the employers in my county. Which positions are still open, and what are you offering to fill them?`;
   }
-  const takeaway = "If I’m adding a shift, I want to know who else is hiring in my county and what they pay.";
+  const takeaway = "If I’m opening a plant, I’d ask the local manufacturers what they paid the last machinist they hired.";
   const average = Math.round(annual / 12);
   const gap = monthly - average;
   const comparison = gap === 0 ? "matched" : `was ${int(Math.abs(gap))} ${Math.abs(gap) === 1 ? "job" : "jobs"} ${gap > 0 ? "above" : "below"}`;
