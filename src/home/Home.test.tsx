@@ -27,6 +27,16 @@ describe("homepage without browser APIs", () => {
     expect(html).toContain("Subscribe to the Floridanomics briefing");
   });
 
+  it("puts the story, the signed column, and the question field ahead of the map", () => {
+    expect(html).toContain('aria-label="Choose the lead story"');
+    expect(html).toContain("Why 31st per capita?");
+    expect(html).toContain("?view=briefing#tj-read");
+    expect(html.indexOf('id="home-question"')).toBeGreaterThan(html.indexOf('id="home-title"'));
+    expect(html.indexOf('id="home-question"')).toBeLessThan(html.indexOf('id="regions"'));
+    expect(html).toContain('aria-label="Rank states by"');
+    expect(html).toContain("Aerospace sites");
+  });
+
   it("keeps cartographic SVG layers co-registered and plot backdrops stationary", () => {
     const svgs = html.match(/<svg[\s\S]*?<\/svg>/g) ?? [];
     expect(svgs.length).toBeGreaterThanOrEqual(3);

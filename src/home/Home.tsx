@@ -8,6 +8,8 @@ import { useScrollParallax } from "./parallax";
 import { ordinal, sortFacilityRows } from "../v3/state-investment";
 import { buildHomeModel, formatCountyChange, type HomeModel, type HomeFigure } from "./home-model";
 import { countyUrl } from "../counties/paths";
+import { HomeAsk } from "./HomeAsk";
+import { editionsFor, featuredEdition, type Edition } from "./editions";
 import florida from "./florida.svg";
 import "./home.css";
 
@@ -76,7 +78,7 @@ function DecisionTools({ climb, flows }: { climb: boolean; flows: boolean }) {
       <nav className="home-rail" aria-label="Homepage chapters">
         <a data-jump href="#desk">Decision desk</a>
         <a data-jump href="#labor">Jobs and labor</a>
-        {climb && <a data-jump href="#climb">Climb</a>}
+        {climb && <a data-jump href="#climb">Rankings</a>}
         {flows && <a data-jump href="#flows">Flows</a>}
         <a href="#home-main" aria-label="Back to the headline">↑</a>
       </nav>
@@ -255,12 +257,18 @@ function ClimbChart({ climb }: { climb: NonNullable<HomeModel["climb"]> }) {
 
 function StateRankings({ history }: { history: StateFacilityHistory }) {
   const last = history.years.length - 1;
-  const rows = sortFacilityRows(history.states, "perMillion", last, "desc");
+  const [basis, setBasis] = useState<"projects" | "perMillion">("perMillion");
+  const rows = sortFacilityRows(history.states, basis, last, "desc");
+  const total = basis === "projects";
   return (
     <details className="home-rankings">
       <summary>Facility rankings across all {rows.length} states <span aria-hidden="true">+</span></summary>
+      <div className="edition-switch" role="group" aria-label="Rank states by">
+        <button type="button" aria-pressed={!total} onClick={() => setBasis("perMillion")}>Per million residents</button>
+        <button type="button" aria-pressed={total} onClick={() => setBasis("projects")}>Total projects</button>
+      </div>
       <table>
-        <caption>Facility projects per million residents, {history.years[last]}. Ties share a rank.</caption>
+        <caption>{total ? "Total facility projects" : "Facility projects per million residents"}, {history.years[last]}. Ties share a rank.</caption>
         <thead><tr>
           <th scope="col">State</th><th scope="col">Projects</th><th scope="col">Per million</th><th scope="col">Rank</th>
         </tr></thead>
@@ -270,7 +278,7 @@ function StateRankings({ history }: { history: StateFacilityHistory }) {
               <th scope="row">{row.state}</th>
               <td>{row.projects[last].toLocaleString("en-US")}</td>
               <td>{row.perMillion[last].toFixed(1)}</td>
-              <td>{ordinal(row.rankPerMillion[last])}</td>
+              <td>{ordinal((total ? row.rankProjects : row.rankPerMillion)[last])}</td>
             </tr>
           ))}
         </tbody>
@@ -324,6 +332,9 @@ export default function Home() {
 function HomeEdition({ model, data }: { model: HomeModel; data: DashboardDataset }) {
   const page = useScrollParallax();
   const { lead, climb, launches, ports, migration } = model;
+  const editions = editionsFor(model);
+  const [selection, select] = useState<Edition["id"]>(featuredEdition);
+  const edition = editions.find(item => item.id === selection) ?? editions[0];
   const history = data.competition.stateInvestment?.facilityHistory;
   const hasFlows = Boolean(launches || ports || migration);
   return (
@@ -335,17 +346,30 @@ function HomeEdition({ model, data }: { model: HomeModel; data: DashboardDataset
           <a href="https://thefloridascorecard.org/" target="_blank" rel="noreferrer">Florida Scorecard ↗</a>
         </div>
         <section className="home-story" aria-labelledby="home-title">
-          <p className="home-kicker">Payroll jobs <span>{lead.period}</span></p>
-          <h1 id="home-title">Florida {lead.verb}<br /><em>{lead.amount}</em> jobs.</h1>
-          <p className="home-dek">{lead.detail}</p>
-          <aside className="home-read" aria-label="TJ’s Read">
-            <strong>TJ’s Read</strong> {lead.read}
-          </aside>
-          <div className="home-actions">
-            <a className="home-cta" href={to("?view=briefing")}>Read the briefing <span aria-hidden="true">→</span></a>
-            <a href={to("?view=dashboard&tab=brief")}>Open dashboard <span aria-hidden="true">↗</span></a>
+          <div className="edition-switch" role="group" aria-label="Choose the lead story">
+            {editions.map(item => (
+              <button key={item.id} type="button" aria-pressed={item.id === edition.id}
+                onClick={() => select(item.id)}>{item.label}</button>
+            ))}
           </div>
-          <p className="home-source">Bureau of Labor Statistics · <SourceLink source={model.heroSources[0]}>Jobs</SourceLink> · <SourceLink source={model.heroSources[1]}>Unemployment</SourceLink></p>
+          <div aria-live="polite" aria-atomic="true">
+            <p className="home-kicker">{edition.period}</p>
+            <h1 id="home-title">{edition.headline}{" "}<em>{edition.focus}</em></h1>
+            <p className="home-dek">{edition.detail}</p>
+            <aside className="home-read" aria-label="TJ’s Read">
+              <strong>TJ’s Read</strong> {edition.read}
+            </aside>
+            <div className="edition-links">
+              <a href={edition.link.startsWith("#") ? edition.link : to(edition.link)}>{edition.action} →</a>
+              {edition.sources.map(source => (
+                <a key={source.url} href={source.url.startsWith("?") ? to(source.url) : source.url}
+                  {...(source.url.startsWith("https:") ? {target: "_blank", rel: "noreferrer"} : {})}>
+                  {source.label}
+                </a>
+              ))}
+            </div>
+          </div>
+          <HomeAsk data={data} />
         </section>
         <RegionMap regions={model.regions} />
       </div>
@@ -353,6 +377,9 @@ function HomeEdition({ model, data }: { model: HomeModel; data: DashboardDataset
 
       <section id="labor" data-chapter className="home-stats" aria-labelledby="state-title">
         <h2 id="state-title">Jobs and labor</h2>
+        <p className="labor-lead">
+          {lead.period} · Florida {lead.verb} {lead.amount} payroll jobs. {lead.detail}
+        </p>
         <div className="home-values" data-reveal>
           {model.hero.map((stat,i) => (
             <div key={stat.label}>
@@ -363,22 +390,19 @@ function HomeEdition({ model, data }: { model: HomeModel; data: DashboardDataset
           ))}
         </div>
         <CountyTable model={model} />
-        <a className="home-ask" href={to("counties/#county-map")}>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7" /><path d="m15.5 15.5 6 6" /></svg>
-          <span><strong>Ask Floridanomics</strong> Map GDP, income flows, rent burden, industries, and startups across all 67 counties.</span>
-          <span aria-hidden="true">→</span>
-        </a>
+        <a className="home-more" href={to("counties/?metric=growth#county-map")}>Map job growth across all 67 counties →</a>
       </section>
 
       {(climb || model.ledger.length > 0) && (
         <section id="climb" data-chapter aria-labelledby="home-climb-title">
-          <h2 id="home-climb-title">The national climb</h2>
+          <h2 id="home-climb-title">How Florida ranks</h2>
           {climb && (
             <div className="home-climb">
               <div>
                 <p className="home-kicker">Facility projects · {climb.years[0]} to {climb.years.at(-1)}</p>
                 <h3>{climb.title}</h3>
                 <p className="home-body">{climb.body}</p>
+                <p className="home-aside">A project qualifies with at least $1 million invested, 20 new jobs, or 20,000 square feet. Each counts once. Divide by the state’s population in millions to compare states of different sizes.</p>
                 <a className="home-more" href={to("?view=dashboard&tab=competition&competitionView=states")}>Compare all 50 states →</a>
               </div>
               <div className="home-plot">

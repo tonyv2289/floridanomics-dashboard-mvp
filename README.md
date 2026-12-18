@@ -115,7 +115,11 @@ More detail: [docs/data-sources.md](docs/data-sources.md) and [docs/refresh-runb
 
 ## Regional profiles and editorial coverage
 
-The homepage (`src/home/`) pairs the payroll release with eight interactive regional links. The map and Atlas loading view share a transparent relief. The SVG labels and links remain interactive. The regional illustrations highlight the reference counties listed in `src/regions/geographies.ts`. Map heights are decorative.
+The homepage (`src/home/`) opens on the editor’s pick in `editions.ts`. Readers can switch among investment, jobs, space, trade, and income without a timer. Keep the signed column in `src/briefing/editorial.ts` dated to its publication. The cover falls back to a general question when the reviewed comparison changes. The 50-state table supports both total projects and projects per million residents.
+
+Ask Floridanomics runs in the browser. The homepage loads the county interpreter on first use. Questions stay out of URLs and analytics. The aerospace example compares published private manufacturing employment and concentration. It cannot determine a company’s incentive eligibility or recommend a final site.
+
+Eight interactive regional links connect the homepage to the regional profiles. The map and Atlas loading view share a transparent relief. The SVG labels and links remain interactive. The regional illustrations highlight the reference counties listed in `src/regions/geographies.ts`. Map heights are decorative.
 
 `npm run dev` generates local WebPs in the ignored `public/relief/` directory. Production builds generate all artwork directly in `dist` from Census boundaries in `src/counties/boundaries.ts` and the bundled Sora and Manrope fonts. No rendering service or browser plugin is required. Each profile gets its own 1200 × 630 JPEG, revisioned sharing URL, and accessible description. The build checks image size, uniqueness, and metadata.
 
