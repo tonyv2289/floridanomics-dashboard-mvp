@@ -27,29 +27,46 @@ describe("homepage without browser APIs", () => {
     expect(html).toContain("Subscribe to the Floridanomics briefing");
   });
 
-  it("links the chapters, desk, and full national ledger", () => {
+  it("keeps cartographic SVG layers co-registered and plot backdrops stationary", () => {
+    const svgs = html.match(/<svg[\s\S]*?<\/svg>/g) ?? [];
+    expect(svgs.length).toBeGreaterThanOrEqual(3);
+    for (const svg of svgs) {
+      expect(svg).not.toContain("data-depth");
+    }
+    expect(html).toContain('id="regions" data-depth="14"');
+    expect(html).toContain('<div class="home-plot-plane"></div>');
+  });
+
+  it("links the chapters, desk, and full national ledger without direct raw-file downloads", () => {
     for (const id of ["desk", "labor", "climb", "flows"]) {
       expect(html).toContain('href="#' + id + '"');
       expect(html).toContain('id="' + id + '"');
     }
     for (const tab of ["brief", "capex", "policy#edr-revenues", "ecosystem", "competition", "evidence"]) {
-      expect(html).toContain('?view=dashboard&amp;tab=' + tab + '"');
+      expect(html).toContain("?view=dashboard&amp;tab=" + tab + '"');
     }
     for (const route of ["?view=briefing", "?view=atlas", "counties/#county-map"]) {
       expect(html).toContain(route + '"');
     }
+    const climbSection = html.split('id="climb"')[1].split("</section>")[0];
+    expect(climbSection).not.toMatch(/href="[^"]+\.(?:csv|xlsx?|zip)"/i);
     const rankings = html.split('class="home-rankings"')[1].split("</details>")[0];
     expect(rankings.match(/<th scope="row">/g)).toHaveLength(50);
     expect(rankings).toContain("Florida");
   });
 
-  it("pairs each scrolling corridor with its map highlight and camera position", () => {
+  it("pairs each scrolling corridor with accurate geography, county fills, and camera rules", () => {
     const css = readFileSync(new URL("./home.css", import.meta.url), "utf8");
-    for (const id of ["space-coast", "south-florida", "southwest"]) {
+    expect(html).toContain("Statewide · Palm Beach and Collier counties");
+    expect(html).toContain(">Palm Beach<");
+    expect(html).toContain(">Collier<");
+    expect(html).toContain('fill-rule="evenodd"');
+    for (const id of ["space-coast", "south-florida", "migration"]) {
       expect(html).toContain(`data-corridor="${id}"`);
       expect(html).toContain(`class="map-${id}"`);
-      expect(css).toContain(`[data-active="${id}"] .home-camera > .map-${id}`);
-      expect(css).toContain(`[data-active="${id}"] .home-camera { transform:`);
+      expect(css).toMatch(new RegExp(`\\[data-active="${id}"\\][^{]*\\.map-${id}`));
+      expect(css).toMatch(new RegExp(`\\[data-active="${id}"\\]\\s+\\.home-camera\\s*\\{[^}]*transform:\\s*translate\\(`));
     }
+    expect(css).toContain("transform-box: view-box;");
   });
 });

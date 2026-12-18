@@ -60,9 +60,9 @@ html:has(#home-main), body:has(#home-main) { overflow-x: clip; }
 #regions { position: relative; min-width: 0; margin-block: 16px 25px; }
 #regions svg { width: 100%; display: block; }
 #regions svg a { cursor: pointer; text-decoration: none; outline: none; }
-#regions svg path { fill: none; stroke: #7e9ab1; stroke-width: 1.25; }
-#regions svg text { font: 700 16px var(--home-body); fill: var(--home-text); paint-order: stroke; stroke: #02060d; stroke-width: 5px; stroke-linejoin: round; }
-.map-pin { fill: var(--home-sun); stroke: #0f1d2a; stroke-width: 1.75; }
+#regions svg path { fill: none; stroke: var(--home-muted); stroke-width: 1.25; }
+#regions svg text { font: 700 16px var(--home-body); fill: var(--home-text); paint-order: stroke; stroke: var(--home-navy); stroke-width: 5px; stroke-linejoin: round; }
+.map-pin { fill: var(--home-sun); stroke: var(--home-navy); stroke-width: 1.75; }
 .map-ring { fill: #ff8f3f2e; stroke: var(--home-sun); stroke-opacity: .65; }
 #regions a:is(:hover,:focus-visible) text { fill: var(--home-sun); text-decoration: underline; }
 #regions a:is(:hover,:focus-visible) :is(path,.map-ring) { stroke: var(--home-sun); stroke-opacity: 1; stroke-width: 2; }
@@ -98,13 +98,7 @@ html:has(#home-main), body:has(#home-main) { overflow-x: clip; }
 .home-rail a[data-jump]::before { counter-increment: chapter; content: counter(chapter, decimal-leading-zero); font-size: .72rem; }
 .home-rail a[aria-current] { color: var(--home-text); box-shadow: inset 0 -2px var(--home-sun); }
 .home-rail a[aria-current]::before { color: var(--home-sun); }
-.home-rail > a:last-child { justify-content: center; min-width: 44px; font-size: 1.25rem; }
-.home-shortcuts { margin-left: auto; display: flex; gap: 20px; }
-.home-shortcuts a { font-size: .81rem; }
-@media (max-width: 1199px) {
-  .home-shortcuts { display: none; }
-  .home-rail > a:last-child { margin-left: auto; }
-}
+.home-rail > a:last-child { margin-left: auto; justify-content: center; min-width: 44px; font-size: 1.25rem; }
 .home-rail :focus-visible { outline-offset: -2px; }
 .home [data-chapter] { margin-top: clamp(48px, 7vw, 96px); }
 .home .home-desk { display: grid; grid-template-columns: 1fr 2fr; gap: 6%; margin-top: 40px; }
@@ -133,7 +127,7 @@ html:has(#home-main), body:has(#home-main) { overflow-x: clip; }
 .home details[open] summary span { transform: rotate(45deg); }
 .home summary:hover { color: var(--home-sun); }
 .county-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; justify-content: space-between; color: var(--home-muted); font-size: .9rem; }
-.county-controls select { font: inherit; font-size: 1rem; padding: 10px; background: var(--home-elev); border: 1px solid #405672; border-radius: 4px; color: inherit; }
+.county-controls select { font: inherit; font-size: 1rem; padding: 10px; background: var(--home-elev); border: 1px solid rgba(148, 163, 184, 0.35); border-radius: 4px; color: inherit; }
 .home .county-note { margin-top: 12px; }
 .home table { width: 100%; text-align: right; border-collapse: collapse; margin-block: 20px; }
 .home :is(th,td) { padding: 10px 0; border-top: 1px solid var(--home-line); }
@@ -156,8 +150,8 @@ html:has(#home-main), body:has(#home-main) { overflow-x: clip; }
 .home-flows h2 { grid-column: 1 / -1; margin-bottom: 32px; }
 .home-stage { max-width: 620px; margin-inline: auto; }
 .home-stage svg { display: block; width: 100%; }
-.home-camera text { font: 700 21px var(--home-body); fill: var(--home-text); paint-order: stroke; stroke: var(--home-navy); stroke-width: 6; }
-.home-camera g g path { fill: var(--home-sun); fill-opacity: .72; stroke: var(--home-sun); stroke-width: 1.5; }
+.home-camera text { font: 700 20px var(--home-body); fill: var(--home-text); paint-order: stroke; stroke: var(--home-navy); stroke-width: 6; }
+.home-camera .map-counties path { fill: var(--home-sun); fill-opacity: .72; stroke: var(--home-sun); stroke-width: 1.5; }
 .home-flow { display: grid; gap: 24px; align-content: center; padding-block: 40px; border-top: 1px solid var(--home-line); }
 .home-flow .home-kicker { font-size: .83rem; }
 .home-flow .home-location { margin-top: 4px; color: var(--home-muted); font-size: .92rem; }
@@ -194,7 +188,6 @@ html:has(#home-main), body:has(#home-main) { overflow-x: clip; }
 .home-foot { justify-content: space-between; padding-block: 20px 48px; font-size: .88rem; color: var(--home-muted); }
 .home-foot span { color: var(--home-sun); font: 600 1rem var(--home-display); }
 @media (prefers-reduced-motion: no-preference) {
-  .home[data-motion] [data-depth] { transform: translate3d(0, var(--shift, 0px), 0); }
   .home[data-motion] .home-values > div::before {
     content: "";
     width: 36px;
@@ -212,6 +205,7 @@ html:has(#home-main), body:has(#home-main) { overflow-x: clip; }
   .home:not([data-motion]) .home-flow { grid-template-columns: 5fr 6fr; gap: 5%; }
 }
 @media (min-width: 901px) and (prefers-reduced-motion: no-preference) {
+  .home[data-motion] [data-depth] { transform: translate3d(0, var(--shift, 0px), 0); }
   .home[data-motion] .home-flows {
     display: grid;
     grid-template-columns: minmax(0, 45fr) minmax(0, 49fr);
@@ -228,16 +222,16 @@ html:has(#home-main), body:has(#home-main) { overflow-x: clip; }
     overflow: clip;
   }
   .home-stage svg { max-height: calc(100vh - 100px); }
-  .home-camera { transform-origin: center; transition: transform .6s cubic-bezier(.65,0,.35,1); }
-  .home[data-motion] .home-stage[data-active] .home-camera > g { opacity: 0; transition: opacity .3s ease-out; }
-  .home[data-motion] .home-stage[data-active="space-coast"] .home-camera { transform: translate3d(-5%, 2%, 0) scale(1.12); }
-  .home[data-motion] .home-stage[data-active="south-florida"] .home-camera { transform: translate3d(-8%, -10%, 0) scale(1.2); }
-  .home[data-motion] .home-stage[data-active="southwest"] .home-camera { transform: translate3d(-3%, -8%, 0) scale(1.16); }
+  .home-camera { transform-box: view-box; transform-origin: 50% 50%; transition: transform .6s cubic-bezier(.65,0,.35,1); }
+  .home[data-motion] .home-stage[data-active] .home-camera > g { opacity: 0; transition: opacity .3s cubic-bezier(.22,1,.36,1); }
+  .home[data-motion] .home-stage[data-active="space-coast"] .home-camera { transform: translate(-4%, 2%) scale(1.12); }
+  .home[data-motion] .home-stage[data-active="south-florida"] .home-camera { transform: translate(-6%, -8%) scale(1.16); }
+  .home[data-motion] .home-stage[data-active="migration"] .home-camera { transform: translate(-6%, -7%) scale(1.14); }
   .home[data-motion] .home-stage[data-active="space-coast"] .home-camera > .map-space-coast,
   .home[data-motion] .home-stage[data-active="south-florida"] .home-camera > .map-south-florida,
-  .home[data-motion] .home-stage[data-active="southwest"] .home-camera > .map-southwest { opacity: 1; }
+  .home[data-motion] .home-stage[data-active="migration"] .home-camera > .map-migration { opacity: 1; }
 }
-@media (prefers-reduced-motion: reduce), (max-height: 480px) {
+@media (max-height: 480px) {
   .home-rail { position: static; }
 }
 @media(max-width: 1100px) {
@@ -312,7 +306,7 @@ html:has(#home-main), body:has(#home-main) { overflow-x: clip; }
 
 .home .home-ask { display:flex; align-items:center; gap:18px; text-decoration:none; background:var(--home-card); padding:18px 24px; margin-top:24px; border:1px solid var(--home-line); border-radius:6px; color:var(--home-muted); font-size:.95rem; }
 .home-ask svg { flex:none; width:23px; fill:none; stroke:var(--home-sun); stroke-width:1.8; }
-.home-ask strong { color:var(--home-text); font:600 1.1rem Sora,sans-serif; margin-right:14px; }
+.home-ask strong { color:var(--home-text); font:600 1.1rem var(--home-display); margin-right:14px; }
 .home-ask span:last-child { color:var(--home-sun); margin-left:auto; font-size:1.3rem; }
 .home .home-ask:hover { border-color:var(--home-sun); }
 .home th a.county-profile-link { color:inherit; font-size:inherit; font-weight:700; margin:0; }

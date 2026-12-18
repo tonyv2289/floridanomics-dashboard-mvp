@@ -14,22 +14,21 @@ import "./home.css";
 const to = (query: string) => import.meta.env.BASE_URL + query;
 
 // The Census county paths and relief share the coastline projection, offset by (26, 36).
-function MapLayers({ layered = false }: { layered?: boolean }) {
+function MapLayers() {
   return (
     <>
-      <image href={florida} width="640" height="512" data-depth={layered ? 18 : undefined} />
-      <image href={to("relief/florida.webp")} x="26" y="36" width="480" height="480"
-        data-depth={layered ? 12 : undefined} pointerEvents="none" />
+      <image href={florida} width="640" height="512" />
+      <image href={to("relief/florida.webp")} x="26" y="36" width="480" height="480" pointerEvents="none" />
     </>
   );
 }
 
 function RegionMap({ regions }: Pick<HomeModel, "regions">) {
   return (
-    <nav id="regions" aria-label="Florida regional profiles">
+    <nav id="regions" data-depth="14" aria-label="Florida regional profiles">
       <svg viewBox="0 0 640 512" aria-label="Eight regional economies in Florida">
-        <MapLayers layered />
-        <g data-depth="8">
+        <MapLayers />
+        <g>
           {regions.map(({id, href, center, short, label: [lx, ly]}) => {
             const x = 40 + (center[0] + 87.65) * 59;
             const y = 49 + (31 - center[1]) * 67;
@@ -60,7 +59,7 @@ const tools = [
   { label: "Briefing", query: "?view=briefing" },
   { label: "Dashboard", query: "?view=dashboard&tab=brief" },
   { label: "3D regional atlas", query: "?view=atlas" },
-  { label: "67-county intelligence", query: "counties/#county-map" },
+  { label: "67 counties", query: "counties/#county-map" },
 ];
 
 const desks = [
@@ -76,17 +75,14 @@ function DecisionTools({ climb, flows }: { climb: boolean; flows: boolean }) {
     <>
       <nav className="home-rail" aria-label="Homepage chapters">
         <a data-jump href="#desk">Decision desk</a>
-        <a data-jump href="#labor">Labor</a>
+        <a data-jump href="#labor">Jobs and labor</a>
         {climb && <a data-jump href="#climb">Climb</a>}
         {flows && <a data-jump href="#flows">Flows</a>}
-        <span className="home-shortcuts">
-          {tools.map(({ label, query }) => <a key={query} href={to(query)}>{label}</a>)}
-        </span>
         <a href="#home-main" aria-label="Back to the headline">↑</a>
       </nav>
-      <nav id="desk" data-chapter className="home-desk" aria-label="Executive decision desk">
+      <section id="desk" data-chapter className="home-desk" aria-labelledby="desk-title">
         <div className="home-directory">
-          <h2>Decision desk</h2>
+          <h2 id="desk-title">Decision desk</h2>
           {tools.map(({ label, query }) => (
             <a key={query} href={to(query)}>{label} <span aria-hidden="true">↗</span></a>
           ))}
@@ -98,15 +94,33 @@ function DecisionTools({ climb, flows }: { climb: boolean; flows: boolean }) {
             </a>
           ))}
         </div>
-      </nav>
+      </section>
     </>
   );
 }
 
-const corridors = [
-  { id: "space-coast", counties: ["12009"], label: "Brevard", x: 265, y: 180, line: "M275 173H355L448 221" },
-  { id: "south-florida", counties: ["12011", "12086"], label: "Broward & Miami-Dade", x: 366, y: 439, line: "M376 432H408L466 385" },
-  { id: "southwest", counties: ["12021"], label: "Collier", x: 254, y: 354, line: "M264 347H327L410 375" },
+type CorridorCallout = { label: string; x: number; y: number; anchor: "start" | "end"; line: string };
+type Corridor = { id: string; counties: string[]; callouts: CorridorCallout[] };
+
+const corridors: Corridor[] = [
+  {
+    id: "space-coast",
+    counties: ["12009"],
+    callouts: [{ label: "Brevard", x: 510, y: 229, anchor: "start", line: "M456 229 H502" }],
+  },
+  {
+    id: "south-florida",
+    counties: ["12011", "12086"],
+    callouts: [{ label: "Broward and Miami-Dade", x: 368, y: 450, anchor: "end", line: "M376 443 H412 L462 394" }],
+  },
+  {
+    id: "migration",
+    counties: ["12099", "12021"],
+    callouts: [
+      { label: "Palm Beach", x: 508, y: 336, anchor: "start", line: "M474 336 H500" },
+      { label: "Collier", x: 330, y: 374, anchor: "end", line: "M338 374 H406" },
+    ],
+  },
 ];
 
 function CorridorMap({ model }: { model: HomeModel }) {
@@ -120,12 +134,16 @@ function CorridorMap({ model }: { model: HomeModel }) {
       <svg viewBox="0 0 640 512">
         <g className="home-camera">
           <MapLayers />
-          {available.map(({ id, counties, label, x, y, line }) => (
+          {available.map(({ id, counties, callouts }) => (
             <g className={"map-" + id} key={id}>
-              <path d={line} stroke="var(--home-sun)" strokeWidth="2" fill="none" />
-              <text x={x} y={y} textAnchor="end">{label}</text>
-              <g transform="translate(26 36)">
-                {counties.map(fips => <path key={fips} d={boundaries[fips]} />)}
+              {callouts.map(({ label, x, y, anchor, line }) => (
+                <g key={label}>
+                  <path d={line} stroke="var(--home-sun)" strokeWidth="2" fill="none" />
+                  <text x={x} y={y} textAnchor={anchor} dominantBaseline="central">{label}</text>
+                </g>
+              ))}
+              <g className="map-counties" transform="translate(26 36)">
+                {counties.map((fips) => <path key={fips} d={boundaries[fips]} fillRule="evenodd" />)}
               </g>
             </g>
           ))}
@@ -307,9 +325,6 @@ function HomeEdition({ model, data }: { model: HomeModel; data: DashboardDataset
   const page = useScrollParallax();
   const { lead, climb, launches, ports, migration } = model;
   const history = data.competition.stateInvestment?.facilityHistory;
-  const census = data.competition.sources.find(source => source.id === "si_census_popest_v2025");
-  const countySource = data.distinctives?.snowbirdIndex?.stats?.find(stat => /^Collier net income migration$/i.test(stat.label))?.source;
-  const measures = data.competition.stateInvestment?.measures ?? [];
   const hasFlows = Boolean(launches || ports || migration);
   return (
     <main ref={page} className="home home-wrap" id="home-main">
@@ -337,7 +352,7 @@ function HomeEdition({ model, data }: { model: HomeModel; data: DashboardDataset
       <DecisionTools climb={Boolean(climb || model.ledger.length)} flows={hasFlows} />
 
       <section id="labor" data-chapter className="home-stats" aria-labelledby="state-title">
-        <h2 id="state-title">Scale &amp; labor pulse</h2>
+        <h2 id="state-title">Jobs and labor</h2>
         <div className="home-values" data-reveal>
           {model.hero.map((stat,i) => (
             <div key={stat.label}>
@@ -366,10 +381,10 @@ function HomeEdition({ model, data }: { model: HomeModel; data: DashboardDataset
                 <p className="home-body">{climb.body}</p>
                 <a className="home-more" href={to("?view=dashboard&tab=competition&competitionView=states")}>Compare all 50 states →</a>
               </div>
-              <div className="home-plot" data-traverse>
-                <div className="home-plot-plane" data-depth="-16" />
+              <div className="home-plot">
+                <div className="home-plot-plane" />
                 <ClimbChart climb={climb} />
-                <p className="home-source"><SourceLink source={climb.source} /> · <SourceLink source={census ?? null}>Census Vintage 2025</SourceLink></p>
+                <p className="home-source"><SourceLink source={climb.source} /> · Census Vintage 2025 · <a href={to("?view=dashboard&tab=evidence")}>Sources and methods</a> · Ties share a rank.</p>
               </div>
             </div>
           )}
@@ -389,9 +404,7 @@ function HomeEdition({ model, data }: { model: HomeModel; data: DashboardDataset
                 ))}
               </ol>
               <p className="home-source">
-                <a href={to("?view=dashboard&tab=competition&competitionView=states")}>Methods and sources</a>
-                {data.competition.sources.filter(source => measures.some(measure => measure.sourceIds.includes(source.id)))
-                  .map(source => <span key={source.id}> · <SourceLink source={source} /></span>)}
+                <a href={to("?view=dashboard&tab=competition&competitionView=states")}>Compare all 50 states and review full methodology and sources →</a>
               </p>
             </details>
           )}
@@ -435,17 +448,17 @@ function HomeEdition({ model, data }: { model: HomeModel; data: DashboardDataset
               </div>
             ) : null}
             {migration ? (
-              <div className="home-flow" data-corridor="southwest">
+              <div className="home-flow" data-corridor="migration">
                 <div>
                   <h3 className="home-kicker">People and income</h3>
-                  <p className="home-location">Southwest Florida · Collier County</p>
+                  <p className="home-location">Statewide · Palm Beach and Collier counties</p>
                   <p className="home-big">{migration.value}</p>
                   <p className="home-what">{migration.line}</p>
                   <p className="home-source"><SourceLink source={migration.source} /> · Annual amount converted to an hourly rate.</p>
                 </div>
                 <div>
                   {migration.bars.length ? <Bars bars={migration.bars} /> : null}
-                  {migration.note ? <p className="home-aside">{migration.note} <SourceLink source={countySource ?? null} /></p> : null}
+                  {migration.note ? <p className="home-aside">{migration.note} <SourceLink source={migration.countySource} /></p> : null}
                 </div>
               </div>
             ) : null}

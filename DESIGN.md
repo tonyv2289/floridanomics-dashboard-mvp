@@ -126,9 +126,10 @@
   - Short: 150-250ms (UI state changes)
   - Medium: 250-400ms (panel reveals, modals)
   - Long: 400-700ms (page transitions, hero reveals)
-- **Narrative surfaces only:** Restrained editorial scrollytelling and cartographic parallax may show spatial relationships or chapter changes. Use GPU-composited `transform` and `opacity` only. Keep numeric readouts, tables, axes, and plotted values stationary and immediately legible.
-- **`prefers-reduced-motion: reduce`:** Collapse to a static layout with immediate visibility, no pinned storytelling stage, and zero displacement or transitions.
-- **AGAINST:** Decorative or startup-template parallax. Bouncy springs. Auto-playing animations beyond first paint. Transition on `all` (always list properties)
+- **Hero data reveal:** 60ms stagger between hero card numbers on first paint
+- **`prefers-reduced-motion: reduce` respected:** All motion collapses to opacity transitions only across surfaces; on front-door narrative scrollytelling surfaces (`/`), collapse to a static layout with immediate visibility, no pinned storytelling stage, and zero displacement
+- **Front-door narrative surfaces only (`/`):** Restrained editorial scrollytelling and cartographic parallax may communicate spatial relationships or chapter focus. Cap scroll travel at 24px on desktop container planes (`min-width: 901px`), animate `transform` and `opacity` only, never pull co-registered map layers or pins out of alignment, and keep numeric readouts, tables, axes, and plotted values stationary
+- **AGAINST:** Decorative or startup-template parallax. Parallax on data charts, tables, or inner dashboard tabs. Bouncy springs on data. Auto-playing animations beyond first paint. Transition on `all` (always list properties)
 
 ---
 
@@ -182,4 +183,4 @@ Hard list — anything below disqualifies a surface from shipping as Florida Bra
 | 2026-05-19 | Florida Sun (#ff8f3f) locked as single non-data accent | Already in dashboard; no Florida media owns warm orange; pairs with sunshine-economy narrative without literal flag-coding |
 | 2026-05-19 | Editorial / Executive Briefing aesthetic chosen | Unowned register in FL media space (Layer 3 first-principles insight); matches "premium executive dashboard feel" already stated in dashboard README |
 | 2026-05-19 | Em dashes forbidden | Carries forward from `tj_writing_style.md` |
-| 2026-12-18 | Allow restrained editorial scrollytelling and cartographic parallax on narrative surfaces only | GPU-composited `transform` and `opacity` connect chapters to geography. Numeric readouts and tables stay still. Reduced motion restores a static layout. Decorative parallax and springs remain prohibited. |
+| 2026-12-18 | Allow restrained editorial scrollytelling and cartographic parallax on `/` front-door narrative surfaces only | Permits desktop container scroll depth (<=24px) and sticky corridor focus while keeping co-registered map layers aligned, numeric readouts and tables stationary, and reduced-motion views static. Decorative parallax, data-chart parallax, and springs remain prohibited. |

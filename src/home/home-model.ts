@@ -41,7 +41,14 @@ export type HomeModel = {
   } | null;
   launches: { count: number; year: string; line: string; extras: HomeFigure[]; source: HomeFigure["source"] } | null;
   ports: { total: string; line: string; bars: HomeBar[]; aside: HomeFigure | null; sources: HomeFigure["source"][] } | null;
-  migration: { value: string; line: string; bars: HomeBar[]; note: string; source: HomeFigure["source"] } | null;
+  migration: {
+    value: string;
+    line: string;
+    bars: HomeBar[];
+    note: string;
+    source: HomeFigure["source"];
+    countySource: HomeFigure["source"];
+  } | null;
   ledger: HomeLedgerRow[];
 };
 
@@ -276,6 +283,7 @@ function migrationModel(data: DashboardDataset): HomeModel["migration"] {
       .filter((bar) => bar.share > 0),
     note: year ? `County figures are net income migration in ${year}, IRS data as rounded by the Florida Chamber.` : "",
     source: hourly.source ?? null,
+    countySource: counties.find((item) => item.source)?.source ?? null,
   };
 }
 
